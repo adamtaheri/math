@@ -1,8 +1,8 @@
 # Mathematics
 
-Nine projects with their papers, proofs and Lean source. **Open a project title to share its folder.** Each folder explains the result, its limits and how to check it.
+Twelve mathematics projects with papers, proofs and reproducible checks. **Open a project title to share its folder.** Each folder explains the result, its limits and how to check it.
 
-[Graphs](#graphs) · [Geometry](#geometry) · [Probability and population models](#probability-and-population-models) · [Information theory](#information-theory)
+[Graphs](#graphs) · [Geometry](#geometry) · [Probability and population models](#probability-and-population-models) · [Information theory](#information-theory) · [Dynamics](#dynamics)
 
 ## Graphs
 
@@ -66,10 +66,32 @@ When a compression rule has a fixed entropy budget, can it attain the lowest pos
 
 [Paper](renyi-quantization-attainment/snapshot/attainment.pdf) · [General proof](renyi-quantization-attainment/snapshot/lean/Minimum.lean) · [Gaussian proof](renyi-quantization-attainment/snapshot/lean/Gaussian.lean)
 
+## Dynamics
+
+AI systems reviewed these three written research preprints. Each includes reproducible finite checks. None claims Lean verification or human peer review.
+
+### [Sharp thresholds for pressure derivatives](pressure-derivatives/)
+
+A fixed four-symbol model gives a counterexample to Ma and Pollicott’s Theorem 1.1. Its pressure stays analytic even as its curvature becomes arbitrarily large.
+
+[Paper](pressure-derivatives/snapshot/derivatives.pdf) · [Source](pressure-derivatives/snapshot/derivatives.tex) · [Checks](pressure-derivatives/snapshot/README.md#reproduction)
+
+### [Prescribing zero-temperature subaction limits](subaction-intervals/)
+
+Choose an interval in the allowed range. A single fixed model can make the comparison between two favored states approach exactly that set of values as the system cools.
+
+[Paper](subaction-intervals/snapshot/intervals.pdf) · [Source](subaction-intervals/snapshot/intervals.tex) · [Checks](subaction-intervals/snapshot/README.md#reproducing-the-checks)
+
+### [Zero-temperature limits and balanced tropical eigenpairs](balanced-eigenpairs/)
+
+Two separate criteria tell when rare-event probabilities have a consistent exponential rate. A second result characterizes which pairs of limits can be realized by varying the potential.
+
+[Paper](balanced-eigenpairs/snapshot/selection.pdf) · [Source](balanced-eigenpairs/snapshot/selection.tex) · [Checks](balanced-eigenpairs/snapshot/README.md#checks)
+
 ## Sources and checks
 
-[Download all nine projects (ZIP)](https://github.com/adamtaheri/math/archive/refs/heads/main.zip) · [Pinned sources and integrity checks](SOURCES.md)
+[Download all twelve projects (ZIP)](https://github.com/adamtaheri/math/archive/refs/heads/main.zip) · [Pinned sources and integrity checks](SOURCES.md)
 
-Each project keeps its own Lean environment in `snapshot/`. Use that project’s instructions for dependencies and verification. The integrity checks compare files with the pinned sources. This collection makes no new claim of proof verification, priority, human peer review or endorsement.
+Each project keeps its source files in `snapshot/`. The nine projects with Lean proofs have separate build environments. Follow the individual project instructions for dependencies and verification. The integrity checks compare files with the pinned sources. This collection makes no new claim of proof verification, priority, human peer review or endorsement.
 
 Research direction and coordination by [@adamtaheri](https://github.com/adamtaheri). AI systems contributed mathematical arguments, Lean formalizations, manuscripts and checks. Each project describes those contributions and credits earlier work.

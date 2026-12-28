@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,margin=1.02in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,enumitem,booktabs,hyperref}
+\definecolor{ink}{HTML}{112F45}
+\definecolor{teal}{HTML}{00695B}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdfauthor={adamtaheri},pdftitle={Sharp thresholds for the derivatives of a fixed pressure}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} PRESSURE DERIVATIVES}
+\fancyhead[R]{\small\sffamily\color{teal} FOUR-SYMBOL FULL SHIFT}
+\fancyfoot[L]{\small\sffamily\color{ink} 28 DECEMBER 2026}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength\parindent{1em}
+\setlength\parskip{2pt}
+\setlength\emergencystretch{2em}
+\setlist{itemsep=2pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\renewcommand*{\HyperDestNameFilter}[1]{p2-#1}
+\newcommand{\papertitle}[1]{\thispagestyle{plain}\noindent
+{\sffamily\small\bfseries\color{teal} THERMODYNAMIC FORMALISM \hfill 28 DECEMBER 2026\par}
+\vspace{10pt}\noindent
+{\LARGE\raggedright\bfseries\color{ink}#1\par}
+\vspace{6pt}\noindent
+{\color{teal}\rule{2.6em}{1.3pt}\par}}
+\begin{document}
+\papertitle{Sharp thresholds for the derivatives\\of a fixed pressure}
+\noindent\textsf{\href{https://github.com/adamtaheri}{\textbf{@adamtaheri}} \quad Project direction and coordination}
+\par\smallskip
+{\small\noindent AI systems contributed substantially to the mathematical development, proof construction, writing and computational checks, including review and revision. The proofs are written arguments. No Lean verification or human peer review is claimed.\par}
+\begin{abstract}
+We construct a family of Lipschitz potentials on the four-symbol full shift. For each fixed potential the pressure is analytic, yet successive transitions at low temperatures can become arbitrarily narrow. We determine the exponential growth rate of every derivative of order at least two. For switch cost $M>4$ a single potential violates the uniform inequality of Ma and Pollicott, Theorem 1.1. With the nonlattice condition interpreted on a common H\"older space, the threshold for their Theorem 1.2 is $5/2$, and the same example violates their Theorem 4.1 for $M>5/2$. For $5/2<M\le3$ the second inequality fails even while the second and third derivatives tend to zero. Independent product examples test the published distribution and moment estimates.
+\end{abstract}
+\section{The precise claims at issue}
+
+Throughout, pressure means variational pressure, equivalently ordinary topological pressure for the H\"older potentials used here. Let $P(\beta)=P_{\rm top}(\beta\phi)$ and $q=P''$. With $C_*=\sqrt{2\pi^3}$, the two assertions in the published paper \cite[Theorems 1.1 and 1.2]{MP} are respectively
+\begin{align}
+ C_*q^{3/2}|q'|&\le 9|q'|+2|q''|+3C_*M_\phi q^{5/2}, \label{MP1}\\
+ |q'(1-\sqrt{2\pi}\,q^{3/2})|&\le3M_\phi q.             \label{MP2}
+\end{align}
+Each asks for a finite constant depending only on the potential, working for all $\beta>0$. The second assumes the nonlattice condition of that paper. We use the one-sided full shift and the metric of \cite[p.~3535]{MP}. Each length-$n$ word has one periodic continuation of marked length $n$. The bounded end correction in Section~2 therefore also identifies our pressure with the periodic sum in \cite[Definition 2.1]{MP}. Pullback to the two-sided full shift by forgetting negative coordinates gives the same pressure and periodic data, with spectral tests on the one-sided representative. We make the operator space explicit below. Analyticity, strict convexity and the finite-alphabet hypotheses hold throughout our example.
+
+
+\begin{theorem}\label{peaks}
+Use the spectral radius on $C^\alpha$ for a common H\"older exponent $0<\alpha\le1$ in the nonlattice hypothesis, and set $\log 0=-\infty$. For the potential below with fixed switch cost $M>0$, a finite constant $M_\phi$ works in \eqref{MP1} if and only if $M\le4$. A finite constant works in \eqref{MP2} if and only if $M\le5/2$. For every fixed integer $k\ge2$,
+\begin{equation}\label{envelope}
+ \limsup_{\beta\to\infty}\frac{\log |P^{(k)}(\beta)|}{\beta}
+ =\max\{-\min(1,M),(k-1)M-2k\}.
+\end{equation}
+More precisely, if $a_k=(k-1)M-2k>-1$ then
+\begin{equation}\label{constant}
+ \limsup_{\beta\to\infty}\beta^k e^{-a_k\beta}|P^{(k)}(\beta)|
+    =\left(\frac{\log2}{2}\right)^k
+       \max_{u\in\R}\left|\frac{d^k}{du^k}\sqrt{1+u^2}\right|.
+\end{equation}
+The derivative tends to zero if $M\le 2k/(k-1)$ and is unbounded otherwise. Under the same H\"older-space interpretation, for $M>5/2$ the same potential contradicts the nonrealizability conclusion in \cite[Theorem 4.1]{MP}.
+\end{theorem}
+In particular $M=5$ suffices for both counterexamples. For $5/2<M\le3$ the second inequality fails while both $q$ and $q'$ tend to zero. In every case the potential is held fixed as the inverse temperature varies.
+
+\paragraph{Scope.}
+Theorem 1.1 of \cite{MP} has no genericity requirement. For Theorems 1.2 and 4.1 we specify the operator space because the literal continuous-function interpretation would have no qualifying potential. These counterexamples concern particular derivative bounds and the stated fitting criterion. Kucherenko and Quas \cite[Theorems 1 and 4, p.~7 for discussion]{KQ} give independent lower bounds for the gap to an asymptote and for symmetric second differences. Those bounds and the resulting obstruction to fitting arbitrary candidate functions are unaffected.
+
+\paragraph{Alphabet and energy.}
+Let each letter be $(s,b)\in\{0,1\}^2$, called phase and bit. Let $N_j=2^{j+1}-1$, $j=1,2,\ldots$. Define a nonnegative table by
+\[
+ a_{0,1}=1/2,\qquad
+ a_{s,N_j}=a_{s,N_j+1}=2^{-N_j}\quad(s=j\bmod 2),
+ \qquad a_{s,n}=0\ \text{otherwise}.
+\]
+Charge $M$ if $s_0\ne s_1$. Charge one if $b_0=1$. In the latter case, if the next one is at distance $n$ and all phases from $0$ to $n$ inclusive agree, charge an additional $a_{s_0,n}$. No next one means no additional charge. Let $\phi$ be the negative of the total. In particular an intervening phase change cancels that extra charge even if the phase later returns.
+
+Agreement on $m\ge2$ letters fixes all terms except possibly a penalty at distance at least $m$, bounded by $2^{1-m}$. This gives Lipschitz regularity for the metric $2^{-m}$ where $m$ is common prefix length. Both all-zero-bit fixed phases have score zero. In a constant phase a repeated word with one one-bit per $n$ symbols has period sum $-(1+a_{s,n})$. In particular sums include $-1$ and $-(1+2^{-N_j})$ for every $j$.
+
+To check the spectral nonlattice condition on H\"older functions, fix $0<\alpha\le1$ and let $\psi\in C^\alpha$ be any normalized real potential, so the untwisted transfer operator fixes the constant one. If the operator for $\psi+i u\phi$ has spectral radius one, it has a unit-modulus eigenvalue on the H\"older space. Indeed powers contract the supremum norm, and their H\"older seminorms are bounded by the contracted input seminorm (factor $\theta^n$ for a suitable symbolic metric) plus a fixed multiple of the supremum norm by summing branch distortions. More explicitly, put $\theta=2^{-\alpha}$ and let $E_n$ evaluate a function after fixing the tail past the first $n$ symbols to all zeros. It is finite rank, does not increase the H\"older seminorm, and $\|v-E_n v\|_\infty\le\theta^n[v]_\alpha$. The preceding branch estimate gives $\|\mathcal L_{\psi+i u\phi}^n(I-E_n)\|_{C^\alpha\to C^\alpha}\le C\theta^n$ for each fixed twist and background. This bounds the essential radius by $\theta$. At a maximum of the eigenfunction modulus, all preimages have this same maximum by positivity. Iterating and using density gives constant nonzero modulus everywhere. Equality in the triangle inequality then gives
+$e^{iu\phi(y)}v(y)=\lambda v(\sigma y)$ on every branch. The zero-score fixed point forces $\lambda=1$. The period sums above force $u2^{-N_j}\in2\pi\Z$ for all $j$, impossible for $u\ne0$. The same norm bounds give spectral radius at most one. This argument works for each background in its own H\"older exponent, since $\phi$ is Lipschitz. Thus the strict spectral condition holds.
+
+
+We use the H\"older space, as in the spectral gap and central limit arguments of \cite{MP}. The genericity paragraph on p.~3531 does not specify the space, and Definition 2.3 first introduces the operator on $C^0$. On that space the spectral condition would be empty. For any normalized $\psi$, the $n$th twisted power maps $\exp(-iuS_n\phi)$ to one and has uniform operator norm one. This ambiguity concerns only the assertions requiring genericity.
+
+\section{An exact equation with two phases}
+
+Write $x=e^{-\beta}$, $z=e^{-p}$, where $p>0$ is a trial pressure. First restrict to one phase $s$. Score a word internally, omitting any interaction that would need a point beyond the end. Write $Z_s(l)$ for the sum of its exponential weights at length $l$ and $p_s$ for the fixed-phase pressure. Put
+\[
+ W_s=\sum_{l\ge1}Z_s(l)z^l,\quad
+ R_s(\beta,p)=\sum_{n\ge1}(e^{-\beta a_{s,n}}-1)e^{-np},\quad
+ D_s=\frac{z}{1-z}+R_s.
+\]
+Summing a leading run of zero bits, a first one, all successive complete gaps between ones and a trailing run of zeros gives
+\begin{equation}
+ 1+W_s=\frac{1}{1-z}+\frac{xz}{(1-z)^2}\frac1{1-xD_s}
+      =\frac{1-xR_s}{(1-z)(1-xR_s)-xz}.                          \label{renew}
+\end{equation}
+The empty word is included on both sides. Convergence for real $p>0$ is exactly $xD_s<1$. The unique positive root $xD_s=1$ is $p_s$. Indeed $D_s$ decreases from infinity to zero, and the intrinsic and ordinary word sums have the same exponential growth. A continuation changes at most the last possible gap penalty, bounded by $1/2$. For the unrestricted system it can also change one final switching cost. Taking supremum weights over length cylinders therefore gives the same pressure as using intrinsic weights.
+
+Define
+\[
+          f_s(\beta,p)=\log\left(1+\frac{x}{1-xR_s(\beta,p)}\right).
+\]
+Then $p_s=f_s(\beta,p_s)$ and $W_s=(e^{p-f_s}-1)^{-1}$ for $p>p_s$. The unrestricted word series is the sum over alternating nonempty maximal phase runs. Each run contributes its intrinsic weight and each join contributes $e^{-M\beta}$. Since no gap penalty crosses a join, convergence requires both single-phase series finite and $e^{-2M\beta}W_0W_1<1$. Each $W_s$ decreases, diverging at its own threshold. Consequently $P(\beta)$ is the unique root $p>\max(p_0,p_1)$ of
+\begin{equation}
+         (e^{p-f_0(\beta,p)}-1)(e^{p-f_1(\beta,p)}-1)
+                             =e^{-2M\beta}.                    \label{main}
+\end{equation}
+
+\section{Transverse crossings tending to infinity}
+
+Uniformly on complex disks $|\beta-B|\le1$ about large real $B$ and $|p|\le(\log2)/3$, $R_s=O(B)$ since $|1-e^{-\beta a}|\le|\beta|a$ there. The coefficient decay also gives normal convergence. Thus $f_s=O(e^{-B})$, with the same order for any fixed finite number of derivatives on smaller disks by Cauchy's formula. The small solution $p_s$ extends holomorphically on a fixed smaller $\beta$-disk by contraction in $p$. On the real axis the positive root is small since $R_s\le0$ and $p_s\le\log(1+x)$. Taylor expansion and $p_s=O(e^{-B})$ give
+\begin{equation}
+ p_s(\beta)=\log(1+x)+x^2 R_s(\beta,0)+O(B^2 e^{-3B}).           \label{phase}
+\end{equation}
+The error is holomorphic with the displayed bound on a fixed smaller disk, so it has the same order after any fixed number of real derivatives at $B$.
+
+Let $L_j=2^{N_j}$. Then on $2/5\le v\le1$, with convergence in $C^1$,
+\begin{equation}
+ (-1)^{j+1} e^{2L_j v}(p_0-p_1)(L_j v)\longrightarrow 1-2e^{-v}. \label{limit}
+\end{equation}
+Indeed after multiplying the difference in \eqref{phase} by $x^{-2}$ the error and its $v$ derivative tend uniformly to zero. In $R_0-R_1$ the initial term tends to $-1$. Each earlier pair contributes $2(-1)^{i+1}$ up to exponentially small error, so the preceding total equals $(-1)^j+o(1)$. The current pair adds $2(-1)^{j+1}(1-e^{-v})$. The sum of the errors in preceding pairs with their first derivatives tends to zero since $L_j/L_{j-1}$ grows faster than $j$ and $r e^{-2r/5}$ decays exponentially for large $r$. The later pairs cost at most $C\sum_{i>j}L_j/L_i=o(1)$ also in the derivative.
+
+Consequently there is a crossing $\beta_j=L_j(\log2+o(1))$. Write
+\[
+ d=\tfrac12(p'_0-p'_1)(\beta_j),\qquad w=e^{-M\beta_j}.
+\]
+Differentiating \eqref{limit} at the zero (the weight derivative drops out) gives
+\begin{equation}
+                 |d|=(1+o(1))e^{-2\beta_j}/(2L_j).                \label{speed}
+\end{equation}
+
+
+\section{The transition at its natural scale}
+
+Put $a=(p_0+p_1)/2$, $h=(p_0-p_1)/2$ and $\eta=e^{-M\beta}$. Local analytic division gives
+\begin{equation}\label{factor}
+ e^{p-f_s(\beta,p)}-1=(p-p_s)B_s(\beta,p),\qquad
+ (P-a)^2-h^2=\eta^2 V(\beta,P),\qquad V=1/(B_0B_1).
+\end{equation}
+Here $B_s=1+O(e^{-\Re\beta}+|p|)$ uniformly on small fixed disks, by integrating the $p$-derivative along a segment. The real pressure is small, since deleting surcharges gives $P\le\log(1+x)+\log(1+\eta)$. The upper real root in \eqref{factor} therefore satisfies $0<P-\max p_s=O(\eta)$.
+
+Suppose $M>2$. Center at the \emph{function} $a$, set $\beta=\beta_j+(w/d)u$ and $p=a(\beta)+w y$. Uniformly on compact sets of complex $u$, $h(\beta)/w\to u$. Indeed $w/|d|\to0$, $h(\beta_j)=0$, $h'(\beta_j)=d$, and \eqref{phase} bounds the scaled remainder by
+$O(\beta_j e^{-2\beta_j} w/d^2)=o(1)$.
+The equation for $y$ tends on complex compact sets to $y^2-u^2=1$. Near every fixed real $u$, the branch
+$S(u)=\sqrt{1+u^2}$ is a simple positive root. Rouch\'e's theorem on a small circle isolating it and the implicit function theorem give a holomorphic branch converging locally uniformly, with all derivatives by Cauchy's formula. For real $u$ this is the actual pressure, since $S(u)>|u|$. Hence
+\begin{equation}\label{shape}
+ P^{(k)}(\beta_j+(w/d)u)
+     =a^{(k)}(\beta_j+(w/d)u)+d^k w^{1-k}\big(S^{(k)}(u)+o(1)\big).
+\end{equation}
+The errors are uniform on compact real intervals. For any fixed $k$ one can choose $u$ with $S^{(k)}(u)\ne0$. The second term then has order $\beta_j^{-k}\exp(((k-1)M-2k)\beta_j)$ in absolute value. The first is asymptotic to $(-1)^k e^{-\beta_j}$.
+
+\paragraph{Complex radius.}
+The Taylor radius of $P$ at $\beta_j$ is $(1+o(1))w/|d|$. On $|u|\le3/2$ the scaled equation has exactly two roots in $|y|<4$ by Rouch\'e. Their power sums converge holomorphically to those of the limiting pair, by integrating $y^l\partial_y F/F$ on $|y|=4$ for the scaled equation $F=0$ and dividing by $2\pi i$. Thus the discriminant of their monic quadratic converges to $4(1+u^2)$. It is nonzero on every fixed $|u|\le1-\epsilon$ for large $j$, so there is a holomorphic square root there. By Rouch\'e the discriminant has a simple zero near $i$. Extension through a disk containing that zero would, by the identity theorem, supply a holomorphic root of the quadratic and hence a holomorphic square root of the discriminant, which is impossible.
+
+\section{Uniform control between crossings}
+
+We prove the matching upper bound without assuming that the specified crossings are the only ones. Write $h=e^{-2\beta}g$. On a small fixed complex disk centered at any large real $B$,
+\begin{equation}\label{uniformg}
+                    |g|\le C,\qquad |g'|\le C/B .
+\end{equation}
+Indeed in \eqref{phase} the difference $R_0(B,0)-R_1(B,0)$ is bounded by the real alternating-series test applied to $1-e^{-B/L_j}$. Its derivative on the disk is bounded by $C e^{-B/2}+C\sum_j L_j^{-1}e^{-B/L_j}\le C'/B$. Split at $L_j=B$ and use at least geometric separation in each direction. The error after dividing \eqref{phase} by $e^{-2\beta}$ is $O(B^2e^{-B})$ with its derivative. Integrating the derivative on the disk proves \eqref{uniformg}.
+
+Freeze $x=e^{-B}$ and $\eta=e^{-MB}$ in the estimates that follow. Let $\sigma=\pm1$ with $\sigma h(B)\ge0$ and put $p_D=a+\sigma h$, the chosen phase pressure throughout this local calculation. Set
+\[
+  r=|h(B)|/\eta,\qquad \rho=c\min(1,B\eta/x^2).
+\]
+For $|\zeta|\le\rho$ and $c>0$ small depending only on $M$ and the table, \eqref{uniformg} gives
+\[
+    \sigma h(B+\zeta)/\eta=r+O\big(|\zeta|(r+x^2/(B\eta))\big)=r+O(c(1+r)).
+\]
+Substitute $p=p_D(B+\zeta)+\eta y$ in \eqref{factor}. The equation becomes
+\[
+ y(y+2\sigma h(B+\zeta)/\eta)=e^{-2M\zeta} V(B+\zeta,p).
+\]
+Compare with $y(y+2r)=1$ on the circle of radius $1/2$ around $y_+=\sqrt{1+r^2}-r$. There $|y|\le3/2$ and $|y(y+2r)-1|\ge\tfrac12(2\sqrt{1+r^2}-1/2)\ge c_0(1+r)$ for an absolute $c_0>0$, by factorization. The perturbation is at most $C c(1+r)+o(1)$ uniformly. Choose $c$ sufficiently small. Rouch\'e gives one simple root inside, holomorphic in $\zeta$. At $\zeta=0$ it is real by conjugation and positive since the right side is positive and $y+2r>0$ on the real part of the disk. It gives the upper pressure branch.
+
+Cauchy's estimates yield, for each $k\ge2$,
+\begin{equation}\label{upper}
+ |P^{(k)}(B)-p_D^{(k)}(B)|
+       \le C_k\left(\eta+\frac{x^{2k}}{B^k\eta^{k-1}}\right).
+\end{equation}
+For $M>1$ the first term is $o(x)$. If $(k-1)M-2k\le-1$, the second is also $o(x)$ and $p_D^{(k)}(B)\sim(-1)^k x$. When the exponent is larger, \eqref{shape} matches the second term on a sequence. For $0<M\le1$ the disk has fixed radius and $h(B+\zeta)/\eta\to0$. The same branch converges to $e^{-M\zeta}$ on a smaller disk by the simple-root argument, with all derivatives. Thus
+$P^{(k)}(B)=(-1)^k x+(-M)^k\eta+o(x+\eta)$.
+This proves \eqref{envelope} and the endpoint assertions, including decay at exponent zero due to the factor $B^{-k}$.
+
+\paragraph{The exact constant.}
+Suppose $a_k>-1$, so $M>2$. On the preceding disk the chosen root also satisfies $|y|\le C/(1+r)$. Indeed $|y+2\sigma h(B+\zeta)/\eta|\ge c_1(1+r)$ by the disk around $y_+$, since $y_++2r=\sqrt{1+r^2}+r$, and the right side of the scaled equation is bounded. Thus the bound in \eqref{upper} gains a factor $1/(1+r)$. After scaling as in \eqref{constant}, sequences with $r\to\infty$ contribute zero.
+
+If $r$ stays bounded, $g(B)=O(e^{-(M-2)B})$. Locate $B$ in $[L_j/10,L_{j+1}/10]$. The same estimates as for \eqref{limit} give that convergence in $C^1$ on $[1/10,1]$. On $[L_j,L_{j+1}/10]$ the signed leading term of $2g(B)$ is at least $1-2/e$, the contribution of later pairs is at most $1/5+o(1)$ and earlier errors are $o(1)$. Thus $B/L_j\to\log 2$. The derivative estimate near this simple limiting zero gives a unique crossing there and $|B-\beta_j|=O(B\eta/x^2)=o(1)$. The same reasoning excludes additional large crossings. Hence $u=(B-\beta_j)d/w$ stays bounded. By \eqref{shape} and \eqref{speed} every such subsequential value in \eqref{constant} is bounded by the stated maximum. Taking a fixed maximizing $u$ gives equality, since $S^{(k)}$ is continuous and tends to zero at infinity.
+
+\section{The three published conclusions}
+
+The curvature is strictly positive at every finite real parameter by the classical variance criterion for a H\"older observable on a mixing finite shift, since our periodic averages differ \cite{PP}. Thus any compact temperature interval, including zero, admits constants for both inequalities.
+
+\paragraph{Theorem 1.1.}
+For $M\le4$, $q\to0$ so that $9|q'|$ absorbs the left side of \eqref{MP1} eventually. For $M>4$ use
+\[
+ S''=(1+u^2)^{-3/2},\quad
+ S'''=-3u(1+u^2)^{-5/2},\quad
+ S^{(4)}=3(4u^2-1)(1+u^2)^{-7/2}.
+\]
+The last function changes sign at $1/2$. By \eqref{shape} there are $u_j\to1/2$ at which the \emph{actual} fourth derivative vanishes. Indeed the scaled fourth derivatives converge uniformly near the simple zero and have opposite signs on either side. At those points $q\to\infty$ and $|q'|/q\asymp |d|/w\to\infty$. Dividing \eqref{MP1} by $C_*q^{3/2}|q'|$ gives
+\[
+               1\le 9/(C_*q^{3/2})+3M_\phi q/|q'|\longrightarrow0 .
+\]
+Testing only at $u=1$ loses this cancellation and gives the sufficient condition $M>8$, since there $|q^{\prime\prime}|/(q^{3/2}|q^\prime|)$ has exponential rate $4-M/2$.
+
+\paragraph{Theorems 1.2 and 4.1.}
+For $0<M\le5/2$, the bounds above give $q\to0$ and $|q'|=O(q)$. For $5/2<M\le4$, \eqref{shape} at $u=1$ gives $q\to0$ and $|q'|/q\to\infty$. In fact the exponent $2M-6$ for $|q'|$ strictly exceeds both $-1$ and $M-4$. For $M>4$, at the same test points $q\to\infty$ and $|q'|/q$ has exponent $M-2$. These conclusions give the precise threshold for \eqref{MP2}. An independent observation is that \eqref{MP2} bounds $|q'|$ uniformly on $\{q\ge1\}$, whereas $q\ge0$ has finite integral on the positive ray by boundedness of $P'$. Consequently any unbounded curvature is impossible under \eqref{MP2}.
+
+The test in \cite[Theorem 4.1]{MP} differs from the quotient of the left side of \eqref{MP2} by $q$, so we check it separately. For $M>5/2$ and any $\alpha>0$, take $F=P$ on $(\alpha,\infty)$. The preceding comparison also yields
+\[
+ \sup_{t>\alpha}\left|\frac{F'''(t)}{F''(t)}-\sqrt{2\pi F''(t)}\right|=\infty.
+\]
+For $M>4$ the square-root term has exponent $(M-4)/2<M-2$. The tangent intercept $P(t)-tP'(t)$ is equilibrium entropy in $[0,\log4]$. These are the hypotheses of \cite[Theorem 4.1, p.~3549]{MP}, yet $F$ is realized by the specified nonlattice potential. Taking a product with an independent free binary coordinate adds $\log2$ if a strictly positive lower intercept is desired. The same periodic tests prove nonlattice on the product. This conclusion alone makes no inference about other nonrealizability results.
+
+\section{A separate fixed-temperature test of the argument}
+
+We distinguish failures of intermediate estimates from the counterexamples to the global statements. In the notation of \cite[pp.~3536--3537]{MP}, $\Delta_r$ is the $r$th pressure derivative, hence a single-site cumulant in the product examples below.
+
+\paragraph{Two distribution estimates.}
+For equation (2.4) use six equiprobable symbols with centered scores $(-1,0,0,0,0,1)$. Then $\Delta_2=1/3$ and $\Delta_3=\Delta_4=0$, since the fourth central moment is $1/3=3\Delta_2^2$. The printed upper bound on the distribution error vanishes identically. Yet every sum has an atom at zero and its distribution function differs from the continuous centered Gaussian, with strictly positive error just to the right of zero by symmetry. This error is not even $o(m^{-1/2})$ uniformly. Indeed the atom has mass
+\[
+ \Pr(S_m=0)=\frac1{2\pi}\int_{-\pi}^{\pi}
+                  \left(\frac{2+\cos z}{3}\right)^m dz\ge\frac{5}{6\pi\sqrt m}
+\]
+by Fourier inversion. The integrand is nonnegative and at least $(1-1/(6m))^m\ge5/6$ on $|z|\le m^{-1/2}$. This also handles the strict inequality in the definition of $G_m$ in \cite{MP}. The positive discrepancy just to the right of zero tends, for fixed $m$, to half the mass of the atom.
+
+For equation (2.5), center $(0,1,\sqrt5)$ under the uniform law and compare it with twice the centered observable. Both are nonlattice by fixed-point differences. At $y=0$ neither the distribution function of the normalized sum nor the centered Gaussian distribution function changes. The printed correction $\Delta_3/(6\sqrt m)$ multiplies by eight, with $\Delta_3\ne0$ as seen below. Both expansions cannot have remainders $o(m^{-1/2})$.
+
+\paragraph{Two moment estimates.}
+Consider the one-coordinate observable with values $K(0,1,\sqrt5)$, where $K>0$, at $t_*=c/K$ for a sufficiently small fixed $c>0$. Center by its average in the tilted product law, and normalize the background separately. Fixed-point differences show nonlattice since $uK,uK\sqrt5\in2\pi\Z$ force $u=0$. The tilted single-site probabilities are independent of $K$. For the unscaled values the third central moment $\kappa_3$ is positive at $c=0$, since the centered values sum to zero and their product is positive. It remains positive for small $c$. Denote the unscaled variance and fourth cumulant by $\kappa_2>0,\kappa_4$.
+
+If $S_m$ is the centered sum, independence gives $m^{-1}\E S_m^3=K^3\kappa_3=P'''(t_*)$ exactly. The right side of \cite[(3.22)]{MP} multiplies this value by $\sqrt{2\pi}(K^2\kappa_2)^{3/2}$. Further, the upper bound asserted in \cite[(3.26)]{MP} is
+\[
+ \frac{9K^3\kappa_3+2K^4|\kappa_4|}{\sqrt{2\pi^3}(K^2\kappa_2)^{3/2}}=O(K).
+\]
+Both formulas fail for sufficiently large fixed $K$. For a lattice test of (3.26) use $K(0,0,1)$ instead, which also has positive third central moment at small positive tilt. A uniform error on distribution functions alone cannot be integrated against an unbounded cubic without a tail estimate. These fixed-parameter checks diagnose intermediate formulas. The single potential and infinitely many temperatures in Theorem~\ref{peaks} address the uniform conclusions themselves.
+
+A separate quantifier issue arises at \cite[(3.24)]{MP}. Compactness in the spatial variable bounds a continuous eigenfunction derivative for a fixed background. Repeating this at backgrounds depending on $t_*$ requires an additional estimate uniform in $t_*$ to give the constant in Theorem 1.1 or 1.2.
+
+\section*{A reproducible finite check}
+For $M=5$, the script \texttt{checks/enclose.py} uses ball arithmetic at two exact decimal temperatures $a<b$ near $89.418767916391$. It brackets the upper root of \eqref{main} by endpoint signs, multiplies out the phase denominators, and solves for successive Taylor coefficients by implicit differentiation. The discarded terms in $R_s$ start at $n=8191$. For the polynomial inputs on the complex unit disk in the script, $\Re\beta>0$, $|\beta|\le91$ and $|p|\le0.01$. Thus the omitted series is bounded by $182\sum_{n\ge8191}e^{-0.68n}<10^{-2300}$. Cauchy's estimate gives the same allowance for each coefficient through degree four.
+
+The checks give $0<b-a<2\cdot10^{-116}$ and
+\[
+ 7\cdot10^{33}<q(a)<8\cdot10^{33},\qquad
+ q'(a)>10^{148},\qquad q''(a)>0>q''(b).
+\]
+At the first zero $t$ of $q''$ after $a$, positivity and monotonicity of $q'$ up to $t$ yield
+\[
+ q(t)\ge q(a),\qquad
+ \frac{q(t)}{q'(t)}\le\frac{q(a)}{q'(a)}+b-a<10^{-114}.
+\]
+Consequently \eqref{MP1} at this one point would require $M_\phi>3\cdot10^{113}$. The contradiction for \emph{every} finite constant follows from the analytic sequence in Section~6, independently of this computation.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{KQ} T. Kucherenko and A. Quas. \emph{Asymptotic behavior of the pressure function for H\"older potentials}. \arx{2302.14839v2}, Theorems 1 and 4.
+\bibitem{MP} L. Ma and M. Pollicott. \emph{Rigidity of pressures of H\"older potentials and the fitting of analytic functions through them}. Ergodic Theory Dynam. Systems 44 (2024), 3530--3564. \href{https://doi.org/10.1017/etds.2024.9}{Journal text}, pp.~3531, 3535--3537, 3547--3549.
+\bibitem{PP} W. Parry and M. Pollicott. \emph{Zeta Functions and the Periodic Orbit Structure of Hyperbolic Dynamics}. Ast\'erisque 187--188 (1990), Chapter 4.
+\end{thebibliography}
+\end{document}
+

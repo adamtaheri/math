@@ -1,0 +1,8 @@
+switch 5 u 0.49 crossing 89.418767916391
+scaled fourth -0.05593942068 log10 q 33.86546501 log10 |q'/q| 114.1618794
+switch 5 u 0.51 crossing 89.418767916391
+scaled fourth 0.05396163243 log10 q 33.85504255 log10 |q'/q| 114.1723052
+switch 2.75 u 1 crossing 89.418767916391
+scaled fourth 0.7954951288 log10 q -38.83407748 log10 |q'/q| 11.89894389
+Product law K=1000 c=0.01
+third cumulant 87715760.98 (3.22) RHS 1.6847491156e+17 (3.26) bound 349.91420002

@@ -1,0 +1,1 @@
+Verified exact full-alphabet eigenvectors and phase mass ratios for 240 systems

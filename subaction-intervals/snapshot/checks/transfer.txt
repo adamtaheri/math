@@ -1,0 +1,4 @@
+4 letters, 10 states, beta = 7.5 pressure = 0.000552633258158878 four relative errors below 1e-55
+6 letters, 18 states, beta = 4.5 pressure = 0.0111697911797887 four relative errors below 1e-55
+10 letters, 34 states, beta = 2.25 pressure = 0.262024895663314 four relative errors below 1e-55
+Four-symbol rational error majorant < 1/1000 at both test scales for j >= 3

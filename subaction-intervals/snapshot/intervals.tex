@@ -1,0 +1,365 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,margin=1.02in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,enumitem,booktabs,hyperref}
+\definecolor{ink}{HTML}{112F45}
+\definecolor{teal}{HTML}{00695B}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdfauthor={adamtaheri},pdftitle={Prescribing zero-temperature subaction limits with two maximizing fixed points}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} PRESCRIBED SUBACTION LIMITS}
+\fancyhead[R]{\small\sffamily\color{teal} THERMODYNAMIC FORMALISM}
+\fancyfoot[L]{\small\sffamily\color{ink} 28 DECEMBER 2026}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength\parindent{1em}
+\setlength\parskip{2pt}
+\setlength\emergencystretch{2em}
+\setlist{itemsep=2pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\renewcommand*{\HyperDestNameFilter}[1]{p3-#1}
+\newcommand{\papertitle}[1]{\thispagestyle{plain}\noindent
+{\sffamily\small\bfseries\color{teal} THERMODYNAMIC FORMALISM \hfill 28 DECEMBER 2026\par}
+\vspace{10pt}\noindent
+{\LARGE\raggedright\bfseries\color{ink}#1\par}
+\vspace{6pt}\noindent
+{\color{teal}\rule{2.6em}{1.3pt}\par}}
+\begin{document}
+\begingroup
+\setlength\abovedisplayskip{5pt}
+\setlength\belowdisplayskip{5pt}
+\setlength\abovedisplayshortskip{3pt}
+\setlength\belowdisplayshortskip{3pt}
+\papertitle{Prescribing zero-temperature subaction limits\\with two maximizing fixed points}
+\medskip
+\noindent\href{https://github.com/adamtaheri}{\textbf{@adamtaheri}}\enspace
+\textsf{Project direction and coordination}
+\begin{abstract}
+We construct fixed Lipschitz potentials on one-sided full shifts. On four symbols both log eigenfunctions and log cylinder probabilities, divided by inverse temperature, can fail to converge. On six symbols we prescribe every closed interval in the sharp range for subaction differences in a marker model with two fixed Aubry points. Weak convergence can coexist with failure of an exponential rate for one letter. We compute all subsequential large deviation rates.
+
+\end{abstract}
+
+\section{Statements}
+
+On a one-sided full shift use distance $2^{-m}$ for common prefix length $m$. For a potential $\phi$ and $\beta>0$ write $P=P_{\rm top}(\beta\phi)$ and use
+\[
+ \mathcal L_\beta u(y)=\sum_{\sigma x=y}e^{\beta\phi(x)}u(x),\qquad
+ \mathcal L_\beta h_\beta=e^P h_\beta,\quad \mathcal L_\beta^*\nu_\beta=e^P\nu_\beta.
+\]
+Normalize the eigenprobability by $\nu_\beta(1)=1$ and the positive eigenfunction by $\nu_\beta(h_\beta)=1$. The equilibrium probability is $\mu_\beta=h_\beta\nu_\beta$. In our examples each symbol has phase $s\in\{0,1\}$ and is either a zero or a marker. Let $A_s$ denote the initial phase event, $x_s$ the all-zero fixed point in phase $s$, and
+\[
+           v_\beta=\frac1\beta\log\frac{h_\beta(x_0)}{h_\beta(x_1)}.
+\]
+A cluster set below means the set of limits along sequences $\beta\to\infty$.
+
+\begin{theorem}\label{main}
+For each fixed $M>2$ and each nonempty closed interval $[l,r]\subset[-(M-2),M-2]$ there is a Lipschitz potential on the same full shift of six symbols with the following properties.
+\begin{enumerate}
+\item Its Aubry set is exactly $\{x_0,x_1\}$. The smallest marker cost is one in each phase, and a switch costs $M$. The diagonal and off-diagonal external costs in the negative convention are $-1$ and $-M$. The pressure satisfies $\lim\beta^{-1}\log P=-1$.
+\item The cluster set of $v_\beta$ is $[l,r]$. Along each sequence with $v_\beta\to v$, $\beta^{-1}\log h_\beta$ converges uniformly to a function with value $H_s$ on $A_s$, where
+\[
+               (H_0,H_1)=(v,0)-\max(v,0)(1,1).
+\]
+For every nonempty finite word $w$ of initial and final phases $i,k$ and intrinsic cost $E(w)$,
+\[
+ \lim\beta^{-1}\log\nu_\beta[w]=-E(w)+H_k,\qquad
+ \lim\beta^{-1}\log\mu_\beta[w]=-E(w)+H_i+H_k.
+\]
+\item When $0\le l<r$, $\mu_\beta$ converges weakly to $\delta_{x_0}$ while $\beta^{-1}\log h_\beta$ and the normalized log probabilities of the phase-one zero letter under both laws fail to converge. For $[l,r]=[0,0]$ the construction can instead have convergence of all logarithmic limits and failure of weak convergence.
+\end{enumerate}
+\end{theorem}
+\endgroup
+
+This range is sharp for the class of Section~2 with common marker costs. We use a recursive choice of constants for asymmetric intervals in Section~5. Section~7 also gives a direct table on ten symbols when $M>3$ and $[l,r]\subset[-(M-3),M-3]$. The active marker cost can vary with the prescribed interval. Six symbols are necessary to prescribe every interval within this class, as proved in Section~6.
+
+\begin{theorem}\label{small}
+On four symbols, for $M>2$ one can realize $[-(M-2),M-2]$ with an Aubry set consisting exactly of two maximizing fixed points, minimum marker cost one, switch cost $M$ and the same external costs, pressure rate and subsequential formulas as in Theorem~\ref{main}. For $M=2$ the logarithmic limits exist but the equilibrium probabilities do not converge weakly.
+\end{theorem}
+
+\paragraph{Selection and large deviations.}
+In the absence of a unique maximizing measure, Mengue \cite[p.~3]{Me} asks whether the normalized log eigenfunction converges and whether every cylinder has a limiting normalized log probability. Theorem~\ref{small} with $M>2$ gives a negative answer to both questions. By \cite[Theorem~1]{Me}, convergence of the equilibrium cylinder rates would already imply selection of the log eigenfunction. Li and Sun \cite[Theorems B, E and F]{LS} relate logarithmic limits of the eigenfunction, dual law and equilibrium law for expanding systems. Our examples give exact sets of such limits for individual potentials.
+
+The distinction between weak convergence and uniqueness of the maximizing measure matters here. For instance, the formulation of \cite[Theorem~9]{Lo} suggests asking whether weak convergence alone suffices for a cylinder large deviation principle. Theorem~\ref{main} with $0\le l<r$ rules this out. Section~7 gives a direct example with a one-letter log-rate interval $[-8,-2]$. The large deviation theorem of Baraviera, Lopes and Thieullen \cite[Assumption~1 and Theorem~4]{BLT} requires a unique maximizing measure. Our examples have two ergodic maximizing measures. The earlier example in \cite[p.~7]{BLM} concerns the failure of a particular formula for the rate. Here even the limit defining a cylinder rate can fail to exist.
+
+Weak nonconvergence has important precedents \cite{CH,CRL,BGT}, including two maximizing fixed points \cite{CRL,BGT}. In particular, \cite[Theorem~1.2(3) and Corollary~3.8(4)]{BGT} already gives convergence of the normalized log eigenfunction without weak convergence when the two connecting barriers vanish. In Theorem~\ref{small} at $M=2$, both connecting barriers have positive cost and all cylinder rates converge. Throughout, \emph{maximizing fixed point} refers to maximization of the potential integral. A maximizing point mass need not itself arise as a weak limit.
+
+Leplaideur and Mengue \cite[Remark~24]{LM} ask which eigenvectors of a max-plus equation are selected. In our examples the equation permits $|v|\le M-1$. Section~5 bounds the possible differences more tightly for the common-cost model and realizes every interval within that bound. We give no classification for all potentials with those external costs.
+
+\section{A renewal calculation with marker types}
+
+Fix $M\ge2$ and use $k\ge1$ marker types of costs $b_i\ge1$ with $\min_i b_i=1$, the same in each phase. At a site charge $M$ if the next phase differs. Charge $b_i$ for a marker of type $i$. At such a marker, if the next marker is of type $j$ at distance $n$ and the intervening phases, including both endpoints, are all $s$, also charge $a_{s,ij,n}\in[0,C2^{-n}]$. Otherwise charge no extra amount. Set $\phi$ to minus this total. The finite word cost $E(w)$ includes just charges wholly determined internally, omitting the switch at the last letter and any surcharge requiring a later marker. A continuation by zeros of the final phase has exactly this cost through the word. The metric bound gives Lipschitz continuity, including at tails with no further marker.
+
+Write $S_n\phi$ for the sum of $\phi$ on the first $n$ iterates, starting at time zero. The maximum invariant mean of $\phi$ is zero. A marker or a phase switch is a defect. Every ergodic law other than the two fixed point masses sees a defect with positive probability. Thus only these two ergodic laws maximize. Define
+\[
+ S(x,y)=\lim_{\epsilon\downarrow0}\sup\{S_n\phi(z): n\ge1,\ \sigma^n z=y,\ d(z,x)<\epsilon\}.
+\]
+The Aubry set is $\{x:S(x,x)=0\}$. Suppose the first defect of $x$ occurs at index $j$, counting from zero. If $z$ agrees with $x$ through index $j+1$ and $\sigma^n z=x$ with $1\le n\le j$, the defect would occur also at $j-n$, which is impossible. A longer return pays for the defect. Both fixed points return for free.
+
+In the sign convention of \cite[\S3.3]{LM}, the external entry from $x_j$ to $x_i$ is
+\[
+ a_{ij}^{\rm ext}=\max_{\sigma y=x_i,\ y\ne x_i}\big(\phi(y)+S(x_j,y)\big).
+\]
+A return from outside the fixed point costs at least one and a connection of distinct fixed points costs at least $M$. These bounds are attained by prepending to $x_i$ a unit marker of phase $i$ for a return, or a zero of phase $j\ne i$ for a connection. Padding with zeros of the source phase costs nothing. Thus the diagonal and off-diagonal entries are $-1$ and $-M$. The max-plus equation becomes $-1+H_i=\max(-1+H_i,-M+H_{1-i})$.
+
+Ignoring all surcharges gives $P\le\log(1+\sum_i e^{-\beta b_i})+\log(1+e^{-M\beta})$ by summing the independent marker weights and the two possible phase transitions. We work at sufficiently large $\beta$ below.
+
+\paragraph{A single phase.}
+For $p>0$ set $z=e^{-p}$, $t_i=e^{-\beta b_i/2}$, $T=\operatorname{diag}(t_i)$, and define
+\[
+ R_{s,ij}=\sum_{n\ge1}(e^{-\beta a_{s,ij,n}}-1)z^n,\qquad
+ G_s=t^{\mathsf T}(I-TR_sT)^{-1}t,\qquad f_s=\log(1+G_s).
+\]
+Here $t$ is a column. For all sufficiently large $\beta$, $R_s$ and its first $p$ derivative are $O(\beta)$ uniformly for $p\ge0$ by geometric decay. Therefore $G_s=(1+o(1))\sum_i t_i^2$ and $\partial_p f_s=o(1)$ uniformly. Matrix blocks with zero cross entries in $R_s$ contribute additively to $G_s$.
+
+Let $Z_s(n)$ sum $e^{-\beta E(w)}$ over length-$n$ words of phase $s$ and $W_s=\sum_{n\ge1} Z_s(n)z^n$. The matrix for a complete gap with half weights at both markers is
+\[
+       K_s=\frac{z}{1-z}tt^{\mathsf T}+TR_sT .
+\]
+All its entries are strictly positive. In the domain of convergence, counting the all-zero words and then words with leading zeros, a first marker, any number of complete gaps and trailing zeros gives
+\begin{equation}\label{single}
+ 1+W_s=\frac1{1-z}+\frac{z}{(1-z)^2}t^{\mathsf T}(I-K_s)^{-1}t
+      =\frac1{1-z(1+G_s)}.
+\end{equation}
+The second equality uses the rank-one inverse identity. The positive series converges precisely when the Perron root of $K_s$ is below one. This root decreases strictly from infinity to zero as $p$ increases. At equality the determinant identity gives $1-z(1+G_s)=0$. Hence the phase pressure $p_s$ solves $p_s=f_s(\beta,p_s)$, and is asymptotic to $\sum_i e^{-\beta b_i}$. This proves the claimed log pressure rate when some $b_i=1$, by the earlier upper bound and $P\ge p_s$.
+
+\paragraph{Joining phases.}
+Maximal phase runs interact only through the switch weight $\eta=e^{-M\beta}$. Summing alternating runs gives the convergence criterion $\eta^2 W_0W_1<1$ with both series finite. Thus $P$ is the unique $p>\max p_s$ satisfying
+\begin{equation}\label{prod}
+ D_0(p)D_1(p)=\eta^2,\qquad D_s(p)=1/W_s=e^{p-f_s(\beta,p)}-1 .
+\end{equation}
+Indeed intrinsic weights are cylinder suprema, and the series abscissa equals pressure. Write $D_s=D_s(P)$. We have $D_s'=\partial_pD_s(P)=1+o(1)$ and $D_s=(1+o(1))(P-p_s)$, also for exponentially small differences. Adding $u\mathbf1_{A_0}$ to $\beta\phi$ replaces the first factor by $D_0(p-u)$. Differentiating the root and using the pressure derivative gives
+\begin{equation}\label{phaseprob}
+ \frac{\mu_\beta(A_0)}{\mu_\beta(A_1)}
+           =\frac{D_0'}{D_1'}\frac{D_1}{D_0}.
+\end{equation}
+If $\Delta=p_0-p_1$, it follows that
+\begin{equation}\label{asinh}
+ \log(D_1/\eta)=\operatorname{arsinh}(\Delta/(2\eta))+o(1).
+\end{equation}
+In fact set $c_s=D_s/(P-p_s)=1+o(1)$ and write $P-p_1=\eta e^u/\sqrt{c_0c_1}$, $P-p_0=\eta e^{-u}/\sqrt{c_0c_1}$. Then $\sinh u=\Delta\sqrt{c_0c_1}/(2\eta)$. A positive multiplicative change $1+o(1)$ in the argument changes $\operatorname{arsinh}$ by $o(1)$ uniformly, by its derivative in log scale.
+
+\section{Eigenfunctions and all cylinder rates}
+
+By the dual eigenmeasure equation, first runs of length $n$ contribute $\eta e^{-nP} Z_s(n)\nu_\beta(A_{1-s})$ to $\nu_\beta(A_s)$. The event of no switch has probability zero, since the first $n$ letters without a switch have probability bounded by $e^{-nP}Z_s(n)\to0$. Thus
+\[
+           \nu_\beta(A_0)/\nu_\beta(A_1)=\eta/D_0=D_1/\eta .
+\]
+Write $h=h_\beta$. In the eigenfunction equation let $C_s$ be the contribution to $h$ from prepending a letter of phase $s$ to a future starting in phase $1-s$, including the factor $e^{-P}$. This is independent of that future. Indeed normalized iterates $e^{-nP}\mathcal L_\beta^n1$ converge to $h$ by the Ruelle theorem. Only the last marker of a prepended run could read a marker in the future, and an intervening switch prevents this. Thus the weight and eigenfunction on the newly prepended opposite-phase letter see no more of the future.
+
+Iterating backward until the first switch gives
+\[
+ h(x_s)=C_{1-s}(1+W_s),\qquad C_s=\eta C_{1-s}W_s,\qquad
+ \frac{h(x_0)}{h(x_1)}=\frac{1+D_0}{1+D_1}\frac{D_1}{\eta}.
+\]
+The remainder at fixed $\beta$ is bounded by a constant times $e^{-nP}Z_s(n)$ and tends to zero. For arbitrary $y\in A_s$ one has uniformly $h(y)/h(x_s)\to1$. Indeed a possible crossing surcharge only reduces preimage weights. For $m=\lceil\beta\rceil$ retain the predecessor of $m$ zero letters in phase $s$. For the padded future and $x_s$, the weight of any further prepended word differs by a factor between $e^{-C\beta2^{-m}}$ and one. Indeed, only its last marker can incur a new surcharge, at a distance of at least $m+1$. Consequently
+\[
+       1\ge h(y)/h(x_s)\ge e^{-mP-C\beta2^{-m}}\longrightarrow1.
+\]
+This comparison with $h(x_s)$ again follows from the normalized iterates. We obtain
+\[
+       v_\beta=\beta^{-1}\operatorname{arsinh}(\Delta/(2\eta))+o(1/\beta).
+\]
+Along any subsequence with $v_\beta\to v$ and $|v|<M$, $\beta^{-1}\log\nu_\beta(A_s)\to H_s$ by the ratio and normalization. Since $\nu_\beta(h)=1$, the eigenfunction log limits have the same values. For instance, $1=\nu_\beta(h)=(1+o(1))\sum_s h(x_s)\nu_\beta(A_s)$, so the ratio of the two values fixes their common scale. The limiting function $H(y)=H_s$ on $A_s$ satisfies the calibrated subaction equation
+\[
+ H(y)=\max_{\sigma x=y}\big(\phi(x)+H(x)\big).
+\]
+A same-phase zero gives equality and every opposite-phase predecessor costs at least $M>|v|$.
+
+For a nonempty word $w$ of length $n$ ending in phase $k$,
+\[
+ e^{-mP-C\beta2^{-m}}\nu_\beta(A_k)
+ \ \le\ e^{nP+\beta E(w)}\nu_\beta[w]
+ \ \le\ \nu_\beta(A_k)+\eta\nu_\beta(A_{1-k}).
+\]
+For the upper bound split the following tail according to its phase. For the lower bound append $m$ zeros in phase $k$ and require the next phase to be $k$. Apply the dual equation through the padded word. The rightmost extra term is exponentially negligible since $|v|<M$. This gives both cylinder formulas, using $\mu_\beta=h\nu_\beta$ for the second.
+
+The cylinder basis and compactness give the full subsequential large deviation principle, with rate the supremum of the negative cylinder log limits over prefixes. Indeed the lower bound follows from cylinders inside an open set, and for any number below the infimum of the rate on a closed set we cover that set by finitely many cylinders whose negative log limits exceed the number. For $\mu_\beta$ the rate is infinite on paths with infinitely many defects. On a path eventually constant at $x_k$, starting in phase $i$, it is the total cost minus $(H_i+H_k)$. For $\nu_\beta$ omit $H_i$. The one-letter cylinder consisting of the zero of phase $s$ has equilibrium log rate $2H_s$. Thus distinct limiting differences give distinct rates.
+
+\section{An alternating scalar table}
+
+Let $N_j=2^{j+1}-1$, $L_j=2^{N_j}$ for $j\ge1$. Use the arrays
+\[
+ c_{0,1}=1/2,\qquad c_{s,N_j}=c_{s,N_j+1}=1/L_j\quad(s=j\bmod2),
+ \qquad c_{s,n}=0\ \text{otherwise}.
+\]
+Write $U=\sum_{n\ge1}(e^{-\beta c_{0,n}}-1)e^{-np}$ and $V$ for the corresponding phase-one series. For $p=O(e^{-\beta})$, $p\ge0$, the difference $U-V$ is bounded and, uniformly for $\beta=L_j u$ and $2/5\le u\le1$,
+\begin{equation}\label{table}
+             (-1)^{j+1}(U-V)=1-2e^{-u}+o(1).
+\end{equation}
+Indeed replacing $p$ by zero costs $O(\beta e^{-\beta})$ by geometric decay. At zero the difference is
+$-(1-e^{-\beta/2})+2\sum_{i\ge1}(-1)^{i+1}(1-e^{-\beta/L_i})$.
+Use the alternating-series bound. Earlier pairs saturate with total error bounded by $2j\exp(-2L_j/(5L_{j-1}))$ for $j\ge2$, later ones cost at most $2\sum_{i>j}L_j/L_i=o(1)$, and the current pair gives the formula. In particular there are both exact zeros and values bounded away from zero for arbitrarily large $\beta$ when $p=p_1(\beta)$, which is continuous.
+
+We shall use repeatedly the multiplicative comparison
+\begin{equation}\label{comp}
+          \Delta=(1+o(1))(G_0-G_1)(\beta,p_1(\beta)).
+\end{equation}
+Apply the mean value theorem first to $p-f_0(\beta,p)$ between $p_1$ and $p_0$, then to $\log(1+G)$ at $p_1$. Both derivative factors tend uniformly to one. In particular the comparison preserves exact zero and the sign, even if the difference is very small.
+
+\paragraph{Symmetric intervals.}
+First take one active marker of cost $d$ in each phase with surcharges $c_{s,n}$, and optionally additional unit markers without any surcharges involving them. With $x=e^{-d\beta}$ the neutral blocks cancel, giving
+\[
+                G_0-G_1=\frac{x^2(U-V)}{(1-xU)(1-xV)} .
+\]
+For the four-symbol system use $d=1$ and no additional markers. For six symbols and $l=-r$ use $d=(M-r)/2$ and one neutral marker. For ten symbols use the same $d$ and three neutral markers. In all three cases $d\ge1$ and $M\ge2d$. Equations \eqref{asinh}--\eqref{comp} yield both extremal normalized differences $\pm(M-2d)$ at $\beta=L_j$ along alternating parities and rule out any larger absolute limit. Continuity in $\beta$ gives the entire intervening interval. This proves the range claim of Theorem~\ref{small} and the symmetric part of Theorem~\ref{main}.
+
+When $M=2d$, $\Delta/\eta$ has subsequential limits $\pm(1-2/e)$. By \eqref{asinh} and \eqref{phaseprob} the two limiting phase weights are distinct despite $v_\beta\to0$. The equilibrium probability of any marker or switch goes to zero since mean cost is at most $\log(2(k+1))/\beta$ by the variational principle. Thus weak convergence fails although all logarithmic limits exist.
+
+
+\section{All intervals on six symbols}
+
+\paragraph{Upper bound for the class.}
+The class in Section~2 uses the same finite list of marker costs $b_i\ge1$ in both phases. Allow any finite number of types. Since $\|TR_sT\|=O(\beta e^{-\beta})$, the inverse series gives
+\[
+     G_s=\sum_i e^{-\beta b_i}+O(\beta e^{-2\beta}).
+\]
+Thus $\Delta=O(\beta e^{-2\beta})$ by \eqref{comp}. Equations \eqref{asinh} and the eigenfunction ratio in Section~3 imply that every cluster value satisfies $|v|\le M-2$ for $M\ge2$. The cluster set is a nonempty compact interval since $v_\beta$ is bounded and continuous for large $\beta$. The bound uses common base costs and the specified exponential decay of the surcharges.
+
+\paragraph{Choice of active cost.}
+Use a neutral marker of cost one and an active marker of cost $d=(M-r)/2\ge1$ in each phase. A surcharge applies only when both markers are active with no intervening marker of either kind. By reflection and the symmetric construction, it remains to treat $-r<l\le r$ with $r>0$. Let $D=U-V$ be the difference of the two active series evaluated at $p=p_1(\beta)$, using the arrays to be specified below. The scalar comparison gives
+\begin{equation}\label{signed}
+           \Delta/\eta=(1+o(1))e^{r\beta}D .
+\end{equation}
+For $l=r>0$ it suffices to put a surcharge $1/2$ at distance one in phase one alone, so that $D\to1$. Now assume $-r<l<r$. Define
+\[
+ a=r-|l|>0,\qquad
+ B(\beta)=\epsilon\,e^{-a\beta}\log\beta,\qquad
+ \epsilon=\begin{cases}1&l\ge0,\\-1&l<0.\end{cases}
+\]
+We construct a single fixed table with $D\ge B$ for large $\beta$, touching $B$ up to a relative $o(1)$ along one sequence and bounded below by a positive constant along another. The table depends on the interval but never changes with the temperature at which the resulting potential is used.
+
+\paragraph{Nine distances per scale.}
+Set $n_j=9(j-1)+1$, $T_1>\max(2048,1/a)$ and $T_{j+1}=\exp((a+2)T_j)$. At distances $n_j+h$, $0\le h\le8$, put the following ordered lists of surcharges in phases zero and one, respectively, with each entry divided by $T_j$.
+\[
+ A(\theta_j)=(1+\theta_j,3,3,3,3,3,3,3,3),\qquad
+ C=(2,2,2,2,2,4,4,4,4).
+\]
+Here $|\theta_j|\le1/2$. The inequality $4/T_j\le 2^{-n_j-8}$ verifies the Lipschitz condition. Phase one's pressure $p_1(\beta)$ is fixed by these choices independently of every $\theta_j$. With indices beginning at zero define
+\[
+ F_{p,\theta}(u)=\sum_{h=0}^8 e^{-hp}\big(e^{-A_h(\theta)u}-e^{-C_hu}\big).
+\]
+The contribution to $D$ is $e^{-n_jp}F_{p,\theta_j}(\beta/T_j)$, always at the actual $p=p_1(\beta)$. For $z=e^{-u}$,
+\[
+               F_{0,0}(u)=z-5z^2+8z^3-4z^4=z(1-z)(1-2z)^2.
+\]
+For sufficiently small fixed $\delta>0$, $F_{p,\theta}>0$ outside $[1/2,1]$ on $u>0$ whenever $0\le p\le\delta$ and $|\theta|\le\delta$. Indeed the derivative at zero is positive uniformly by continuity. For large $u$ the first positive term $e^{-(1+\theta)u}$ dominates all negative terms uniformly. On the remaining compact set use the displayed factorization. At $\theta=-\delta$ the minimum on $[1/2,1]$ is strictly positive for small $p$, whereas at $\theta=\delta$ the value at $\log2$ is strictly negative.
+
+\paragraph{Choosing the table recursively.}
+Take $\theta_1=0$. Given the earlier parameters, let $S_j(\beta;\theta)$ be the sum through block $j$ with current parameter $\theta$, retaining the exact $p_1(\beta)$. Choose the unique $\theta_j\in[-\delta,\delta]$ with
+\[
+ \min_{T_j/2\le\beta\le T_j}
+            (S_j(\beta;\theta_j)-B(\beta))=0
+\]
+whenever possible, and zero otherwise. This is a definition by minimization on a compact interval. The current block has derivative $-e^{-n_j p} u e^{-(1+\theta)u}<0$ for $u=\beta/T_j$ in this window. Hence the minimum depends continuously and strictly decreasingly on the parameter. On that window, earlier terms in absolute value sum to $O(j\exp(-T_j/(4T_{j-1})))$ for $j\ge2$. Also $n_jp_1(\beta)=o(1)$ and $B=o(1)$ uniformly. The two opposite signs just established show that the choice is possible for all large $j$. Repeating the sign comparison for arbitrarily small positive parameters gives $\theta_j\to0$.
+
+Throughout the window the remaining terms are nonnegative for large $j$, and total $O(T_j/T_{j+1})$ since $|F_{p,\theta}(u)|\le C' u$ near zero. This is $o(e^{-a T_j})$. Hence $D\ge B$ there, with $D=B+o(e^{-aT_j})$ at a minimizing point. At $\beta=T_j$ one has $D\to F_{0,0}(1)>0$. Outside all windows at sufficiently large $\beta$, all terms are nonnegative, and the first exceeds $c e^{-\beta/T_1}$ by dominance of its leading exponential. This exceeds $|B|$ eventually. These bounds prove all the required properties without replacing $p_1$ by zero in a cancellation of exponential precision.
+
+\paragraph{Recovering the endpoints.}
+From the absolute bounds on $R_s$, $D=O(\beta)$. If $l\ge0$, \eqref{signed} gives $\Delta/\eta\ge(1-o(1))e^{l\beta}\log\beta$, while the upper exponential rate is at most $r$. If $l<0$, the negative part has exponential rate at most $|l|$ and the positive part at most $r$. At minimizing points the signed ratio is asymptotic to $\epsilon e^{|l|\beta}\log\beta$. At $T_j$ it is asymptotic to $F_{0,0}(1)e^{r\beta}$. Applying \eqref{asinh} proves the two endpoints, including zero. Continuity supplies every intermediate value. When $0\le l<r$ the ratio tends to positive infinity even for $l=0$. Equation \eqref{phaseprob} then gives mass tending to one in phase zero, and vanishing defect probability gives weak convergence to $\delta_{x_0}$. This proves Theorem~\ref{main}.\hfill$\square$
+
+\section{Why four symbols cannot prescribe every interval}
+
+The class in Section~2 has $2(k+1)$ symbols. With $k=1$ the marker cost is necessarily one. We show that if a nondegenerate cluster interval in this case has maximum absolute endpoint $R$, then
+\[
+            R=M-2\quad\text{or}\quad R\le\max(0,M-3).
+\]
+For every $M>2$ this excludes, for example, some symmetric intervals strictly inside the bound of Section~5. Together with the six-symbol construction this proves minimality \emph{within the common-cost model}. It imposes no restriction on general Lipschitz potentials on four symbols.
+
+Use $\log 0=-\infty$. Suppose instead $\max(0,M-3)<R<M-2$ and put $\alpha=M-2-R\in(0,1)$. In the one-marker model put
+\[
+ D_*(\beta)=\sum_{n\ge1}(e^{-\beta a_{0,n}}-e^{-\beta a_{1,n}}).
+\]
+At $p=p_1(\beta)$ the actual series difference is $D_*+O(\beta e^{-\beta})$, by the bound on its $p$ derivative. The scalar formula with $d=1$ gives
+$\Delta/\eta=(1+o(1))e^{(M-2)\beta}(D_*+O(\beta e^{-\beta}))$.
+Since $\lvert\operatorname{arsinh}(y)\rvert=\log(1+|y|)+O(1)$, the positive value $R=\limsup |v_\beta|$ forces
+\[
+       \limsup_{\beta\to\infty}\beta^{-1}\log|D_*(\beta)|=-\alpha .
+\]
+Indeed the actual series difference first has this exponent, and the error has strictly smaller exponent.
+
+For $0<c<\alpha$ put $y_{s,n}=e^{-a_{s,n}}$ and consider the finite signed measure
+\[
+       \lambda=\sum_{s=0}^1\sum_{n\ge1}(-1)^s(1-y_{s,n})\delta_{y_{s,n}} .
+\]
+Absolute summability follows from the exponential decay of the surcharges. Its $m$th moment is $D_*(m)-D_*(m+1)=O(e^{-cm})$. Thus its Cauchy transform $\int(z-y)^{-1}\,d\lambda(y)$, initially expanded at $|z|>1$, has a Laurent expansion converging throughout $|z|>e^{-c}$. The transform agrees with this holomorphic continuation in the upper half-plane there by the identity theorem. For any $x\in(e^{-c},1)$ multiply its value at $x+i\epsilon$ by $i\epsilon$ and let $\epsilon\downarrow0$. Continuation gives zero, while dominated convergence gives $\lambda(\{x\})$.
+
+Thus for every positive surcharge below $c$ the two arrays have equal multiplicities. Cancelling these terms in the absolutely convergent differences from one leaves a finite sum of signed terms $e^{-\beta a}-1$. The constants cancel by decay. The sum is not identically zero by the finite exponent above. Its leading exponential must have exponent $-\alpha$ and fixed sign. It dominates the $O(\beta e^{-\beta})$ error. The normalized log ratio therefore tends to $R$ or $-R$, contradicting nondegeneracy. \hfill$\square$
+
+\section{An alternative without recursive minimization}
+
+Assume $M>3$ and $[l,r]\subset[-(M-3),M-3]$. The symmetric case on ten symbols was treated in Section~4. For the asymmetric case reset $U,V$ to the series of Section~4. We treat $-r<l\le r$, $r>0$. Reflecting the phase names covers intervals extending farther in the negative direction. Use four markers in each phase, two principal markers of cost $d=(M-r)/3$, a special marker of cost $b=(M-|l|)/2$, and a neutral marker of cost one. Both $d,b\ge1$. Put $x=e^{-d\beta}$. All cross-block surcharges are zero.
+
+In the two principal types the matrices of series $R_s$ are
+\[
+         R_0^{\rm pr}=\begin{pmatrix}U&U\\U&V\end{pmatrix},
+       \qquad R_1^{\rm pr}=\begin{pmatrix}U&V\\U&U\end{pmatrix}.
+\]
+Each entry means the corresponding array $c_{s,n}$ on an ordered pair of successive principal markers. Direction matters in the second matrix. Write $D=U-V$, $H=(3U+V)/2$. In the orthonormal basis $(1,1)/\sqrt2,(1,-1)/\sqrt2$ the matrices become
+\[
+        \begin{pmatrix}H&D/2\\D/2&-D/2\end{pmatrix},
+        \qquad
+        \begin{pmatrix}H&D/2\\-D/2&D/2\end{pmatrix}.
+\]
+Consequently the principal contributions are $2x/(1-x S_s)$, where
+\[
+ S_0=H+\frac{xD^2}{4(1+xD/2)},\qquad
+ S_1=H-\frac{xD^2}{4(1-xD/2)}.
+\]
+Their difference is exactly
+\begin{equation}\label{squared}
+ G_0^{\rm pr}-G_1^{\rm pr}
+ =\frac{x^3D^2}{(1-x^2D^2/4)(1-xS_0)(1-xS_1)} .
+\end{equation}
+The denominator tends to one. The expression is always nonnegative for large $\beta$, and vanishes at the exact crossings of the scalar tables, with no uncancelled remainder.
+
+For the special marker use a self-surcharge $2^{-n}$ in phase one and zero in phase zero if $l\ge0$. Exchange these choices if $l<0$. At $p=p_1$ the corresponding nonzero series is $-Q$, where
+\[
+ Q=\sum_{n\ge1}(1-e^{-\beta2^{-n}})e^{-np_1}
+     =\log_2\beta+O(1).
+\]
+Indeed replacing $p_1$ by zero costs $O(\beta e^{-\beta})$. Below $\lfloor\log_2\beta\rfloor$ the errors from one sum to a bounded amount by geometric scale separation, as do the terms above it. The special contribution to $G_0-G_1$ is exactly
+\[
+             \epsilon\,e^{-2b\beta}\frac{Q}{1+e^{-b\beta}Q},
+        \qquad \epsilon=1\ \text{if } l\ge0,\quad
+                \epsilon=-1\ \text{if } l<0.
+\]
+
+Divide the sum of these two differences by $\eta$ and apply \eqref{comp}. Thus $\Delta/\eta$ is a positive factor tending to one times
+\[
+         (1+o(1)) e^{r\beta}D^2+
+           \epsilon(1+o(1)) e^{|l|\beta}\log_2\beta ,
+\]
+with separate multiplicative errors on the two terms. When $\epsilon=1$ this gives $l\le\liminf v_\beta\le\limsup v_\beta\le r$ by \eqref{asinh}. At zeros of $D$ the lower endpoint occurs, and at $\beta=L_j$ the upper endpoint occurs. Even at $l=0$, $\Delta/\eta\to+\infty$ by the logarithm. Hence $\mu_\beta(A_0)\to1$ and the defect bound gives weak convergence to $\delta_{x_0}$. If $l<0$, the two terms bound the signed sum from either side, so its normalized inverse hyperbolic sine has no limits outside $[l,r]$. Its endpoint $l$ occurs at zeros and $r$ at $\beta=L_j$, since $|l|<r$. Continuity again supplies every intermediate limit. This completes the proof. \hfill$\square$
+
+\paragraph{A numerical choice of costs.}
+With $M=7$, $l=1$ and $r=4$, the four costs are $1,1,3,1$. The equilibrium probabilities converge to $\delta_{x_0}$. Since $H_1=-v$ throughout this interval, the phase-one zero letter has normalized log probabilities under $\mu_\beta$ with cluster set $[-8,-2]$. A weak limit therefore loses information even about the exponential scale of one letter.
+
+\paragraph{Contributions and verification.}
+\href{https://github.com/adamtaheri}{@adamtaheri} directed and coordinated the project. AI systems contributed substantially to the mathematical development, proof construction, writing, computational checks, review and revision. The arguments are written proofs. The accompanying computations check finite examples. No Lean formalization or human peer review is claimed.
+
+\begin{thebibliography}{10}\small\raggedright
+\bibitem{Me} J. K. Mengue. \emph{Large deviations for equilibrium measures and selection of subaction}. \arx{1608.05881v2}. Questions 1--3 and Theorem 1. \href{https://doi.org/10.1007/s00574-017-0044-x}{Bull. Braz. Math. Soc. 49 (2018), 17--42}.
+\bibitem{LS} Z. Li and Y. Sun. \emph{Tropical thermodynamic formalism}. \arx{2408.10169v3}. \href{https://doi.org/10.1016/j.aim.2026.110864}{Advances in Mathematics (2026)}.
+\bibitem{Lo} A. O. Lopes. \emph{Ergodic Optimization and Ground States: a brief Introduction}. \arx{2605.13342v1}, Section 4.
+\bibitem{BLT} A. Baraviera, A. O. Lopes and P. Thieullen. \emph{A large deviation principle for the equilibrium states of H\"older potentials: the zero temperature case}. \href{https://doi.org/10.1142/S0219493706001657}{Stochastics and Dynamics 6 (2006), 77--96}. Numbering follows the \href{https://www.math.u-bordeaux.fr/~pthieull/Recherche/Preprints/sd-04-040.pdf}{author version}.
+\bibitem{BLM} A. T. Baraviera, A. O. Lopes and J. K. Mengue. \emph{On the selection of subaction and measure for a subclass of potentials defined by P. Walters}. \arx{1106.5379v1}.
+\bibitem{CH} J.-R. Chazottes and M. Hochman. \emph{On the zero-temperature limit of Gibbs states}. \arx{0907.0081}.
+\bibitem{CRL} D. Coronel and J. Rivera-Letelier. \emph{Sensitive dependence of Gibbs measures at low temperatures}. \arx{1411.3309v2}, Corollary 1.1 and Appendix A.
+\bibitem{BGT} R. Bissacot, E. Garibaldi and P. Thieullen. \emph{Zero-temperature phase diagram for double-well type potentials in the summable variation class}. \arx{1512.08071v2}, Theorem 1.2, Corollary 3.8 and Section 5.
+\bibitem{LM} R. Leplaideur and J. K. Mengue. \emph{On the selection of subaction and measure for perturbed potentials}. \arx{2404.02182v1}, Theorem A and Remark 24. \href{https://doi.org/10.1017/etds.2025.10255}{Ergodic Theory Dynam. Systems 46 (2026), 660--694}.
+\end{thebibliography}
+\end{document}
+

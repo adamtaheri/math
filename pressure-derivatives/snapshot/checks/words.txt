@@ -1,0 +1,2 @@
+Exact four-letter renewal test: 349524 words, both starting phases
+Six-symbol product test: cumulants and strict-CDF atom counts through length 60

@@ -2,7 +2,7 @@
 
 [All projects](README.md) · [SHA-256 manifest](SHA256SUMS)
 
-Each `snapshot/` is the complete file tree of one public Git commit as of 28 December 2026. The files, paths within the project and executable flags match the source tree. The links below download those exact versions. The nine project introductions and collection index are new. This repository starts with a fresh history.
+The nine original projects each preserve a public Git tree. The three [dynamics preprints](#dynamics-preprints) each preserve the files from a separate source package. Every project includes its own introduction and a `snapshot/` directory containing the original files, relative paths and executable flags.
 
 ## Check a download
 
@@ -22,7 +22,7 @@ do
 done
 ```
 
-The tree identifies the filenames, contents, subdirectories and Git file modes. The source commit identifies the version in its original repository.
+The tree identifies the filenames, contents, subdirectories and Git file modes. Where a project came from a public repository, the source commit identifies that version.
 
 ## Project versions
 
@@ -89,10 +89,35 @@ The tree identifies the filenames, contents, subdirectories and Git file modes. 
 - Commit `7b2ea8e9a4e45e2961c17981208fb7aa6e16b9ad`
 - Tree `101cb42a80a0dded533ef06558ae297fcf09161c`
 
+## Dynamics preprints
+
+The three snapshots below contain the complete contents of the 28 December 2026 source packages inside their top-level directories. Each input ZIP digest identifies the original package. Use the local file manifests to check the extracted copies. The ZIPs themselves are not part of the collection.
+
+### [Sharp thresholds for the derivatives of a fixed pressure](pressure-derivatives/)
+
+13 files · [Paper](pressure-derivatives/snapshot/derivatives.pdf) · [Source manifest](pressure-derivatives/snapshot/SHA256SUMS) · [Reproduction instructions](pressure-derivatives/snapshot/README.md)
+
+- Input ZIP SHA-256 `4270b03aff45380879d09b0e0680e26d51ea6b31497577cfac7f7e0bea39f393`
+- Tree `6a4ac30a11c788e62bf2013c9e80d5f9ab390a05`
+
+### [Prescribing zero-temperature subaction limits](subaction-intervals/)
+
+11 files · [Paper](subaction-intervals/snapshot/intervals.pdf) · [Source manifest](subaction-intervals/snapshot/SHA256SUMS) · [Reproduction instructions](subaction-intervals/snapshot/README.md)
+
+- Input ZIP SHA-256 `6b18ae4d0254851e706549023e12f419d2fbe9e81cb48037b983c6ad249f76fe`
+- Tree `33171cdd5b2f3808e033142f3245d187b53a2dce`
+
+### [Zero-temperature limits and balanced tropical eigenpairs](balanced-eigenpairs/)
+
+11 files · [Paper](balanced-eigenpairs/snapshot/selection.pdf) · [Source manifest](balanced-eigenpairs/snapshot/SHA256SUMS) · [Reproduction instructions](balanced-eigenpairs/snapshot/README.md)
+
+- Input ZIP SHA-256 `61c7b9bb11cea51a0cffea094be76e95fab304c544091be8ef1c0e521c98ed88`
+- Tree `c2b25d361788b3363b0ce25c2f6fad673093a8ec`
+
 ## Verification scope
 
-The collection contains 488 original files, including 385 Lean sources. All files were compared with their pinned public Git objects. All 418 entries in the nine original checksum lists matched. The nested Rényi ZIP contains the same 14 files as its enclosing project, excluding the ZIP itself.
+The nine original snapshots contain 488 files, including 385 Lean sources. They match the original Git trees. All 418 entries in the nine original checksum lists matched. The nested Rényi ZIP contains the same 14 files as its enclosing project, excluding the ZIP itself. Letac’s one-light result is a special case of Green’s Problem 28. No independent replay of that exact public commit is claimed.
 
-These checks establish file identity. They do not replay the proofs or assess technical correctness, historical priority or peer review. Letac’s one-light result is a special case of Green’s Problem 28. No independent replay of that exact public commit is claimed.
+The three dynamics snapshots contain 35 files. All 32 entries in their three checksum lists matched. On 28 December 2026, all ten finite checks reproduced the supplied outputs on Python 3.12.14 with mpmath 1.3.0 and python-flint 0.8.0 where required. The three papers present written proofs with AI review. The computations test finite cases and do not establish the limiting arguments. No Lean verification of these three preprints, human peer review or priority is claimed.
 
 Follow each project’s instructions separately. Start the commands on its introduction page in that project’s folder. In the original documentation, “repository root” means the corresponding `snapshot/` directory. Lean versions and dependencies vary by project. The original notes, citations and verification records retain their original scope and dates.

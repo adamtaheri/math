@@ -1,0 +1,2 @@
+99 rational block tests and 693 signed moment identities passed
+Six letters, direct and finite-state cost counts agree on 55986 words

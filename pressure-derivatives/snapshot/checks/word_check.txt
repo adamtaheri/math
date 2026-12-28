@@ -1,0 +1,2 @@
+349525 words (including empty) checked through length 9
+All coefficients of the cleared two-phase identity agree.

@@ -1,0 +1,6 @@
+length 1 words 10 both final phases agree
+length 2 words 100 both final phases agree
+length 3 words 1000 both final phases agree
+length 4 words 10000 both final phases agree
+length 5 words 100000 both final phases agree
+405 exact rational tests of the squared difference passed

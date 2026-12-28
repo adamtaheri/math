@@ -1,0 +1,401 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[letterpaper,margin=1.02in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,enumitem,booktabs,hyperref}
+\definecolor{ink}{HTML}{112F45}
+\definecolor{teal}{HTML}{00695B}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdfauthor={adamtaheri},pdftitle={Zero-temperature limits and balanced tropical eigenpairs}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} ZERO-TEMPERATURE LIMITS}
+\fancyhead[R]{\small\sffamily\color{teal} BALANCED TROPICAL EIGENPAIRS}
+\fancyfoot[L]{\small\sffamily\color{ink} 28 DECEMBER 2026}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength\parindent{1em}
+\setlength\parskip{2pt}
+\setlength\emergencystretch{2em}
+\setlist{itemsep=2pt,topsep=3pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\renewcommand*{\HyperDestNameFilter}[1]{p1-#1}
+\newcommand{\papertitle}[1]{\thispagestyle{plain}\noindent
+{\sffamily\small\bfseries\color{teal} THERMODYNAMIC FORMALISM \hfill 28 DECEMBER 2026\par}
+\vspace{10pt}\noindent
+{\LARGE\raggedright\bfseries\color{ink}#1\par}
+\vspace{6pt}\noindent
+{\color{teal}\rule{2.6em}{1.3pt}\par}}
+\begin{document}
+\papertitle{Zero-temperature limits and balanced\\tropical eigenpairs}
+\noindent\textsf{\href{https://github.com/adamtaheri}{\textbf{@adamtaheri}} \quad Project direction and coordination}
+\par\smallskip
+{\small\noindent AI systems contributed substantially to the mathematical development, proof construction, writing and computational checks, including review and revision. The proofs are written arguments. No Lean verification or human peer review is claimed.\par}
+\begin{abstract}
+For a H\"older potential on a transitive expanding covering map, convergence of the normalized log eigenfunction of the Ruelle operator is equivalent to a large deviation principle for its equilibrium probabilities. The large deviation principle for its dual eigenprobabilities alone is also equivalent. We allow infinitely many maximizing components. A balance identity across compact separations pairs each calibrated subaction, modulo constants, with a unique normalized tropical eigendensity and conversely. Every balanced pair is realized by uniformly H\"older perturbations of the potential with uniform error at most $(h_*/2+o(1))/\beta$, where $h_*$ is the largest entropy of a maximizing measure and $\beta$ is inverse temperature. The factor $1/2$ is optimal as a universal bound. We also characterize all accumulation sets for continuously varying potentials.
+\end{abstract}
+
+\section{Statement and comparison}
+
+Let $X$ be a nonempty compact metric space. Suppose $T$ is a topologically transitive, open, continuous surjection, locally a homeomorphism. Assume that for some $\lambda>1$ and $\delta>0$,
+\[
+ d(Tx,Ty)\ge\lambda d(x,y)\qquad(d(x,y)\le \delta).
+\]
+These are transitive expanding covering maps in the sense of Li and Sun \cite{LS}. Fix $0<\alpha\le1$. For the equivalence take $\beta\to\infty$, possibly through any given sequence, and $f_\beta\to f$ uniformly with a common $\alpha$-H\"older bound. The constant family $f_\beta=f$ gives the fixed-potential case. Put
+\[
+ L_\beta u(x)=\sum_{Ty=x} e^{\beta f_\beta(y)}u(y),\qquad
+ p_\beta=P_{\rm top}(\beta f_\beta).
+\]
+Use the positive eigenfunction $h_\beta$ and dual eigenprobability $\nu_\beta$ for $e^{p_\beta}$, with $\nu_\beta(h_\beta)=1$. Write
+\[
+ \mu_\beta=h_\beta\nu_\beta,\qquad
+ V_\beta=\beta^{-1}\log h_\beta,\qquad
+ R_\beta=p_\beta/\beta-f_\beta-V_\beta+V_\beta\circ T.
+\]
+The equilibrium probability $\mu_\beta$ is invariant. The weights $e^{-\beta R_\beta(y)}$ sum to one over $Ty=x$, so $R_\beta\ge0$. We use the classical Ruelle theorem in precisely this setting \cite[Section 1.3]{LS}.
+
+\paragraph{Why a pairing rule is needed.}
+A limit of the eigenfunction fixes the cost of a backward step, but the cost is zero along every maximizing support. To recover the relative weights of those supports, we compare how often orbits cross between their neighborhoods in either direction. The comparison works even when there is no finite list of supports to enumerate.
+\newpage
+\begin{theorem}\label{thm}
+The following four assertions are equivalent.
+\begin{enumerate}[label={\rm(\roman*)},leftmargin=2.4em]
+\item $R_\beta$ converges uniformly.
+\item $V_\beta$ converges uniformly. Convergence modulo additive constants also suffices.
+\item $\mu_\beta$ satisfies a large deviation principle at speed $\beta$.
+\item $\nu_\beta$ satisfies a large deviation principle at speed $\beta$.
+\end{enumerate}
+If the limits are $R,V,I,J$, respectively, then $J=I+V$ and $I=R+I\circ T$. No finiteness condition on the maximizing measures or their supports is required.
+\end{theorem}
+
+For a probability family $\xi_\beta$ the log Laplace functional is
+$u\mapsto\beta^{-1}\log\int e^{\beta u}\,d\xi_\beta$. We use the lower bound on open sets $G$ and upper bound on closed sets $F$,
+\[
+ \liminf\beta^{-1}\log\xi_\beta(G)\ge-\inf_G I,\qquad
+ \limsup\beta^{-1}\log\xi_\beta(F)\le-\inf_F I,
+\]
+where $I$ is lower semicontinuous with values in $[0,\infty]$. On compact spaces this is equivalent to convergence of the log Laplace functionals on continuous tests to $g\mapsto\max_X(g-I)$. Pointwise convergence is uniform on compact sets of tests by the common Lipschitz bound one in the uniform norm.
+
+
+\paragraph{The inverse question.}
+Write $m=\max_{T_*\xi=\xi}\int f\,d\xi$, $g=m-f$, and $h_*=\max\{h_\xi(T):\int f\,d\xi=m,\ T_*\xi=\xi\}$. Use the two spaces
+\begin{align*}
+ \mathcal V&=\{V\in C(X): V(x)=\max_{Ty=x}(V(y)-g(y)),\ \max_X V=0\},\\
+ \mathcal J&=\{J:X\to[0,\infty]\text{ lower semicontinuous}:
+          J=g+J\circ T,\ \min_X J=0\}.
+\end{align*}
+The first consists of calibrated subactions with a chosen additive constant. The second uses the \emph{negative} of the tropical eigendensity of \cite{LS}. We use uniform convergence on $\mathcal V$ and pointwise convergence of log Laplace functionals on $\mathcal J$. A pair is \emph{realized} when $V_\beta-\max V_\beta\to V$ and the dual rate is $J$ along a family as above. In particular the normalization of $V$ here differs from the one in Theorem~\ref{thm}. For this normalization the equilibrium rate is
+\[
+                      I=J-V-\min_X(J-V).
+\]
+
+\begin{theorem}\label{inverse}
+The realized pairs form the graph of a homeomorphism from $\mathcal V$ onto $\mathcal J$. They are exactly the \emph{balanced} pairs, defined by the cut equalities in \eqref{criterion} below. Every balanced pair can be realized along the full ray by a family $f_\beta$ continuous in $\beta$ in the uniform norm with a common $\alpha$-H\"older bound and
+\begin{equation}\label{size}
+           \limsup_{\beta\to\infty}\beta\|f_\beta-f\|_\infty\le h_*/2 .
+\end{equation}
+The coefficient $1/2$ cannot be decreased uniformly over systems and targets. As $\beta$ traverses the entire continuous ray, under the same continuity assumption the possible joint accumulation sets are precisely the nonempty compact connected subsets of this graph, even if one imposes \eqref{size}.
+\end{theorem}
+
+For $h_*=0$ this allows every balanced pair with $\beta\|f_\beta-f\|_\infty\to0$. The perturbation may depend on temperature. For the fixed family $f_\beta=f$ the theorems give a necessary pairing rule and an equivalence of convergence criteria. They do not assert that all pairs occur for that single family.
+
+\newpage
+\paragraph{Relation to earlier work.}
+For a fixed potential, Li and Sun \cite[Theorem B]{LS} prove that (iii) of Theorem~\ref{thm} implies the other three assertions and that (ii) and (iv) together imply (iii). Their normalized potential after division by $\beta$ in Theorem B(i) is $-R_\beta$. Their (ii) is our (ii) and their (iii) is equivalent to our (iv) by the Laplace characterization above. We show that any one of these three conditions suffices, even with a varying potential under the stated bounds.
+
+Mengue \cite[Theorem 1]{Me} earlier proved the implication from cylinder rates to subaction selection on full shifts. His Theorem 1(3) also gives the finite-cost formula used below in the symbolic case. Remarks 3--4 following that theorem discuss subsequences and the mixing finite-type extension. On such shifts, convergence of the log rates on all cylinders is equivalent to (iii) by the clopen basis and compactness.
+
+Li and Sun \cite[Theorems C--F]{LS} establish existence, representations by the Ma\~n\'e potential and restrictions on subsequential limits. See also \cite{GLT,MO} on calibrated subactions and invariant idempotent probabilities. In a related setting of contracting iterated function systems, Mengue and Oliveira \cite[Theorems 4.8 and 4.12]{MO2} prove a large deviation principle under irreducibility of the Aubry set and give a representation assuming both the principle and log eigenfunction convergence.
+
+Our question is which \emph{pairs} of primal and dual objects are compatible in the same limit. Stationarity imposes extra conditions even when both eigen-equations hold. The argument is related to the use of communication costs for random perturbations \cite{FW}. A direct methodological precedent is the max balance of Puhalskii \cite[Theorem 2.1, Lemma 3.6 and Remark 3.9]{Puh}, drawing on Schneider and Schneider \cite{SS}. Condition 2.4 of \cite{Puh} uses a locally finite attractor set and local two-way reachability. Our maximizing set may be infinite in a compact space, and backward orbits from one point have only countably many attainable points. We use compact separations of the closure of the union of maximizing supports, an entropy argument to produce a strict gap and an inverse branch estimate to compare the costs.
+
+Leplaideur and Mengue \cite[Example 33]{LM} use an exponentially small perturbation of a symmetric two-state model to select an eigenfunction. Theorem~\ref{inverse} treats every calibrated subaction as a possible target at a given potential. Its scale depends on entropy, and its conclusion concerns logarithmic limits. Prescribing accumulation sets of ordinary Gibbs probabilities for lattice models, as in \cite{GST}, is a different problem.
+
+\section{Joint limits and distortion}
+
+By compactness, covering and expansion there is a common radius $\rho>0$ such that an inverse branch through any point of $T^{-n}x$ is defined on $B(x,\rho)$ and contracts by $\lambda^{-n}$. Indeed one first takes a finite cover by evenly covered balls whose sheets have diameter below $\delta$, shrinks using a Lebesgue number and then iterates. All branches pair bijectively over nearby points.
+There is also a useful consequence of transitivity. For any $\tau>0$ there exists $N_\tau$ such that for every $x,y$ some $1\le k\le N_\tau$ has a $k$-preimage of $y$ in $B(x,\tau)$. For fixed $x,y$ choose by transitivity a point of $B(x,\tau/2)$ whose positive iterate lies within $\min(\tau/2,\rho)/2$ of $y$. To ensure a positive time one may apply transitivity to the preimage of the target ball, which is nonempty and open. Lift $y$ along that branch. Openness and compactness of $X\times X$ give the uniform bound.
+
+Write $m=\max_{T_*\xi=\xi}\int f\,d\xi$. Topological entropy is finite by a finite cover of mesh below $\delta$ and expansion. For instance each common length-$n$ itinerary has orbit diameter at most the mesh through time $n-1$, and adding a fixed number of steps makes that diameter arbitrarily small. Entropy is upper semicontinuous. At each invariant law choose a finite Borel partition of mesh below $\delta$ with null boundary for that law, using balls with boundary of measure zero. Expansion makes the partition generating for every law. Its entropy rate is the infimum of the normalized finite block entropies, each continuous at the chosen law. This proves the assertion and the existence of $h_*$. The variational principle gives $p_\beta/\beta\to m$.
+
+For $d(x,y)<\rho$, paired $n$-preimages have Birkhoff sums of $f_\beta$ differing by at most $C d(x,y)^\alpha$ by the geometric series. Compare the two sums in $L_\beta^n h_\beta=e^{np_\beta}h_\beta$ and then let $n\to\infty$ at fixed $\beta$. The terminal ratios of $h_\beta$ on paired preimages tend uniformly to one. This proves the same local H\"older bound for $V_\beta$. To bound global oscillation, take a preimage of $y$ near a maximum of $V_\beta$, with length bounded as above. One term in the eigenfunction equation gives a uniform lower bound relative to that maximum. Normalization places zero between the extrema. Consequently $V_\beta$ is uniformly bounded and equi-H\"older.
+
+Pass within any sequence to a subsequence with $V_\beta\to V$, $R_\beta\to R=m-f-V+V\circ T$, and rate functions $I$ for $\mu_\beta$ and $J$ for $\nu_\beta$. Such further subsequences exist by compactness for the functions and diagonal extraction on a countable dense set of continuous tests for the log Laplace functionals. For clarity, a limit $L$ of the latter preserves maxima and addition of constants. With $I(x)=\sup_g(g(x)-L(g))$, the inequality $L(g)\ge\max(g-I)$ is immediate. Strict inequality would give a finite cover by sets on which tests $u-L(u)$ exceed $g-L(g)$ by a common positive amount. Taking the maximum of these normalized tests contradicts monotonicity, since that maximum and $g-L(g)$ both have functional value zero. This proves the representation. Testing compact subsets by continuous cutoffs gives the upper bound, and testing a function zero at a chosen point and sufficiently negative off a given open set gives the lower bound. Conversely a finite cover of small oscillation gives the Laplace formula from the two bounds.
+
+Tilting by $e^{-\beta V_\beta}$ gives $J=I+V$ with $\min J=\min I=0$. The normalized operator preserves $\mu_\beta$ in duality, so for each continuous $g$,
+\[
+ \max_X(g-I)=\max_x\{\max_{Ty=x}(g(y)-R(y))-I(x)\}.
+\]
+Here the finite fiber maximum is continuous by the covering property and the normalized log sum converges uniformly to it. Uniqueness of the lower semicontinuous rate in this formula yields
+\begin{equation}\label{cocycle}
+ I(z)=S_nR(z)+I(T^nz),\qquad S_nR=\sum_{i=0}^{n-1}R\circ T^i.
+\end{equation}
+If $z'$ is obtained by lifting $y$ near $T^nz$ through $z$, then
+\begin{equation}\label{dist}
+ |S_nR(z)-S_nR(z')|\le C d(T^nz,y)^\alpha .
+\end{equation}
+This follows by telescoping the $V$ terms and summing the distortion of $f$. It needs no upper Lipschitz bound for $T$.
+
+\section{Rates on maximizing supports}
+
+Let $K$ be the closure of the union of supports of maximizing probabilities for $f$. It is the support of a single maximizing probability, by taking a positive convex combination of countably many such laws whose supports have dense union in $K$. In particular recurrent points are dense in $K$, $TK=K$ and $R=0$ on $K$ by nonnegativity and integration. Every invariant probability integrating $R$ to zero is maximizing.
+
+\begin{lemma}\label{reg}
+The function $I$ is finite, invariant and $\alpha$-H\"older on $K$. If $S_\infty R(z)<\infty$, some subsequence $T^{n_j}z$ converges to $y\in K$, and for every such limit
+\[
+ I(z)=S_\infty R(z)+I(y).
+\]
+If the sum is infinite, $I(z)=+\infty$.
+\end{lemma}
+\begin{proof}
+Fix $y_0$ with $I(y_0)=0$. For $x\in K$, take a bounded-length preimage $w_n$ of $y_0$ within $\rho/2$ of $T^nx$. Lift $w_n$ through $x$ for $n$ steps to obtain $x_n\to x$. By \eqref{cocycle} and \eqref{dist}, $I(x_n)\le C+N_{\rho/2}\|R\|_\infty$, since $S_n R(x)=0$. Lower semicontinuity gives finiteness and a uniform bound on $K$. Invariance on $K$ follows from \eqref{cocycle}.
+
+For $x,y\in K$ sufficiently close choose recurrent $x_j\in K$ tending to $x$ and $n_j\to\infty$ with $T^{n_j}x_j\to x$. Lift $y$ through $x_j$ for $n_j$ steps. The lifts tend to $x$, and their rates are at most $I(y)+C d(T^{n_j}x_j,y)^\alpha$. Lower semicontinuity and interchange of $x,y$ prove the H\"older bound.
+
+For finite total cost every empirical limit is maximizing, hence some orbit accumulation point lies in $K$. For any such subsequence \eqref{cocycle} and lower semicontinuity imply $I(z)\ge S_\infty R(z)+I(y)$. Lift $y$ through $z$ along these times and apply \eqref{dist} and lower semicontinuity for the reverse bound. The infinite case follows from \eqref{cocycle}.
+\end{proof}
+
+\begin{lemma}\label{entropy}
+If $D:K\to\R$ is invariant and H\"older, then $D(K)$ contains no nondegenerate interval.
+\end{lemma}
+\begin{proof}
+Otherwise lift the uniform law on such an interval to $K$ by taking weak limits of lifts of uniform grids. Averaging its iterated pushforwards and taking a limit gives an invariant probability with the same uniform marginal under $D$. Choose a finite Borel partition of mesh smaller than $\delta$. Under this probability let $A,B$ be two adjacent blocks of $n$ consecutive partition names. Either block determines $D$ to error at most $C\lambda^{-\gamma n}$, where $\gamma>0$ is its H\"older exponent. Indeed agreement on the first block contracts the distance at time zero by expansion, and for the second use invariance of $D$.
+
+Quantize the interval into $\lfloor\lambda^{\gamma n}\rfloor$ equal bins and write $Z$ for the bin of $D$. Then $H(Z)=\gamma n\log\lambda+O(1)$, whereas $H(Z\mid A)$ and $H(Z\mid B)$ are bounded by the logarithm of a fixed number of bins. The chain rule gives
+\[
+ 2H_n-H_{2n}=\operatorname{MI}(A,B)
+       \ge H(Z)-H(Z\mid A)-H(Z\mid B),
+\]
+where $H_n$ is block entropy. The left side is $o(n)$ since stationarity and subadditivity give a limit for $H_n/n$. This is impossible.
+\end{proof}
+
+\paragraph{A stronger consequence.}
+In fact the Hausdorff dimension of $D(K)$ is zero. For any probability on that compact image we can lift it as above by approximating it with finitely supported probabilities. Quantize a fixed bounded interval containing the image at mesh $\lambda^{-\gamma n}$. The same inequality gives $H(Z_n)=o(n)$ for its bin variable. More precisely $\sum_{j\ge0}2^{-j}H(Z_{2^j})<\infty$ by telescoping the block entropy differences after division by $n$. If the dimension were positive, Frostman's lemma would give a probability on the image assigning mass at most $C|J|^s$ to every interval $J$, for some $s>0$. Then $H(Z_n)\ge s\gamma n\log\lambda-O(1)$ by the largest bin mass. Only the elementary interval case is needed below.
+
+\section{Balance across a cut}
+
+Let $K=A\cup B$ be any decomposition into disjoint nonempty compact sets. Write $U_A(r),U_B(r)$ for their open $r$-neighborhoods. Take $r$ small enough that even the closed $2r$-neighborhoods are disjoint. Define
+\[
+ F_I(A,B;r)=\inf\{I(z):z\in U_A(r),\ T^nz\in U_B(r)
+                              \text{ for some }n\ge1\},\qquad
+ F_I(A,B)=\lim_{r\downarrow0}F_I(A,B;r).
+\]
+The monotone limit is finite. In the first argument of Lemma~\ref{reg} start at $x\in A$ and replace $y_0$ by a point in $B$, which has finite rate. This gives arbitrarily close starting points, uniformly bounded rates and an exact final hit.
+
+\begin{lemma}\label{flux}
+For every such separation, $F_I(A,B)=F_I(B,A)$.
+\end{lemma}
+\begin{proof}
+Under $\mu_\beta$ let $b_\beta(A,B)$ be the probability of starting in $U_A(r)$ and next visiting the union of the two neighborhoods in $U_B(r)$, with a strictly positive return time. Stationarity gives $b_\beta(A,B)=b_\beta(B,A)$. Indeed in a finite orbit segment the two types of crossing between consecutive visits differ in count by at most one. Counting all starts there with their next visit allowed beyond the segment changes at most one crossing. Take expectations, divide by segment length and pass to the limit.
+
+An orbit from $U_A(r)$ to $U_B(r)$ in $n$ steps must make such a crossing starting at one of the first $n$ times. Thus
+\[
+ n b_\beta(A,B)\ \ge\ \mu_\beta(U_A(r)\cap T^{-n}U_B(r)).
+\]
+Taking the open-set bound for every fixed $n$ gives
+$\liminf\beta^{-1}\log b_\beta(A,B)\ge-F_I(A,B;r)$.
+
+For an upper bound in the other direction, crossings of length at most $N$ lie in the finite union of the closed endpoint events with the same radius and times $1,\ldots,N$. This union is contained in the paths for $F_I(B,A;2r)$. Longer crossings avoid the union of the open neighborhoods at times $1,\ldots,N$. These latter avoidance events are decreasing and closed, and their rate infima tend to infinity. Otherwise compactness and lower semicontinuity give a finite-rate orbit avoiding the neighborhoods forever after time zero, contrary to Lemma~\ref{reg}. Taking the closed-set bound first and then sending $N$ to infinity gives
+\[
+ -F_I(A,B;r)\le\liminf\beta^{-1}\log b_\beta(A,B)
+ \le\limsup\beta^{-1}\log b_\beta(B,A)\le -F_I(B,A;2r).
+\]
+Send $r$ to zero and reverse $A,B$.
+\end{proof}
+
+\paragraph{An intrinsic formula.}
+For $a,b\in K$ let $H_g(a,b)$ be the increasing limit as $r\downarrow0$ of the infimum of $S_ng(z)$ over $n\ge1$, $d(z,a)<r$ and $d(T^nz,b)<r$. For $g=R$ this is finite by the bounded bridge argument from $a$ to $b$, and is lower semicontinuous in $(a,b)$ by inclusion of neighborhoods. Then
+\begin{equation}\label{barrier}
+\begin{aligned}
+ F_I(A,B)&=\min_{a\in A,\,b\in B}\big\{H_R(a,b)+I(b)\big\}\\
+ &=\min_{a\in A,\,b\in B}\big\{H_{m-f}(a,b)-V(a)+J(b)\big\}.
+\end{aligned}
+\end{equation}
+For the first lower bound, take nearly minimizing paths and extract limits of their endpoints. Apply \eqref{cocycle} and lower semicontinuity. For the upper bound take paths approximating $H_R(a,b)$ and lift $b$ back through each path. Their starting points still tend to $a$ and \eqref{dist} changes their costs by $o(1)$. Now use \eqref{cocycle} with the exact endpoint $b$. The second equality follows by telescoping. The two formulas expose respectively the terminal and initial values that can be compared across limits.
+
+\section{Proof of the equivalence}
+
+Compare any two joint limits, with subscripts 1 and 2, for the same limiting $f$. On $K$ write $D=I_1-I_2$. Lemmas~\ref{reg} and~\ref{entropy} imply that if $D$ is nonconstant there is a cut $K=A\cup B$ with
+\begin{equation}\label{gap}
+                  \max_A D<\min_B D.
+\end{equation}
+
+\paragraph{Common normalized potential.}
+Suppose $R_1=R_2=R$. The first identity in \eqref{barrier} uses the same cost $H_R$ in both limits. Comparing the two minima gives
+\[
+       \min_B D\le F_{I_1}(A,B)-F_{I_2}(A,B)\le\max_B D.
+\]
+The reverse crossing gives the same difference by Lemma~\ref{flux}, with $A$ replacing $B$ in these bounds. This contradicts \eqref{gap}. Hence $D$ is constant. By Lemma~\ref{reg} the same constant relates the rates at every point of finite total cost, and both rates are infinite elsewhere. Their minima are zero, so they agree.
+
+\paragraph{Common equilibrium rate.}
+Suppose $I_1=I_2=I$. By \eqref{cocycle}, $R_i(z)=I(z)-I(Tz)$ on the finite-rate set. This set is dense because it contains the preimages of a minimum of $I$, by \eqref{cocycle} and the bounded bridge property. Thus $R_1=R_2$ everywhere. The difference $V_1-V_2$ is continuous and invariant, hence constant by transitivity. The normalizations $\min(I+V_i)=0$ fix that constant at zero. Both $J_i$ are now determined as well.
+
+\paragraph{Common dual rate.}
+Suppose $J_1=J_2=J$. Then $D=V_2-V_1$ on $K$. The second identity in \eqref{barrier} now has the same $H_{m-f}$ and $J$ in both minima. Compare at the \emph{starting} point to get
+\[
+       \min_A D\le F_{I_1}(A,B)-F_{I_2}(A,B)\le\max_A D.
+\]
+Again balance precludes \eqref{gap}. Thus $W=V_2-V_1$ equals a constant $c$ on $K$.
+
+For completeness this equality extends to $X$. Each point has an immediate preimage of $R_i$-cost zero by passing to the limit in the normalized finite sum. Given $x$, build a backward orbit of zero $R_1$-cost ending at $x$. Some subsequence of its predecessors $z_n$ approaches $K$, since any empirical limit of the backward orbit is invariant and integrates $R_1$ to zero. Now
+\[
+       0\le S_nR_2(z_n)=S_nR_1(z_n)+W(x)-W(z_n)=W(x)-W(z_n).
+\]
+Thus $W(x)\ge c$. Reversing roles gives equality. The normalizations $\min(J-V_i)=0$ fix $c=0$.
+
+If $V_1$ and $V_2$ agree modulo constants, the normalized potentials are equal. We have proved that any one of $R,V$ modulo constants, $I$, or $J$ determines the entire joint limit. Subsequence compactness proves Theorem~\ref{thm}. \hfill$\square$
+
+\paragraph{A stability consequence.}
+For two families converging to the same $f$ under the hypotheses, a common limit of any one of the four objects forces the same other three limits, by interlacing. For a fixed family all four sets of accumulation points are canonically homeomorphic, with uniform convergence for functions and pointwise log Laplace convergence for rates. Indeed the compact joint limit set projects continuously and bijectively onto each, with Hausdorff targets. The equivalence alone does not decide existence of a unique limit or weak convergence of the equilibrium probabilities.
+
+
+\section{Which pairs can occur?}
+
+We prove Theorem~\ref{inverse}. For $V\in\mathcal V$ put $R_V=g-V+V\circ T$. This is nonnegative by calibration. Call $(V,J)\in\mathcal V\times\mathcal J$ balanced if for every separation $K=A\cup B$ as in Section~4,
+\begin{equation}\label{criterion}
+ \min_{a\in A,\,b\in B}\{H_g(a,b)-V(a)+J(b)\}
+ =
+ \min_{a\in A,\,b\in B}\{H_g(b,a)-V(b)+J(a)\}.
+\end{equation}
+Every joint limit has this property by \eqref{barrier}, since a change of normalization adds the same constant on both sides. The limiting eigenfunction equation follows by taking log sums over the bounded fibers. The dual equation follows from $J=I+V$ in the original normalization and \eqref{cocycle}. Thus both spaces are nonempty.
+
+\paragraph{Regularity and uniqueness.}
+All normalized calibrated functions have a common H\"older bound. Compare the maxima over paired $n$-preimages at nearby base points. The terminal discrepancy is at most the modulus of continuity of the individual function at $\lambda^{-n}d(x,y)$ and hence disappears. Global oscillation is bounded by a bounded-length preimage near a maximum, as in Section~2. The defining equation is closed under uniform limits, so $\mathcal V$ is compact.
+
+For any pair, even before checking balance, $I=J-V-\min(J-V)$ is lower semicontinuous, nonnegative and satisfies \eqref{cocycle} with $R_V$. The proof of Lemma~\ref{reg} used only these conditions, normalization and distortion. Thus $I$ is finite, H\"older and invariant on $K$. With a fixed reference $V_0\in\mathcal V$ these bounds are uniform over all $J$ since $R_{V_0}$ is fixed and $0\le\min(J-V_0)\le\|V_0\|_\infty$. In particular the minima in \eqref{criterion} make sense. For balanced pairs the comparisons in Section~5 now give uniqueness in either direction. For common $V$ the differences of the terminal data on $K$ are differences of invariant rates up to a constant, and for common $J$ the initial differences have the same property. Indeed the balanced minima equal $F_I(A,B)+\min(J-V)$ by the first equality in \eqref{barrier} and telescoping, so the constant disappears upon reversing the cut. The extension arguments then apply with $\max V=0$ and $\min J=0$.
+
+The extra condition is essential. On the full binary shift take $g$ equal to one per change of symbol and zero otherwise, with $f=-g$ and $V=0$. Add $t\in[0,1]$ to the total number of changes on paths eventually constant at one, leaving all other totals unchanged, including infinite totals. This defines $J_t\in\mathcal J$. Lower semicontinuity holds because changing the eventual symbol requires at least one extra switch beyond any fixed final run. At the two constant points the two minima in \eqref{criterion} are $1+t$ and $1$, so only $t=0$ is compatible with $V=0$. In fact on these two points \eqref{criterion} reads $V(0^\infty)-V(1^\infty)=J(1^\infty)-J(0^\infty)$. For example, $J_t$ pairs with the calibrated function equal to zero on the initial cylinder $[0]$ and $-t$ on $[1]$.
+
+\paragraph{Barrier facts.}
+Extend the definition of $H_g(a,x)$ to $a\in K$, $x\in X$ by the same shrinking neighborhoods. Write $R=R_{V_0}$ and use $H_g(a,x)=H_R(a,x)+V_0(a)-V_0(x)$. The bounded bridge construction shows $0\le H_R(a,x)\le C$ uniformly. The endpoint may be taken \emph{exactly} equal to $x$ by lifting along the path, with $o(1)$ cost error by \eqref{dist}. For $x$ close to $a$ one has $H_R(a,x)\le C d(a,x)^\alpha$, by lifting $x$ back along long near-returns of recurrent points in $K$ tending to $a$. In particular $H_R(a,a)=0$, with arbitrarily long paths.
+
+Concatenating two approximating paths through $b\in K$ gives
+$H_R(a,x)\le H_R(a,b)+H_R(b,x)$. Indeed lift the start of the second path back along the first, whose endpoint approaches $b$. The distortion is $o(1)$. This also gives H\"older continuity in $a$ on $K$. In particular take $b=a$ and prepend increasingly long near-returns ending exactly at $a$ to a sequence of paths approaching $H_R(a,x)$. Lift each path's start back through its corresponding return. Its added cost tends to zero. Thus lengths tending to infinity are sufficient. Only now lift a second, fixed nearby endpoint $x'$ through these paths. The starts move by at most $\lambda^{-n}d(x,x')\to0$ and \eqref{dist} bounds the change of cost by $C d(x,x')^\alpha$. Interchange $x,x'$ for the uniform H\"older estimate. Consequently
+\[
+ H_g(a,a)=0,\qquad H_g(a,x)=\min_{Ty=x}\{H_g(a,y)+g(y)\}.
+\]
+For the second equality, append a last step to paths with exact endpoint $y$. Conversely split off the last step of long paths ending exactly at $x$, taking a subsequence with constant penultimate point in the finite fiber.
+
+\paragraph{Every dual datum has a balanced partner.}
+Fix $J\in\mathcal J$ and write
+\[
+ C(a,b)=H_g(a,b)-J(a)+J(b),\qquad a,b\in K.
+\]
+These costs are nonnegative by iterating the dual equation on paths ending exactly at $b$ and taking the lower semicontinuous bound at $a$. They are H\"older on $K^2$ and vanish on the diagonal.
+
+For each finite $1/n$-net $E_n\subset K$ let $u_n(a)$ be the minimum total cost of a directed spanning tree on $E_n$ pointing to root $a$, minus the smallest such value over all roots. A single vertex has tree cost zero. A finite-state precedent is \cite[Lemma 3.2, equation (3.3)]{AGP}. Adding $a\to b$ to a minimizing tree at $a$ and deleting the former outgoing edge of $b$ for $b\ne a$ gives
+\[
+                   u_n(b)\le u_n(a)+C(a,b).
+\]
+Moreover for every cut of the net the minima of $u_n(a)+C(a,b)$ across the cut agree in both directions. Add a minimizing crossing edge to the tree rooted at its tail. Its directed cycle has a crossing edge in the other direction. Delete that edge to obtain a tree rooted at the deleted tail, proving one inequality. Reversing the cut gives the other.
+
+Since $C(a,a)=0$ and $C$ is H\"older, interchanging $a,b$ in the tree inequality gives $|u_n(a)-u_n(b)|\le Ld(a,b)^\alpha$ with $L$ independent of $n$. As $\min u_n=0$, the functions are uniformly bounded. Extend by $\min_{a\in E_n}(u_n(a)+L d(a,\cdot)^\alpha)$ with this constant $L$ and take a uniformly convergent subsequence on $K$, with limit $u$. The inequality and the cut minima pass to the limit. For each fixed compact separation its two sides have positive distance, so the intersections of sufficiently fine nets with each side approximate that whole side.
+
+Set $v=J-u$ on $K$. The inequality gives $v(a)-v(b)\le H_g(a,b)$. Hence
+\[
+                   \widehat V(x)=\max_{a\in K}\{v(a)-H_g(a,x)\}
+\]
+is continuous, agrees with $v$ on $K$ and is calibrated by the last-step formula. Subtract its maximum to obtain $V\in\mathcal V$. The cut identity obtained from the trees is precisely \eqref{criterion}. This proves existence for each $J$ without any local finiteness assumption. The rest of the proof realizes every $V$, so uniqueness will also give realization of every $J$.
+
+
+\section{A perturbation with a sharp entropy bound}
+
+In this section $L$ denotes the operator for $\beta(f-m)$ before perturbation. Put $d_0=\max_x\# T^{-1}x$. For $V\in\mathcal V$ and $n\ge1$ define
+\[
+ Z_n(\beta,V)=\max_x e^{-\beta V(x)}(L^n e^{\beta V})(x)
+ =\max_x\sum_{T^ny=x} e^{-\beta S_nR_V(y)},\qquad
+ c_n(\beta)=\max_{V\in\mathcal V}\frac{\log Z_n(\beta,V)}n .
+\]
+The numbers $c_n$ are continuous in $\beta$ by compactness. We claim
+\begin{equation}\label{joint}
+       0\le c_n(\beta)\le\log d_0,\qquad
+       c_n(\beta)\longrightarrow h_*\quad\text{as both }n,\beta\to\infty.
+\end{equation}
+Indeed each $Z_n$ is between $1$ and $d_0^n$ by calibration, is nonincreasing in $\beta$ and is submultiplicative in $n$ at fixed $V$. At fixed $\beta,V$ the exponential growth rate is $P_{\rm top}(\beta f)-\beta m$ by comparison with a positive eigenfunction bounded away from zero. Thus the normalized log is bounded below by this rate, which decreases to $h_*$. For the latter limit, maximizing measures give the lower bound. Equilibria at diverging inverse temperatures have maximizing accumulation points, and entropy is upper semicontinuous.
+
+For the uniform upper bound fix $B$ and let $h_B>0$ be the leading eigenfunction for $B f$. For $\beta\ge B$,
+\[
+ Z_n(\beta,V)\le Z_n(B,V)\le e^{B\operatorname{osc} V}
+       \frac{\max h_B}{\min h_B}\,e^{n(P_{\rm top}(B f)-Bm)} .
+\]
+The oscillation of $V$ is uniformly bounded. Take the upper limit as $n,\beta\to\infty$ first and then $B\to\infty$. This gives \eqref{joint}.
+
+\paragraph{Building the eigenfunction.}
+For fixed $\beta,V$ put $E=e^{\beta V}$ and
+\[
+        U_n(\beta,V)=\sum_{i=0}^{n-1}e^{-ic_n(\beta)} L^i E .
+\]
+Here $i$ is an integer index. We have $LE\ge E$ because every point has a zero-cost predecessor. Thus $LU_n\ge U_n$ term by term. Also
+\[
+       LU_n=e^{c_n(\beta)}
+          \left(U_n-E+e^{-n c_n(\beta)}L^n E\right)\le e^{c_n(\beta)}U_n.
+\]
+This averaging is the step that replaces a bound in terms of the largest fiber by $h_*$.
+
+Choose any sequence $V_n\in\mathcal V$ with $\delta_n=\|V_{n+1}-V_n\|_\infty\to0$, initially the constant sequence for a prescribed target. For $\beta\ge1$ put $n=\lfloor\sqrt\beta\rfloor$, $s=\sqrt\beta-n$ and
+\[
+ U=(1-s)U_n(\beta,V_n)+sU_{n+1}(\beta,V_{n+1}),\quad
+ D=\beta^{-1}\log(LU/U),\quad f_\beta=f-D+\tfrac12\max D.
+\]
+Then $0\le\beta D\le\max(c_n,c_{n+1})$. This proves \eqref{size}. The transfer operator for $\beta f_\beta$ takes $LU$ to
+\[
+     e^{\beta(m+\max D/2)} L\big(e^{-\beta D}LU\big)
+      = e^{\beta(m+\max D/2)} LU .
+\]
+In particular $LU$ is a positive leading eigenfunction. By calibration and counting preimages,
+\[
+ e^{\beta(V_n-\delta_n)}\le U\le
+        (n+1)d_0^{n+1}e^{\beta(V_n+\delta_n)} .
+\]
+Thus the log of $LU$ divided by $\beta$ differs uniformly from $V_n$ by $o(1)$. Normalizing by its maximum preserves the conclusion.
+
+To check regularity, on paired preimages the logs divided by $\beta$ of each summand of $L^i E$ differ by at most $C d(x,y)^\alpha$ uniformly in $i,\beta,V$, by geometric distortion and the common H\"older bound on $\mathcal V$. Such two-sided multiplicative bounds persist under positive sums, including the convex interpolation and its image under $L$. Their difference $D$ has a common local H\"older bound, hence a global one by boundedness. The pieces match at every integer value of $\sqrt\beta$ and vary continuously in $\beta$ in the uniform norm. This proof never composes a correction with a possibly non-Lipschitz forward map.
+
+\paragraph{Consequences.}
+For constant target $V$ we now have convergence in the projective sense. Theorem~\ref{thm} supplies the unique dual rate. By the tree construction every $J$ occurs. The resulting bijection is continuous. Indeed if $V_j\to V$, choose for each $j$ one sufficiently large $\beta_j\to\infty$ in its constant-target construction to approximate $V_j$ within $1/j$ and its partner's Laplace functional within $1/j$ on the first $j$ members of a countable dense set. All bounds are uniform in the target. Theorem~\ref{thm} along this diagonal and the Lipschitz bound on functionals give convergence to the partner of $V$. Compactness of $\mathcal V$ and the Hausdorff topology of functionals give the homeomorphism.
+
+For a nonempty compact connected subset of $\mathcal V$, choose a sequence inside it with precisely that accumulation set and $\delta_n\to0$. For each $j$, tour a finite $1/j$-net by chains of steps below $1/j$, returning to a fixed base point. Such chains exist since chain classes are relatively open and have relatively open complements. Concatenate the tours. The interpolation above now has exactly the desired projective accumulation set, since every index occurs at $\beta=n^2$. The joint set is its graph by uniqueness. Conversely for any admissible continuous family, the normalized log eigenfunctions vary continuously on each finite temperature interval. Compactness and the simple positive eigenfunction prove this by passage to the limit in the eigen-equation, with pressure continuous in the uniform norm. The cluster set is an intersection of nested compact connected closures of tails. This proves necessity.
+
+\section{Sharpness and the endpoint}
+
+On the full shift with letters $0,1,\ldots,p$ for $p\ge2$, put the single letter $0$ in one phase and the other letters in the second. Give $f$ value $-A$ for a phase change and zero otherwise, with $A>0$. Then $m=0$ and $h_*=\log p$ because maximizing laws are supported on the two phase subshifts. Choose $0<t<A$. The function $V$ equal to zero in the first phase and $-t$ in the second (read at coordinate zero) is calibrated, as the best predecessor is in the same phase.
+
+Suppose a family realizes $V$. Write $b_\beta=\beta\|f_\beta-f\|_\infty$ and let $\Lambda_\beta$ be the leading eigenvalue. At $0^\infty$, the eigenfunction equation bounds it above. At a minimum of $h_\beta$ on $\{1,\ldots,p\}^{\N}$ the same equation bounds it below. Projective convergence, uniform even at the moving minimum, gives
+\[
+ e^{-b_\beta}\left(p+e^{-\beta(A-t)+o(\beta)}\right)
+ \le \Lambda_\beta\le
+ e^{b_\beta}\left(1+p e^{-\beta(A+t)+o(\beta)}\right).
+\]
+The lower bound uses all $p$ same-phase predecessors and the single opposite-phase predecessor. Dividing the lower bracket by the upper one gives a ratio strictly greater than $p$ eventually, since $e^{-\beta(A-t)+o(\beta)}/e^{-\beta(A+t)+o(\beta)}\to\infty$. Hence $b_\beta>(\log p)/2$ eventually. Thus even the exact endpoint bound without the vanishing allowance can fail.
+
+Write $q=e^{-\beta A}$, $r=e^{-\beta t}$, $a=1+pqr$ and $b=p+q/r$. The correction $D=\beta^{-1}\log(Le^{\beta V}/e^{\beta V})$ takes values $\beta^{-1}\log a$ and $\beta^{-1}\log b$. Center it by setting $f_\beta=f-D+(\log a+\log b)/(2\beta)$. Its scaled error is $\tfrac12|\log(b/a)|$, which tends to $\tfrac12\log p$ from above. On functions constant on each phase the associated transfer operator, divided by $\sqrt{ab}$, is
+\[
+ M=\begin{pmatrix}1/a & pq/b\\ q/a & p/b\end{pmatrix}.
+\]
+For eigenvalue one, $M$ has right eigenvector $(a,br)^{\mathsf T}$, giving the desired projective limit, and left eigenvector $(1,pr)$. The second-to-first phase mass ratios are $pr$ for the dual law and $pr^2b/a$ for the equilibrium law, with respective costs $t$ and $2t$ at speed $\beta$. This finishes Theorem~\ref{inverse}.\hfill$\square$
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{LS} Z. Li and Y. Sun. \emph{Tropical thermodynamic formalism}. \arx{2408.10169v3}, Sections 1.2--1.5 and 4, in particular Theorem B. \href{https://doi.org/10.1016/j.aim.2026.110864}{Journal DOI}.
+\bibitem{Me} J. K. Mengue. \emph{Large deviations for equilibrium measures and selection of subaction}. \arx{1608.05881v2}, Questions 1--3, Theorem 1 and subsequent remarks. \href{https://doi.org/10.1007/s00574-017-0044-x}{Journal DOI}.
+\bibitem{FW} M. I. Freidlin and A. D. Wentzell. \emph{Random Perturbations of Dynamical Systems}, 3rd ed., Springer, 2012, Chapter 6. \href{https://doi.org/10.1007/978-3-642-25847-3}{Book DOI}.
+\bibitem{Puh} A. A. Puhalskii. \emph{Large deviation limits of invariant measures}. \href{https://doi.org/10.1142/S0219493723500521}{Stochastics and Dynamics 23 (2023), 2350052}. \arx{2006.16456v3}, equation (2.3) and condition 2.4.
+\bibitem{SS} H. Schneider and M. H. Schneider. \emph{Max-balancing weighted directed graphs and matrix scaling}. \href{https://doi.org/10.1287/moor.16.1.208}{Math. Oper. Res. 16 (1991), 208--222}.
+\bibitem{GLT} E. Garibaldi, A. O. Lopes and P. Thieullen. \emph{On calibrated and separating sub-actions}. \arx{math/0612593v3}, Theorems 5--6.
+\bibitem{MO} J. K. Mengue and E. R. Oliveira. \emph{Invariant measures for place dependent idempotent iterated function systems}. \arx{2310.03643v2}, Theorem 3.6.
+\bibitem{MO2} J. K. Mengue and E. R. Oliveira. \emph{Large deviation for Gibbs probabilities at zero temperature and invariant idempotent probabilities for iterated function systems}. \arx{2405.12793v1}, Theorems 4.8 and 4.12. \href{https://doi.org/10.1007/s10955-025-03400-5}{Journal DOI}.
+\bibitem{LM} R. Leplaideur and J. K. Mengue. \emph{On the selection of subaction and measure for perturbed potentials}. \arx{2404.02182v1}, Example 33. \href{https://doi.org/10.1017/etds.2025.10255}{Journal DOI}.
+\bibitem{AGP} M. Aleandri, D. Gabrielli and G. Pallotta. \emph{Freidlin--Wentzell solutions of discrete Hamilton--Jacobi equations}. \arx{2501.12505v2}, Lemma 3.2, Theorem 5.7 and Proposition 5.8.
+\bibitem{GST} L. Gayral, M. Sablik and S. Taati. \emph{Characterisation of the set of ground states of uniformly chaotic finite-range lattice models}. \arx{2302.07326v2}, Theorem 61.
+\end{thebibliography}
+\end{document}
