@@ -1,0 +1,154 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scaled=.93]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[margin=26mm,top=26mm,bottom=27mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183244}
+\definecolor{teal}{HTML}{006960}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal,
+pdftitle={The asymptotic maximum number of equilateral triangles in the plane},
+pdfauthor={adamtaheri},pdfsubject={Asymptotic counts of unordered equilateral triples in the Euclidean plane}]{hyperref}
+\author{\href{https://github.com/adamtaheri}{@adamtaheri}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Discrete geometry \quad / \quad Equilateral triangles}
+\fancyhead[R]{\small\sffamily\color{teal}28 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Equilateral triangles in the plane}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sect}[1]{\par\bigskip\noindent{\large\sffamily\bfseries\color{teal}#1}\par\smallskip}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\noindent{\fontsize{22}{25}\selectfont\color{ink}\bfseries
+The asymptotic maximum number of\\equilateral triangles in the plane\par}
+\medskip
+\makeatletter
+\noindent{\large\sffamily\bfseries\color{ink}\@author}\quad
+{\small\sffamily\color{teal}Research direction and coordination}\par
+\makeatother
+\smallskip
+\noindent{\small OpenAI Codex generated the mathematical argument, Lean formalization and manuscript.\par}
+\medskip
+\noindent\textbf{Abstract.}
+We prove the asymptotic upper bound for the number of equilateral triangles determined by an arbitrary set of points in the plane. It matches the triangular-lattice disk construction of \'Abrego~\cite{a} and \'Abrego and Fern\'andez-Merchant~\cite{af}. We count ordered solutions of a rotation equation. Shao's inverse theorem controls the count after removing lines with many points. For the points on those lines, reversing a pair gives a strict saving. The accompanying Lean proof derives the required concentration estimate directly.
+
+\sect{1\quad Statement and comparison with a disk}
+For a finite $P\subset\C$, let $E(P)$ count its unordered three-element subsets with equal pairwise distances, at all scales and orientations. Put $E(n)=\max_{|P|=n} E(P)$ and let $\ell(P)$ be the largest number of points on a real affine line. Write
+\[
+ \beta=1-\frac{3\sqrt3}{4\pi}.
+\]
+\begin{thm}\label{main}
+As $n\to\infty$ we have
+\[
+ \lim_{n\to\infty}\frac{E(n)}{n^2}=\frac{\beta}{3}
+ =\frac13-\frac{\sqrt3}{4\pi}=0.1955011094\ldots\,.
+\]
+\end{thm}
+\'Abrego~\cite[Conjecture~2]{a} proposed this value in 1995 and gave the disk lower bound. The same construction and limit appear in~\cite[Theorem~4 and Conjecture~1]{af}. The upper coefficient in~\cite[Theorem~1.1]{afkk} is $2/9$. We prove the matching upper bound without a restriction on collinearity.
+
+\begin{lem}[Line concentration]\label{capture}
+For every $\eps>0$ there exists $\delta>0$ with the following property. Let $A,B,C\subset\C$ have equal finite cardinality $m>0$, let $X=A\cup B\cup C$, and write $Z(A,B,C)$ for the number of ordered triples in $A\times B\times C$ with sum zero. If
+\[
+ Z(A,B,C)>\beta m^2+\eps |X|^2,
+\]
+some real affine line contains at least $\delta|X|$ points of $X$.
+\end{lem}
+\begin{proof}
+Apply Shao~\cite[Theorem 2.1]{sh} with $k=3$, $d=1$ and torsion-free group $(\C,+)$. The roles may overlap. His rank-at-most-one progression lies on a real line. The comparison sets are centered planar disks of area $m$, and the integral is taken over the first two variables. Scaling gives $m^2$ times the probability that two independent uniform points in the unit disk have sum in that disk.
+
+To evaluate it, permute $x,y,-x-y$. These maps preserve four-volume and ties for longest length are null by circle sections. When $x$ is longest and $|x|=s$, the admissible $y$ lie in two intersecting radius-$s$ disks at separation $s$. Their lens has area $(2\pi/3-\sqrt3/2)s^2$ by subtracting the two triangles from the two sectors. Thus the probability is $3(2\pi/3-\sqrt3/2)\int_0^1 2s^3\,ds/\pi=\beta>1/2$.
+\end{proof}
+\newpage
+\sect{2\quad The upper bound for arbitrary point sets}
+Set $v=e^{i\pi/3}$, $u=1-v=\bar v$. Let $T(P)$ count the ordered solutions in $P^3$ of
+\begin{equation}\label{rot}
+ b=ua+vc .
+\end{equation}
+Then $b-a=v(c-a)$. If two entries coincide, all three do. Otherwise the points form an equilateral triangle, and each of its three choices of $a$ determines the order of the other two vertices. The three presentations are cyclic permutations of one another, since $uv=1$ and $u^2=-v$. Therefore
+\begin{equation}\label{count}
+ T(P)=|P|+3E(P)=Z(uP,vP,-P).
+\end{equation}
+
+\paragraph{Sets without a large line.}
+Fix $0<\eta<1$, choose $\delta$ from Lemma~\ref{capture} at $\eps=\eta/9$, and put $\rho=\delta\eta/3$. For $|V|=m\le n$,
+\[
+  \ell(V)\le \rho n\quad\Longrightarrow\quad T(V)\le \beta m^2+\eta n^2 .
+\]
+Indeed a violation implies $mn\ge m^2\ge T(V)>\eta n^2$. The union $X=uV\cup vV\cup(-V)$ then has size at least $m>\eta n$ and at most $3n$. The lemma forces more than $\delta\eta n$ points on a line. Each image of $V$ contributes at most $\rho n$, a contradiction. We set $\ell(\varnothing)=0$.
+
+\paragraph{Removing lines.}
+Take $t=\min(\rho,\eta/3)$. After $k$ removals, let $l$ be the largest remaining line population. While $(k+1)l>tn$, remove the remaining points of a maximizing line and record that line as their label. At termination let $V$ be the remaining set, $m=|V|$ and $w=n-m$. The disjoint populations removed at steps $j=1,\dots,k$ give
+\[
+ t\sum_{j=1}^k\frac1j\le1,\qquad k\le K(t),\qquad (k+1)l\le tn .
+\]
+Here $K(t)$ is finite by divergence of the harmonic series. In particular $V$ satisfies the preceding estimate.
+
+\paragraph{Solutions meeting both parts.}
+By cyclic rotation, some presentation has $a$ removed and $b$ surviving. Fix the label of $a$ and the point $c$. Equation~\eqref{rot} confines $b$ to an affine line, giving at most $l$ choices, each fixing $a$. The three possible presentations cost at most $3knl$ ordered solutions in all.
+
+\paragraph{Solutions entirely removed.}
+Fix the labels of $a,b$ and the point $c$. If the line for $b$ is not parallel to the image of the line for $a$ under multiplication by $u$, its intersection with that image translated by $vc$ gives at most one solution. This costs at most $k^2n$. Otherwise the direction for $b$ is that for $a$ minus $\pi/3$ modulo $\pi$. The reverse ordered pair cannot obey this rule, since $2\pi/3\ne0$ modulo $\pi$. Thus at most $w^2/2$ ordered pairs qualify, and each fixes $c$.
+
+\paragraph{Combining the estimates.}
+Using $\beta>1/2$ and $m+w=n$, we obtain
+\[
+ \begin{aligned}
+  3E(P)&\le \beta m^2+\tfrac12 w^2+\eta n^2+3knl+K(t)^2n\\
+       &\le \beta n^2+2\eta n^2+K(t)^2n .
+ \end{aligned}
+\]
+Indeed $3knl\le 3tn^2\le\eta n^2$. Divide by $3n^2$ and take the upper limit as $n$ grows with $\eta$ fixed. Letting $\eta$ tend to zero gives the upper bound $\beta/3$ uniformly over all sets of $n$ points.
+\newpage
+\sect{3\quad A matching set for each size}
+For completeness we give a counting argument for the disk construction of~\cite{a,af}. The triangular lattice $\Lambda=\Z+v\Z$ has fundamental area $A=\sqrt3/2$ and $v^2=v-1$ implies $u\Lambda=v\Lambda=\Lambda$. Choose $R=\sqrt{nA/\pi}$ and write $P_R=\Lambda\cap D_R$ for the lattice in the closed disk of radius $R$ centered at zero.
+
+A centered fundamental cell has bounded diameter. The union of the cells centered at $P_R$ differs from the disk only within a boundary strip of bounded width. Hence $|P_R|=n+O(\sqrt n)$. Multiplication by $u$ and $v$ permutes $P_R$. As $x+y\in\Lambda$ for lattice points $x,y$, the ordered count reduces to
+\[
+ T(P_R)=\#\{(x,y)\in P_R^2:x+y\in D_R\}.
+\]
+After scaling by $R^{-1}$ in both variables, a product cell has four-volume $A^2/R^4$. The fixed domain $x,y,x+y\in D_1$ has volume $\pi^2\beta$ by the calculation in Lemma~\ref{capture}. Its boundary has measure zero, since each equality of a norm to one gives null circle sections. Riemann sums therefore give
+\[
+ \frac{A^2}{R^4} T(P_R)\longrightarrow \pi^2\beta,
+ \qquad T(P_R)=\beta n^2+o(n^2).
+\]
+Add or remove $O(\sqrt n)$ points to reach exactly $n$ distinct points. Each change affects at most $3(n+O(\sqrt n))$ solutions by fixing its role in~\eqref{rot} and one other vertex. Now~\eqref{count} gives the lower bound in Theorem~\ref{main}.\hfill$\square$
+
+\sect{4\quad Formal proof and scope}
+The short proof uses Shao~\cite[Theorem~2.1]{sh} for Lemma~\ref{capture}. The Lean proof derives the needed concentration estimate directly, counting points satisfying $z=p\bar z+q$ with $p\ne0$. It uses the energy decomposition method of Green and Sisask~\cite[Proposition~3.2]{gs}, chooses a direction by pigeonholing, compresses two coordinates and compares unions of squares with disks via planar rearrangement.
+
+The theorem \texttt{equilateral\_triangles\_in\_the\_plane} spells out the unordered count on $\C$. Its equivalent formulation \texttt{RealPlaneCheck.real\_plane} uses the Euclidean metric on $\R^2$. Both concern the asymptotic maximum.
+
+\medskip
+\noindent\textit{Contributions.} \href{https://github.com/adamtaheri}{@adamtaheri} directed and coordinated the research. OpenAI Codex generated the mathematical argument, Lean formalization and manuscript. Formal verification concerns the Lean statements. Priority remains unresolved.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{2pt}
+\bibitem{a} B. M. \'Abrego,
+\href{https://repositorio.unam.mx/contenidos/422206}{UNAM thesis} (1995), Conjecture~2 and the disk lower bound.
+\bibitem{af} B. M. \'Abrego and S. Fern\'andez-Merchant,
+\href{https://doi.org/10.1007/PL00009486}{On the maximum number of equilateral triangles, I},
+\emph{Discrete Comput. Geom.} \textbf{23} (2000), 129--135. Conjecture~1.
+\bibitem{afkk} B. \'Abrego, S. Fern\'andez-Merchant, D. J. Katz and L. Kolesnikov,
+\href{https://doi.org/10.37236/4972}{On the number of similar instances of a pattern in a finite set},
+\emph{Electron. J. Combin.} \textbf{23} (2016), P4.39.
+See \href{https://arxiv.org/pdf/1501.00076v2\#page=3}{arXiv:1501.00076v2, Theorem 1.1}.
+\bibitem{sh} X. Shao,
+\href{https://doi.org/10.1017/S0305004113000741}{Large values of the additive energy in $\R^d$ and $\Z^d$},
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{156} (2014), 327--341.
+See \href{https://arxiv.org/pdf/1308.2247v1\#page=4}{arXiv:1308.2247v1, pp.~3--4, Theorem~2.1}.
+\bibitem{gs} B. Green and O. Sisask,
+\href{https://arxiv.org/abs/0709.4432v1}{On the maximal number of three-term arithmetic progressions in subsets of $\mathbb{Z}/p\mathbb{Z}$},
+\emph{Bull. Lond. Math. Soc.} \textbf{40} (2008), 945--955.
+\end{thebibliography}
+\end{document}

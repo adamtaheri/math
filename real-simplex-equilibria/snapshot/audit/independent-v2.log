@@ -1,0 +1,264 @@
+A1 independent build and kernel replay
++ lean --version
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Dependency plausible dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805
+Dependency LeanSearchClient 99657ad92e23804e279f77ea6dbdeebaa1317b98
+Dependency importGraph d768126816be17600904726ca7976b185786e6b9
+Dependency proofwidgets 556caed0eadb7901e068131d1be208dd907d07a2
+Dependency aesop 725ac8cd67acd70a7beaf47c3725e23484c1ef50
+Dependency Qq dea6a3361fa36d5a13f87333dc506ada582e025c
+Dependency batteries 8da40b72fece29b7d3fe3d768bac4c8910ce9bee
+Dependency Cli 91c18fa62838ad0ab7384c03c9684d99d306e1da
+Dependency mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+321aad200117ac620eb6294b98f7a101321914d8bffcb6a9837a61a92fb133c4   lake-manifest.json
+42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434   lean-toolchain
+f645e3b5cc304f23b7b681775ed4df70d9f79052c67771742e7f1f5e33c8c426   lakefile.toml
+3a243c99b2f70b80233f116ce6df77312dddf87ba743531bf8b08fea205e979f   audit/verify.py
+594fab618e31feabce6d43bfb38a9c91bffadff0a02fe361e475554dcd7db519   audit/IndependentReplay.lean
+ca5b707c9d5cc8845437e51012167b8a15294b6c1d38a519847bde9d13cd171e   RealBound.lean
+40e6ed6992f64fc7c394adba84d821486014542dcca17602b36756bec764d036   RealBound/Grid.lean
+c652911a4f874fbce27083c197e824c7bad5488af6ba78cabd4e7cf8665fc9de   RealBound/Lower.lean
+863e1b4f701b71d599c25568d61ba8ece43b1f3971bce6f862267433a514e779   RealBound/Model.lean
+7d06db1ebbc1b3a0cc0fff859e9364e82c475164f83d30fb991811c2ddd27123   RealBound/Off.lean
+4ae3fbd28938a3aa6178f8da89c5fc289a9266aff0c01dd60e3992aa06e6a7a8   RealBound/OffExact.lean
+503debab7ab4be5d264ae3986d82388bbc1176a484f51d9f526882269bdde773   RealBound/OffUse.lean
+42bb8d541a93852965e3f85114591be85d2457d53dc6c04a3602286e00dc50cb   RealBound/ShellEq.lean
+897d9c198624400d1315f0050259017e11fb8ed75c291c8a6fbf74e6ba3a749c   RealBound/Tensor.lean
+1f58ca5cf0eeb3edd3a1f0836124a6589a7f0d65f81fef3694c6a8c17c7c6097   RealBound/ZeroExact.lean
+b36c7b3df01a10a7a841293f8b2ebd9b790f62326c7173a909d6655b7e164455   RealBound/ZeroFinite.lean
+f1b5c5f63a02af11cbb1b358f88630cfcf08ba32b99fb516ed47fe2fe1fe216b   Transmission.lean
+9ab6e6f37214616352d94b53114506128903ec1688ce8260bfe70117b477604d   Transmission/Damping.lean
+bf13c3399840c8a3df9669150c1826b5187ac2faa8ca4f420f71cae8c747c347   Transmission/Lift.lean
+f3ca40835d3b15542671a837f23fd7e64bb12855e0eb1cf6dfba1d37d72a8eeb   Transmission/Pad.lean
+5cb92ceae9982f9b7dd8782fc025b1d21d7377a3628d609d73ebc768804b4ea0   Transmission/Rank.lean
+dd1b19153b104703204d195e2531a5799eb09866a08eeb06b0658b0263f8ddb6   Transmission/Results.lean
+Proof sources 17
++ lean -DwarningAsError=true -o .lake/verify-TEMP/RealBound/Model.olean RealBound/Model.lean
++ lean -DwarningAsError=true -o .lake/verify-TEMP/RealBound/Grid.olean RealBound/Grid.lean
++ lean -DwarningAsError=true -o .lake/verify-TEMP/RealBound/ShellEq.olean RealBound/ShellEq.lean
++ lean -DwarningAsError=true -o .lake/verify-TEMP/RealBound/ZeroFinite.olean RealBound/ZeroFinite.lean
++ lean -DwarningAsError=true -o .lake/verify-TEMP/RealBound/Lower.olean RealBound/Lower.lean
++ lean -DwarningAsError=true -o .lake/verify-TEMP/RealBound/ZeroExact.olean RealBound/ZeroExact.lean
++ lean -DwarningAsError=true -o .lake/verify-TEMP/RealBound/Off.olean RealBound/Off.lean
++ lean -DwarningAsError=true -o .lake/verify-TEMP/RealBound/OffUse.olean RealBound/OffUse.lean
++ lean -DwarningAsError=true -o .lake/verify-TEMP/RealBound/OffExact.olean RealBound/OffExact.lean
++ lean -DwarningAsError=true -o .lake/verify-TEMP/RealBound/Tensor.olean RealBound/Tensor.lean
++ lean -DwarningAsError=true -o .lake/verify-TEMP/RealBound.olean RealBound.lean
++ lean -DwarningAsError=true -o .lake/verify-TEMP/Transmission.olean Transmission.lean
+structure Transmission.Model (I : Type) [Fintype I] : Type
+number of parameters: 2
+fields:
+  Transmission.Model.W : I → I → ℝ
+  Transmission.Model.T : Transmission.Tensor I
+  Transmission.Model.fitness_pos : ∀ (j k : I), 0 < self.W j k
+  Transmission.Model.transmission_pos : ∀ (i j k : I), 0 < self.T i j k
+  Transmission.Model.fitness_symmetric : ∀ (j k : I), self.W j k = self.W k j
+  Transmission.Model.transmission_symmetric : ∀ (i j k : I), self.T i j k = self.T i k j
+  Transmission.Model.stochastic : ∀ (j k : I), ∑ i, self.T i j k = 1
+constructor:
+  Transmission.Model.mk {I : Type} [Fintype I] (W : I → I → ℝ) (T : Transmission.Tensor I)
+    (fitness_pos : ∀ (j k : I), 0 < W j k) (transmission_pos : ∀ (i j k : I), 0 < T i j k)
+    (fitness_symmetric : ∀ (j k : I), W j k = W k j) (transmission_symmetric : ∀ (i j k : I), T i j k = T i k j)
+    (stochastic : ∀ (j k : I), ∑ i, T i j k = 1) : Transmission.Model I
+def Transmission.simplex : (I : Type) → [Fintype I] → Set (I → ℝ) :=
+fun I [Fintype I] => {x | (∀ (i : I), 0 ≤ x i) ∧ ∑ i, x i = 1}
+def Transmission.Model.mean : {I : Type} → [inst : Fintype I] → Transmission.Model I → (I → ℝ) → ℝ :=
+fun {I} [Fintype I] P x => ∑ j, ∑ k, P.W j k * x j * x k
+def Transmission.Model.g : {I : Type} → [inst : Fintype I] → Transmission.Model I → (I → ℝ) → I → ℝ :=
+fun {I} [Fintype I] P x i => (∑ j, ∑ k, P.T i j k * P.W j k * x j * x k) / P.mean x
+def Transmission.Model.fixed : {I : Type} → [inst : Fintype I] → Transmission.Model I → Set (I → ℝ) :=
+fun {I} [Fintype I] P => {x | x ∈ Transmission.simplex I ∧ P.g x = x}
+def Transmission.isolated : {I : Type} → Set (I → ℝ) → Prop :=
+fun {I} S => ∀ x ∈ S, ∃ U, IsOpen U ∧ x ∈ U ∧ ∀ y ∈ U, y ∈ S → y = x
+'Transmission.Model.maps_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transmission.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transmission.exact_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transmission.counterexample20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transmission.every_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transmission.amplified' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lean -DwarningAsError=true -o .lake/verify-TEMP/Transmission/Damping.olean Transmission/Damping.lean
+def Transmission.pageRank : {J : Type} → [Fintype J] → ℝ → Transmission.Tensor J → (J → ℝ) → Set (J → ℝ) :=
+fun {J} [Fintype J] θ R v =>
+  {x | x ∈ Transmission.simplex J ∧ ∀ (i : J), x i = θ * ∑ j, ∑ k, R i j k * x j * x k + (1 - θ) * v i}
+'Transmission.damp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transmission.damped_count' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lean -DwarningAsError=true -o .lake/verify-TEMP/Transmission/Lift.olean Transmission/Lift.lean
+'Transmission.Lift.remove_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lean -DwarningAsError=true -o .lake/verify-TEMP/Transmission/Pad.olean Transmission/Pad.lean
+'Transmission.split_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transmission.flat_padded' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lean -DwarningAsError=true -o .lake/verify-TEMP/Transmission/Rank.olean Transmission/Rank.lean
+'BPExample.example_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lean -DwarningAsError=true -o .lake/verify-TEMP/Transmission/Results.olean Transmission/Results.lean
+'Transmission.neutral_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transmission.neutral21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transmission.neutral_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transmission.neutral_amplified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transmission.pageRank_family' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lean -DwarningAsError=true .lake/verify-TEMP/Endpoints.lean
+Transmission.Model.maps_simplex {I : Type} [Fintype I] (P : Transmission.Model I) {x : I → ℝ}
+  (hx : x ∈ Transmission.simplex I) : P.g x ∈ Transmission.simplex I
+'Transmission.Model.maps_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transmission.Model.fixed_iff {I : Type} [Fintype I] (P : Transmission.Model I) (x : I → ℝ) :
+  x ∈ P.fixed ↔ «GL».Excess.ray (fun i j k => P.T i j k * P.W j k) (fun x => 1) x
+'Transmission.Model.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transmission.realize {I : Type} [Fintype I] [Nonempty I] (C : Transmission.Tensor I) (hc : ∀ (i j k : I), 0 < C i j k)
+  (h : I → ℝ) (hh : ∀ (i : I), 0 < h i) : ∃ P, Nonempty ({ x // «GL».Excess.ray C h x } ≃ ↑P.fixed)
+'Transmission.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transmission.exact_counts {k n : ℕ} (hk : 1 ≤ k) (hn : 2 ≤ n) :
+  Fintype.card («GL».Excess.Types k n) = k * (n + 2) + 2 ∧
+    ∃ P,
+      P.fixed.Finite ∧
+        Transmission.isolated P.fixed ∧
+          (∀ x ∈ P.fixed, ∀ (i : «GL».Excess.Types k n), 0 < x i) ∧
+            Nat.card ↑P.fixed = 2 * (n * 2 ^ (n - 1)) ^ k + (2 ^ (k * n) - 1)
+'Transmission.exact_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transmission.counterexample20 :
+  Fintype.card («GL».Excess.Types 1 16) = 20 ∧
+    ∃ P,
+      P.fixed.Finite ∧
+        Transmission.isolated P.fixed ∧
+          (∀ x ∈ P.fixed, ∀ (i : «GL».Excess.Types 1 16), 0 < x i) ∧
+            Nat.card ↑P.fixed = 1114111 ∧ 2 ^ 20 - 1 < Nat.card ↑P.fixed
+'Transmission.counterexample20' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transmission.every_dimension {d : ℕ} (hd : 20 ≤ d) :
+  Fintype.card («GL».Excess.Types 1 (d - 4)) = d ∧
+    ∃ P,
+      P.fixed.Finite ∧
+        Transmission.isolated P.fixed ∧
+          (∀ x ∈ P.fixed, ∀ (i : «GL».Excess.Types 1 (d - 4)), 0 < x i) ∧
+            Nat.card ↑P.fixed = (d - 3) * 2 ^ (d - 4) - 1 ∧ 2 ^ d - 1 < Nat.card ↑P.fixed
+'Transmission.every_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transmission.amplified {k : ℕ} (hk : 1 ≤ k) :
+  Fintype.card («GL».Excess.Types k 24) = 26 * k + 2 ∧
+    ∃ P,
+      P.fixed.Finite ∧
+        Transmission.isolated P.fixed ∧
+          (∀ x ∈ P.fixed, ∀ (i : «GL».Excess.Types k 24), 0 < x i) ∧
+            Nat.card ↑P.fixed = 2 * (24 * 2 ^ 23) ^ k + (2 ^ (24 * k) - 1) ∧
+              3 ^ k * 2 ^ (26 * k + 2) ≤ 2 * Nat.card ↑P.fixed
+'Transmission.amplified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transmission.Lift.remove_selection {I : Type} [Fintype I] [Nonempty I] (P : Transmission.Model I) :
+  ∃ Q, (∀ (j k : Option I), Q.W j k = 1) ∧ Nonempty (↑P.fixed ≃ ↑Q.fixed)
+'Transmission.Lift.remove_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transmission.Lift.fixed_iff {I : Type} [Fintype I] {P : Transmission.Model I} {e b : ℝ} [Nonempty I]
+  (H : Transmission.Lift.Bounds P e b) {Y : Option I → ℝ} (hy : Y ∈ Transmission.simplex (Option I)) {u : I → ℝ}
+  (hu : u ∈ Transmission.simplex I) {s : ℝ} (hs : 0 < s) (hx : ∀ (i : I), Y (some i) + b = s * u i) :
+  Y ∈ (Transmission.Lift.lifted H).fixed ↔ u ∈ P.fixed ∧ s = Transmission.Lift.scale P e u
+'Transmission.Lift.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transmission.split_types {I J : Type} [Fintype I] [Fintype J] [Nonempty I] (P : Transmission.Model I)
+  (hcard : Fintype.card I ≤ Fintype.card J) :
+  ∃ Q, ((∀ (i j : I), P.W i j = 1) → ∀ (a b : J), Q.W a b = 1) ∧ Nonempty (↑P.fixed ≃ ↑Q.fixed)
+'Transmission.split_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transmission.neutral_family (k n : ℕ) (hk : 1 ≤ k) (hn : 2 ≤ n) :
+  ∃ Q,
+    (∀ (i j : Option («GL».Excess.Types k n)), Q.W i j = 1) ∧
+      Q.fixed.Finite ∧ Nat.card ↑Q.fixed = 2 * (n * 2 ^ (n - 1)) ^ k + (2 ^ (k * n) - 1)
+'Transmission.neutral_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transmission.neutral21 :
+  Fintype.card (Option («GL».Excess.Types 1 16)) = 21 ∧
+    ∃ Q,
+      (∀ (i j : Option («GL».Excess.Types 1 16)), Q.W i j = 1) ∧
+        Q.fixed.Finite ∧
+          Transmission.isolated Q.fixed ∧
+            (∀ x ∈ Q.fixed, ∀ (i : Option («GL».Excess.Types 1 16)), 0 < x i) ∧
+              Nat.card ↑Q.fixed = 1114111 ∧ 2 ^ 20 < Nat.card ↑Q.fixed
+'Transmission.neutral21' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transmission.neutral_all {d : ℕ} (hd : 21 ≤ d) :
+  Fintype.card (Option («GL».Excess.Types 1 (d - 5))) = d ∧
+    ∃ Q,
+      (∀ (i j : Option («GL».Excess.Types 1 (d - 5))), Q.W i j = 1) ∧
+        Q.fixed.Finite ∧
+          Transmission.isolated Q.fixed ∧
+            (∀ x ∈ Q.fixed, ∀ (i : Option («GL».Excess.Types 1 (d - 5))), 0 < x i) ∧
+              Nat.card ↑Q.fixed = (d - 4) * 2 ^ (d - 5) - 1 ∧
+                2 ^ (d - 1) < Nat.card ↑Q.fixed ∧ (37 ≤ d → 2 ^ d < Nat.card ↑Q.fixed)
+'Transmission.neutral_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transmission.neutral_amplified {Y : Type} [Fintype Y] {d : ℕ} (hY : Fintype.card Y = d) (hd : 29 ≤ d) :
+  ∃ Q,
+    (∀ (a b : Y), Q.W a b = 1) ∧
+      Q.fixed.Finite ∧
+        Transmission.isolated Q.fixed ∧
+          (∀ x ∈ Q.fixed, ∀ (i : Y), 0 < x i) ∧
+            2 * (24 * 2 ^ 23) ^ ((d - 3) / 26) ≤ Nat.card ↑Q.fixed ∧
+              3 ^ ((d - 3) / 26) * 2 ^ (d - 1) ≤ 2 ^ ((d - 3) / 26) * Nat.card ↑Q.fixed ∧
+                2 ^ (d - 1) < Nat.card ↑Q.fixed
+'Transmission.neutral_amplified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transmission.damp {I : Type} [Fintype I] [Nonempty I] (M : Transmission.Model I) (hW : ∀ (i j : I), M.W i j = 1) {θ : ℝ}
+  (hθ : 1 / 2 < θ) (hu : θ < 1) :
+  ∃ R v,
+    (∀ (i j k : Option I), 0 < R i j k) ∧
+      (∀ (i j k : Option I), R i j k = R i k j) ∧
+        (∀ (j k : Option I), ∑ i, R i j k = 1) ∧
+          v ∈ Transmission.simplex (Option I) ∧
+            (∀ (i : Option I), 0 < v i) ∧ Nonempty (↑M.fixed ≃ ↑(Transmission.pageRank θ R v))
+'Transmission.damp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transmission.damped_count {I : Type} [Fintype I] [Nonempty I] (M : Transmission.Model I) (hW : ∀ (i j : I), M.W i j = 1)
+  (hf : M.fixed.Finite) {θ : ℝ} (hθ : 1 / 2 < θ) (hu : θ < 1) :
+  ∃ R v,
+    (∀ (i j k : Option I), 0 < R i j k) ∧
+      (∀ (i j k : Option I), R i j k = R i k j) ∧
+        (∀ (j k : Option I), ∑ i, R i j k = 1) ∧
+          v ∈ Transmission.simplex (Option I) ∧
+            (∀ (i : Option I), 0 < v i) ∧
+              (Transmission.pageRank θ R v).Finite ∧
+                Transmission.isolated (Transmission.pageRank θ R v) ∧
+                  (∀ x ∈ Transmission.pageRank θ R v, ∀ (i : Option I), 0 < x i) ∧
+                    Nat.card ↑(Transmission.pageRank θ R v) = Nat.card ↑M.fixed
+'Transmission.damped_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transmission.pageRank_family {θ : ℝ} (hθ : 1 / 2 < θ) (hθ' : θ < 1) (k n : ℕ) (hk : 1 ≤ k) (hn : 2 ≤ n) :
+  let J := Option (Option («GL».Excess.Types k n));
+  Fintype.card J = k * (n + 2) + 4 ∧
+    ∃ R v,
+      (∀ (i j l : J), 0 < R i j l) ∧
+        (∀ (i j l : J), R i j l = R i l j) ∧
+          (∀ (j l : J), ∑ i, R i j l = 1) ∧
+            v ∈ Transmission.simplex J ∧
+              (∀ (i : J), 0 < v i) ∧
+                (Transmission.pageRank θ R v).Finite ∧
+                  Transmission.isolated (Transmission.pageRank θ R v) ∧
+                    (∀ x ∈ Transmission.pageRank θ R v, ∀ (i : J), 0 < x i) ∧
+                      Nat.card ↑(Transmission.pageRank θ R v) = 2 * (n * 2 ^ (n - 1)) ^ k + (2 ^ (k * n) - 1)
+'Transmission.pageRank_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+BPExample.example_spec :
+  (∀ (i j k : BPExample.I), BPExample.R i j k = BPExample.R i k j) ∧
+    (∀ (i j k : BPExample.I), 0 < BPExample.R i j k) ∧
+      (∀ (j k : BPExample.I), ∑ i, BPExample.R i j k = 1) ∧
+        (∀ (i : BPExample.I), 0 < BPExample.v i) ∧
+          ∑ i, BPExample.v i = 1 ∧
+            (∀ (i : BPExample.I), 0 < BPExample.x i) ∧
+              ∑ i, BPExample.x i = 1 ∧
+                1 / 2 < BPExample.a ∧
+                  BPExample.a < 1 ∧
+                    BPExample.H (BPExample.x, BPExample.a) = 0 ∧
+                      Differentiable ℝ BPExample.H ∧
+                        ∑ i, BPExample.missed i = 0 ∧
+                          (∀ (d : BPExample.X × ℝ),
+                              (fderiv ℝ BPExample.H (BPExample.x, BPExample.a)) d ≠ BPExample.missed) ∧
+                            ∀ (y : BPExample.X),
+                              (∀ (i : BPExample.I), 0 ≤ y i) →
+                                ∑ i, y i = 1 → BPExample.H (y, BPExample.a) = 0 → y = BPExample.x
+'BPExample.example_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lean --run audit/IndependentReplay.lean RealBound.Model RealBound.Grid RealBound.ShellEq RealBound.ZeroFinite RealBound.Lower RealBound.ZeroExact RealBound.Off RealBound.OffUse RealBound.OffExact RealBound.Tensor RealBound Transmission Transmission.Damping Transmission.Lift Transmission.Pad Transmission.Rank Transmission.Results
+RealBound.Model: 27 new kernel declarations from 27 entries.
+RealBound.Grid: 33 new kernel declarations from 33 entries.
+RealBound.ShellEq: 12 new kernel declarations from 12 entries.
+RealBound.ZeroFinite: 7 new kernel declarations from 7 entries.
+RealBound.Lower: 13 new kernel declarations from 13 entries.
+RealBound.ZeroExact: 3 new kernel declarations from 3 entries.
+RealBound.Off: 13 new kernel declarations from 13 entries.
+Repeated generated declaration GL.Excess.gap.eq_1 in RealBound.OffUse, identical type, value and parameters.
+RealBound.OffUse: 13 new kernel declarations from 14 entries.
+RealBound.OffExact: 13 new kernel declarations from 13 entries.
+RealBound.Tensor: 18 new kernel declarations from 18 entries.
+RealBound: 5 new kernel declarations from 5 entries.
+Transmission: 69 new kernel declarations from 69 entries.
+Transmission.Damping: 63 new kernel declarations from 63 entries.
+Transmission.Lift: 79 new kernel declarations from 79 entries.
+Transmission.Pad: 29 new kernel declarations from 29 entries.
+Transmission.Rank: 38 new kernel declarations from 38 entries.
+Transmission.Results: 19 new kernel declarations from 19 entries.
+Replayed 454 distinct declarations from 455 entries in 17 modules (349 theorem entries including generated helpers).
+Transitive axioms of replayed declarations: #[propext, Classical.choice, Quot.sound]
+No project axioms, unsafe or partial declarations.
+Verification passed.

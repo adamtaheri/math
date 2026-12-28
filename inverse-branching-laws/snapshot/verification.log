@@ -1,0 +1,205 @@
+Lean 4.24.0, Mathlib v4.24.0
+Verified 53 source and configuration digests.
+Verified the import graph of 47 proof modules.
+Compiled Frontier.Core
+Compiled Frontier.Tree
+Compiled Frontier.Model
+Compiled Frontier.Cylinder
+Compiled RealBound.Model
+Compiled Frontier.Construction
+Compiled Frontier.TreeMeasure
+Compiled Frontier.Conjugate
+Compiled Frontier.Supercritical
+Compiled Frontier.Inverse
+Compiled RealBound.Grid
+Compiled Frontier.Paths
+Compiled Frontier.Duality
+Compiled Frontier.Reverse
+Compiled Frontier.HistoryTree
+Compiled RealBound.Off
+Compiled Frontier.Conditioning
+Compiled RealBound.Lift
+Compiled Frontier.Infinite
+Compiled Frontier.MeasureReverse
+Compiled RealBound.ShellEq
+Compiled Frontier.Processes
+Compiled RealBound.LiftRay
+Compiled Deep.Decision
+Compiled RealBound.ZeroFinite
+Compiled Bridge.Setup
+Compiled RealBound.OffUse
+Compiled Bridge.Empty
+Compiled RealBound.Tensor
+Compiled Bridge.Reorder
+Compiled Bridge.Tilt
+Compiled Bridge.ReadRow
+Compiled Bridge.SplitEvent
+Compiled Bridge.Forward
+Compiled Bridge.Graft
+Compiled Bridge.Recover
+Compiled Bridge.Mixture
+Compiled Bridge.Branch
+Compiled RealBound.Lower
+Compiled Bridge.Equivalence
+Compiled RealBound.OffExact
+Compiled Bridge.Absorb
+Compiled RealBound.ZeroExact
+Compiled Bridge.Hit
+Compiled RealBound.Clone
+Compiled RealBound.Parts
+Compiled Inverse20
+Definitions, theorem statements and individual axiom checks
+structure «GL».Law (I J : Type) [Fintype I] [Fintype J] [DecidableEq I] : Type
+number of parameters: 5
+fields:
+  «GL».Law.b : ℝ
+  «GL».Law.p : I → (J → I) → ℝ
+  «GL».Law.bpos : 0 < self.b
+  «GL».Law.pos : ∀ (i : I) (w : J → I), 0 < self.p i w
+  «GL».Law.prob : ∀ (i : I), self.b + ∑ w, self.p i w = 1
+constructor:
+  «GL».Law.mk {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] (b : ℝ) (p : I → (J → I) → ℝ) (bpos : 0 < b)
+    (pos : ∀ (i : I) (w : J → I), 0 < p i w) (prob : ∀ (i : I), b + ∑ w, p i w = 1) : «GL».Law I J
+def GL.Law.mean : {I J : Type} →
+  [inst : Fintype I] → [inst_1 : DecidableEq I] → [inst_2 : Fintype J] → «GL».Law I J → Matrix I I ℝ :=
+fun {I J} [Fintype I] [DecidableEq I] [Fintype J] L => Matrix.of fun i k => ∑ w, L.p i w * ↑(«GL».Law.count w k)
+def GL.Witness : {I : Type} →
+  [inst : Fintype I] → [inst_1 : DecidableEq I] → {J : Type} → [inst_2 : Fintype J] → «GL».Law I J → ℝ → Prop :=
+fun {I} [Fintype I] [DecidableEq I] {J} [Fintype J] L ε =>
+  2 ≤ Fintype.card J ∧ ↑(Fintype.card J) * (1 - L.b) < min ε 1 ∧ L.Admissible
+structure «GL».Law.Admissible {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] (L : «GL».Law I J) : Prop
+number of parameters: 6
+fields:
+  «GL».Law.Admissible.subcritical : L.Subcritical
+  «GL».Law.Admissible.positiveRegular : L.PositiveRegular
+  «GL».Law.Admissible.nonsingular : L.Nonsingular
+  «GL».Law.Admissible.positive : ∀ x ∈ «GL».Law.orthant I, ∀ (i : I), 0 < L.extended x i
+  «GL».Law.Admissible.continuous : ∀ (i : I), ContinuousOn (fun x => L.extended x i) («GL».Law.orthant I)
+constructor:
+  «GL».Law.Admissible.mk {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] {L : «GL».Law I J}
+    (subcritical : L.Subcritical) (positiveRegular : L.PositiveRegular) (nonsingular : L.Nonsingular)
+    (positive : ∀ x ∈ «GL».Law.orthant I, ∀ (i : I), 0 < L.extended x i)
+    (continuous : ∀ (i : I), ContinuousOn (fun x => L.extended x i) («GL».Law.orthant I)) : L.Admissible
+def GL.Law.counts : {I J : Type} →
+  [inst : Fintype I] → [inst_1 : DecidableEq I] → [inst_2 : Fintype J] → «GL».Law I J → I → (I → ℕ) → ℝ :=
+fun {I J} [Fintype I] [DecidableEq I] [Fintype J] L => «GL».Law.countMass (fun x => L.b) L.p
+def GL.Law.countMass : {I J : Type} →
+  [Fintype I] → [DecidableEq I] → [Fintype J] → (I → ℝ) → (I → (J → I) → ℝ) → I → (I → ℕ) → ℝ :=
+fun {I J} [Fintype I] [DecidableEq I] [Fintype J] δ p i n =>
+  (if n = 0 then δ i else 0) + ∑ w with «GL».Law.count w = n, p i w
+def GL.Unrestricted.Splits : {I : Type} →
+  [Fintype I] → (I → MeasureTheory.Measure («GL».Unrestricted.PathSpace I)) → Prop :=
+fun {I} [Fintype I] μ =>
+  ∀ (i : I) (n : I → ℕ) (S : Set («GL».Unrestricted.PathSpace I)),
+    MeasurableSet S →
+      (μ i) («GL».Unrestricted.first n ∩ «GL».Unrestricted.tail ⁻¹' S) =
+        (μ i) («GL».Unrestricted.first n) * («GL».Unrestricted.children μ n) («GL».Unrestricted.total n ⁻¹' S)
+def GL.Unrestricted.children : {I : Type} →
+  [Fintype I] →
+    (I → MeasureTheory.Measure («GL».Unrestricted.PathSpace I)) →
+      (n : I → ℕ) → MeasureTheory.Measure («GL».Unrestricted.Child n → «GL».Unrestricted.PathSpace I) :=
+fun {I} [Fintype I] μ n => MeasureTheory.Measure.pi fun c => μ c.fst
+def GL.Unrestricted.total : {I : Type} →
+  [Fintype I] →
+    (n : I → ℕ) → («GL».Unrestricted.Child n → «GL».Unrestricted.PathSpace I) → «GL».Unrestricted.PathSpace I :=
+fun {I} [Fintype I] n z r i => ∑ c, z c r i
+def GL.Unrestricted.start : {I : Type} → [DecidableEq I] → I → Set («GL».Unrestricted.PathSpace I) :=
+fun {I} [DecidableEq I] i => {z | z 0 = fun k => if i = k then 1 else 0}
+def GL.Unrestricted.first : {I : Type} → (I → ℕ) → Set («GL».Unrestricted.PathSpace I) :=
+fun {I} n => {Z | Z 1 = n}
+def GL.Unrestricted.tail : {I : Type} → «GL».Unrestricted.PathSpace I → «GL».Unrestricted.PathSpace I :=
+fun {I} Z r => Z (r + 1)
+def GL.Law.History.populationExtinct : (I : Type) → Set (ℕ → I → ℕ) :=
+fun I => {z | ∃ n, z n = 0}
+def GL.Unrestricted.GeneralInverse : {I J : Type} →
+  [inst : Fintype I] → [inst_1 : DecidableEq I] → [inst_2 : Fintype J] → «GL».Law I J → (I → (I → ℕ) → ℝ) → Prop :=
+fun {I J} [Fintype I] [DecidableEq I] [Fintype J] L C =>
+  C ≠ L.counts ∧
+    ∃ μ,
+      (∀ (i : I), MeasureTheory.IsProbabilityMeasure (μ i)) ∧
+        (∀ (i : I), (μ i) («GL».Unrestricted.start i) = 1) ∧
+          «GL».Unrestricted.Splits μ ∧
+            (∀ (i : I) (n : I → ℕ), ((μ i) («GL».Unrestricted.first n)).toReal = C i n) ∧
+              (∀ (i : I), 0 < (μ i) («GL».Law.History.populationExtinct I)) ∧
+                ∀ (i : I),
+                  (μ i)[|«GL».Law.History.populationExtinct I] =
+                    MeasureTheory.Measure.map («GL».Law.History.population i) (L.trees i)
+def GL.Excess.attainable : ℝ → ℕ → Set ℕ :=
+fun ε d =>
+  {m |
+    ∃ L,
+      «GL».Witness L ε ∧
+        Finite { C // «GL».Unrestricted.GeneralInverse L C } ∧
+          Nat.card { C // «GL».Unrestricted.GeneralInverse L C } = m}
+«GL».Excess.count20 {ε : ℝ} (hε : 0 < ε) : 1114111 ∈ «GL».Excess.attainable ε 20
+«GL».Excess.inverse20 {ε : ℝ} (hε : 0 < ε) :
+  ∃ L,
+    «GL».Witness L ε ∧
+      0 < L.b ∧
+        (∀ (i : Fin 20) (w : Fin 2 → Fin 20), 0 < L.p i w) ∧
+          (∀ (i : Fin 20), L.b + ∑ w, L.p i w = 1) ∧
+            (∀ (i : Fin 20), ∑ j, L.mean i j = 2 * (1 - L.b)) ∧
+              2 * (1 - L.b) < min ε 1 ∧
+                Finite { C // «GL».Unrestricted.GeneralInverse L C } ∧
+                  Nat.card { C // «GL».Unrestricted.GeneralInverse L C } = 1114111
+'GL.Unrestricted.general_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GL.Excess.law_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GL.Excess.clone_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GL.Excess.count20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GL.Excess.inverse20' depends on axioms: [propext, Classical.choice, Quot.sound]
+Independent replay in a fresh Mathlib environment
+Frontier.Tree: 21 new kernel declarations from 21 entries.
+Frontier.Cylinder: 7 new kernel declarations from 7 entries.
+Frontier.Core: 1 new kernel declarations from 1 entries.
+Frontier.Model: 59 new kernel declarations from 59 entries.
+Frontier.Conjugate: 44 new kernel declarations from 44 entries.
+Frontier.Supercritical: 15 new kernel declarations from 15 entries.
+Frontier.Inverse: 28 new kernel declarations from 28 entries.
+Frontier.Paths: 75 new kernel declarations from 81 entries.
+Frontier.Reverse: 18 new kernel declarations from 18 entries.
+Repeated generated declaration GL.Tree.cyl.eq_1 in Frontier.HistoryTree, identical type, value and parameters.
+Frontier.HistoryTree: 26 new kernel declarations from 27 entries.
+Frontier.Conditioning: 13 new kernel declarations from 13 entries.
+Frontier.TreeMeasure: 12 new kernel declarations from 12 entries.
+Frontier.Infinite: 15 new kernel declarations from 15 entries.
+Frontier.MeasureReverse: 12 new kernel declarations from 12 entries.
+Frontier.Duality: 7 new kernel declarations from 7 entries.
+Frontier.Processes: 2 new kernel declarations from 2 entries.
+Deep.Decision: 2 new kernel declarations from 2 entries.
+Bridge.Setup: 14 new kernel declarations from 14 entries.
+Bridge.Empty: 3 new kernel declarations from 3 entries.
+Bridge.Reorder: 4 new kernel declarations from 4 entries.
+Bridge.Tilt: 10 new kernel declarations from 10 entries.
+Bridge.ReadRow: 2 new kernel declarations from 2 entries.
+Bridge.SplitEvent: 3 new kernel declarations from 3 entries.
+Bridge.Forward: 3 new kernel declarations from 3 entries.
+Bridge.Recover: 4 new kernel declarations from 4 entries.
+Bridge.Graft: 16 new kernel declarations from 16 entries.
+Bridge.Mixture: 2 new kernel declarations from 2 entries.
+Bridge.Branch: 1 new kernel declarations from 1 entries.
+Bridge.Equivalence: 4 new kernel declarations from 4 entries.
+Bridge.Absorb: 3 new kernel declarations from 3 entries.
+Bridge.Hit: 4 new kernel declarations from 4 entries.
+Frontier.Construction: 1 new kernel declarations from 1 entries.
+RealBound.Lift: 54 new kernel declarations from 54 entries.
+RealBound.LiftRay: 22 new kernel declarations from 22 entries.
+RealBound.Model: 27 new kernel declarations from 27 entries.
+RealBound.Grid: 33 new kernel declarations from 33 entries.
+RealBound.ShellEq: 12 new kernel declarations from 12 entries.
+RealBound.ZeroFinite: 7 new kernel declarations from 7 entries.
+RealBound.Off: 13 new kernel declarations from 13 entries.
+RealBound.OffUse: 14 new kernel declarations from 14 entries.
+RealBound.Tensor: 18 new kernel declarations from 18 entries.
+Repeated generated declaration GL.Excess.gap.eq_1 in RealBound.Lower, identical type, value and parameters.
+RealBound.Lower: 12 new kernel declarations from 13 entries.
+RealBound.Parts: 7 new kernel declarations from 7 entries.
+RealBound.ZeroExact: 3 new kernel declarations from 3 entries.
+RealBound.OffExact: 13 new kernel declarations from 13 entries.
+RealBound.Clone: 6 new kernel declarations from 6 entries.
+Inverse20: 3 new kernel declarations from 3 entries.
+Excluded 6 compiler-generated runtime companions, none used in any proof.
+All 47 modules contribute to GL.Excess.inverse20 (501 referenced project declarations).
+Replayed 675 distinct declarations from 683 entries in 47 modules (483 theorem entries including generated helpers).
+Transitive axioms of replayed declarations: #[Quot.sound, propext, Classical.choice]
+No project axioms. All logical declarations replayed.
+Verification passed.

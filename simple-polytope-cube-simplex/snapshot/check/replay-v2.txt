@@ -1,0 +1,25 @@
+Lean kernel and elaborator
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+Compiling the 16 local source modules in an empty build directory
+Checking Base.lean
+Checking Cell.lean
+Checking Geometry.lean
+Checking Deletion.lean
+Checking Average.lean
+Checking Baseline.lean
+Checking Matching.lean
+Checking Gap.lean
+Checking Flags.lean
+Checking Simplex.lean
+Checking Box.lean
+Checking Moment.lean
+Checking Pair.lean
+Checking Linear.lean
+Checking Counts.lean
+Checking Density.lean
+'Kalai.Cell.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kalai.Cell.cube_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kalai.Cell.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kalai.Cell.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+All modules compiled.

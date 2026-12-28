@@ -1,0 +1,63 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Checking SpeedCore
+Checking Charge
+'Rainbow6.Charge.edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Base
+Checking Lower
+'Rainbow6.Lower.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow6.Lower.sharp_at_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reduction
+'Rainbow6.Charge.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow6.Charge.force_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Blocking
+'Rainbow6.Charge.local_of_restrictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pair
+Checking Model
+Checking Seeds
+'Rainbow6.Charge.Cert.restrictions_of_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Row
+Checking Cover
+'Rainbow6.Charge.Cert.cover_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Extension
+Checking Witness
+'Rainbow6.Charge.Cert.bad_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Verifier
+Checking Prover
+'Rainbow6.Charge.Cert.verify_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Speed
+Checking Sound
+'Rainbow6.Charge.bound_of_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SpeedProof00
+Checking SpeedProof01
+Checking SpeedProof02
+Checking SpeedProof03
+Checking SpeedProof04
+Checking SpeedProof05
+Checking SpeedProof06
+Checking SpeedProof07
+Checking SpeedProof08
+Checking SpeedProof09
+Checking SpeedProof10
+Checking SpeedProof11
+Checking SpeedProof12
+Checking SpeedProof13
+Checking SpeedProof14
+Checking SpeedProof15
+Checking SpeedProof16
+Checking SpeedChecked
+'Rainbow6.Charge.Cert.Speed.unseenA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow6.Charge.Cert.Speed.unseenB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow6.Charge.Cert.Speed.unseenC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow6.Charge.Cert.Speed.unseenD' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Main
+'Rainbow6.localStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow6.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow6.six_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Extremal
+'Rainbow6.six_edges_unordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow6.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow6.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow6.uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rainbow6.exact_at_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Interval
+'Rainbow6.Interval.seven_regular_example' depends on axioms: [propext, Classical.choice, Quot.sound]

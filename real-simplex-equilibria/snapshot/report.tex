@@ -1,0 +1,316 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs,array}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=23mm,headheight=23pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{152C43}
+\definecolor{deep}{HTML}{006965}
+\definecolor{lite}{HTML}{EAF5F2}
+\definecolor{muted}{HTML}{495F70}
+\usepackage[colorlinks,urlcolor=deep,linkcolor=deep,pdftitle={Real isolated equilibria under arbitrary transmission},pdfauthor={adamtaheri}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{deep}REAL EQUILIBRIA \quad / \quad v2.0.1}
+\fancyhead[R]{\sffamily\small\color{muted}AI-assisted preprint \quad 28 December 2026}
+\fancyfoot[L]{\sffamily\small\color{muted}Arbitrary transmission \quad / \quad Verification report v2.0.1}
+\fancyfoot[R]{\sffamily\bfseries\color{deep}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{deep}\leaders\hrule height 0.5pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\ttl}[2]{\noindent{\sffamily\bfseries\small\color{deep}#1\par}\vspace{3pt}{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#2\par}\vspace{5pt}}
+\newcommand{\subh}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{deep}#1\par}\nopagebreak}
+\newcommand{\highlight}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{lite}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\medskip}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\act}{\mathrm{act}}
+\newcommand{\src}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\arx}{\href{https://arxiv.org/pdf/0910.1892v4}{Altenberg, arXiv:0910.1892v4}}
+\newcommand{\bp}{\href{https://onlinelibrary.wiley.com/doi/full/10.1002/nla.2432}{Bucci and Poloni (2022)}}
+\raggedbottom
+\begin{document}\color{ink}
+\ttl{01 \quad / \quad MAIN RESULTS}{Real isolated equilibria under\\arbitrary transmission}
+{\sffamily\bfseries Research direction and coordination \quad\href{https://github.com/adamtaheri}{@adamtaheri}\par}
+{\small\color{muted}OpenAI Codex agents developed the mathematical argument, wrote the Lean formalization and drafted the manuscript.\par}
+\highlight{\textbf{One extra type suffices to remove selection from any positive model while preserving its full fixed set up to bijection.} With 20 types, strictly positive, symmetric fitness and transmission can give exactly \textbf{1,114,111} fixed points. All are isolated in the real simplex. This exceeds $2^{20}-1$ by $65{,}536$. This rules out the real-simplex reading of Altenberg's Theorem 3.}
+For $d$ types let $\Delta=\{z\in\R^d:z_i\ge0,\ \sum z_i=1\}$. With ordered parental pairs, the model of \arx, \S2 and \S4 (11), is
+\[
+ g_i(z)=\frac{\sum_{j,l} T_{ijl} W_{jl} z_j z_l}{\sum_{j,l} W_{jl} z_j z_l},
+ \qquad W_{jl}=W_{lj},\quad T_{ijl}=T_{ilj},\quad \sum_i T_{ijl}=1 .
+\]
+We use $T,W>0$ throughout. These conditions ensure a positive denominator and $g(\Delta)\subset\operatorname{int}_{\rm rel}\Delta$. A common positive scaling of $W$ has no effect. Isolation means that some open neighborhood in $\R^d$ contains no other fixed point in $\Delta$.
+
+\subh{An exact family, with or without selection}
+For $k\ge1$, $m\ge2$ integers put $D_0=k(m+2)+2$ and
+\[
+ C(k,m)=2(m\,2^{m-1})^k+2^{km}-1 .
+\]
+There are models with exactly $C(k,m)$ such equilibria on $D_0$ types, and also on $D_0+1$ types with \textbf{every fitness equal to one}. The latter follows from a general reduction preserving all fixed points of any positive model (p.~5).
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$k=1,\ m=16$ & Types & Real count & Benchmark \\
+\midrule
+Selection with arbitrary transmission & 20 & 1,114,111 & $2^{20}-1$\\
+Constant fitness & 21 & 1,114,111 & $2^{20}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In all sufficiently large dimensions the growth rate is at least $2\cdot 3^{1/26}>2.0863$ per type, even with constant fitness (p.~6). Pages 7--8 give consequences for multilinear PageRank, including a three-state singular example.
+
+\subh{What the result settles}
+The full fixed set in the real simplex is finite. Even requiring \emph{all} real fixed points to be isolated gives no protection. The complex-isolated and generic bounds survive. Pure recombination preserves identical parents, whereas these tensors allow every child. The original recombination-only question remains separate.
+
+We checked two full preprints. The journal preview is incomplete, and the exact 1992 text is still unverified. Our verdict concerns the stated real interpretation. Pages 9--10 detail the formal boundary, evidence and attribution.
+\newpage
+\ttl{02 \quad / \quad THE CONSTRUCTION}{From positive quadratic rays to frequencies}
+The input is an earlier positive tensor construction, included in \code{RealBound}. Claude suggested applying it to Altenberg's model. We work directly with its quadratic equations, avoiding assumptions about branching laws.
+
+\subh{Coordinates and interval tests}
+Write $N=km$, $G=2(k+1)$, $a=1/(100N^2)$ and $Z=G+aN$. Use $k+1$ pairs $(L_j,R_j)$, $0\le j\le k$, and $N$ data entries $u_{ji}$, $1\le j\le k$, $0\le i<m$. Collect them in $x$ and set
+\[
+ M=h\cdot x=\frac{\sum_{j=0}^k(L_j+R_j)+a\sum_{j,i}u_{ji}}{Z},
+ \qquad t_j=L_j+R_j-L_0-R_0 .
+\]
+For $b_i=i/[2(m-1)]$, define homogeneous tests
+\[
+ f_0(t,M)=t(M/2-t),\qquad
+ f_i(t,M)=(t-b_{i-1}M)(t-b_iM)\quad(1\le i<m).
+\]
+This is the rescaled grid of DannyExperiments (p.~10). Take $\eta=a/Z$, $\delta=\eta^2/64$ and $K=4/\eta$. In particular $0<\delta\le1/4$. Define
+\[
+ q_{L_j}=q_{R_j}=M^2-2L_jR_j,\qquad
+ q_{u_{ji}}=(u_{ji}-M)^2-\delta f_i(t_j,M),\qquad
+ H_r=q_r+KMx_r.
+\]
+All coefficients can be rational. Expand $H_r=\sum_{j,l}C_{rjl}x_jx_l$ as an ordered sum. In pair row $r$ write the negative term as $-2x_r x_{\rm partner}$. In a data row write the square as $M^2+x_r(x_r-2M)$. The coefficients of $M$ lie in $[\eta,1]$. Each linear factor of $f_i$ has coefficients bounded in absolute value by $3/2$. Hence $M^2-\delta f_i$ contributes at least $\eta^2-9\delta/4>0$ in every ordered position. The extra factors multiplying $x_r$ have nonnegative coefficients after adding $KM$, since $K\eta=4$. This proves $C_{rjl}>0$.
+
+\subh{Normalization, including the off-diagonal factor}
+Use $z_r=h_rx_r$ and put
+\[
+ B_{rjl}=\frac{h_r(C_{rjl}+C_{rlj})}{2h_jh_l},\qquad
+ W_{jl}=\sum_r B_{rjl},\qquad T_{rjl}=B_{rjl}/W_{jl}.
+\]
+The ordered sum for output $r$ is $h_rH_r(x)$, by exchanging the two summation indices in the second half. This leaves the diagonal unchanged. Both arrays are positive and symmetric in the parents, and every transmission column sums to one.
+
+The new simplex is $M=1$. Its fixed points must be positive. They correspond exactly to positive $x$ with $M=1$ and $q(x)=Dx$ for a real $D$. Indeed $D$ is mean fitness minus $K$. Conversely summing $h_r H_r(x)$ gives the positive denominator $K+D$, so division recovers $z$. The scalar is unique and adds no multiplicity.
+\newpage
+\ttl{03 \quad / \quad EXACT ENUMERATION}{Two disjoint levels account for every point}
+
+\subh{The zero level}
+Suppose $D=0$. Every pair has product $1/2$. The data entries satisfy
+\[
+ (u_{ji}-1)^2=\delta f_i(t_j,1).
+\]
+The first test requires $0\le t_j\le 1/2$. Each remaining test removes one open interval between adjacent $b_i$. Exactly $m$ choices remain. At each choice exactly two tests vanish, including at the endpoints. All the others lie in $(0,1]$. Thus there are $2^{m-2}$ choices of data per chosen grid point, from the two positive roots $1\pm\sqrt{\delta f_i}$. This also works for $m=2$.
+
+Writing $s=L_0+R_0$, normalization forces
+\[
+ s=\frac{Z-a\sum u_{ji}-\sum_{j=1}^k t_j}{k+1}
+ \ \ge\ 2-\frac{aN+k/2}{k+1}>\frac32 .
+\]
+Here $u_{ji}\le2$ and $aN<1/2$. Each pair has sum at least $s>\sqrt2$ and product $1/2$, giving two distinct positive orderings. All choices are recoverable from the coordinates. This yields $2^{k+1}(m2^{m-2})^k=2(m2^{m-1})^k$ points.
+
+\subh{Every nonzero level}
+Subtract the paired equations. Now $L_j=R_j$, and all pairs have one common entry $r$, the unique positive root of $2r^2+Dr=1$. All gaps are zero. For each data entry write $c_i=\delta f_i(0,1)\in[0,1/4]$. The test $c_0=0$ gives $D>0$ from $(u-1)^2=Du$. Hence $r<3/4$. The remaining equations are
+\[
+ u^2-(D+2)u+1-c_i=0,\qquad F(D)=Gr+a\sum u=Z.
+\]
+The roots satisfy $0<u_-<1<D+1<u_+<D+2$. The mass constraint requires an entry larger than $G/(4aN)=25GN$, so $D>10GN$ and at least one root is high.
+
+For each nonempty subset of high entries $F$ is continuous on $D>0$. At $D=1$ we have $r=1/2$ and all data entries are less than three, so $F(1)<Z$. As $D\to\infty$ a high entry diverges. There is a crossing. To prove uniqueness, $r<1/D$, $u_-<1/D$ and $u_+-u_->D$ give
+\[
+ -D^{-2}<r'=-r/(4r+D)<0,\quad
+ -D^{-2}<u_-'=-u_-/(u_+-u_-)<0,\quad u_+'=1-u_-'>1 .
+\]
+Thus $F'>a-(G+aN)/D^2>0$ for $D>10GN$, since $aD^2>G^2>G+aN$. There is exactly one crossing per nonempty subset, or $2^N-1$ points.
+
+\highlight{The union is finite. For each point, the complement of the other finitely many points is an open isolating neighborhood in the ambient real space.}
+\newpage
+\ttl{04 \quad / \quad LOCAL ANALYSIS}{Real and complex isolation differ}
+After (14) in Theorem 3, the argument passes from isolation to a degree count. Real isolation alone does not rule out a complex curve through the solution. We describe every real fixed point of this family after complexification. The denominator is nonzero locally. Adding the variable $D$ with its defining equation and changing coordinates as on p.~2 preserve the local solution germ.
+
+\subh{The zero-level points are products of solitary nodes}
+At $D=0$, $L_0-R_0\ne0$. The equation $D(L_0-R_0)=0$ therefore forces $D=0$ locally, even in the analytic local ring. Use the gaps $t_j$ and the data $u_{ji}$ as variables. Normalization determines $s$ by the linear expression on p.~3. Recover the pairs from their sums and products by the analytic implicit function theorem, since their entries are unequal. Each nonvanishing test likewise determines its chosen data root analytically.
+
+Fix one block with grid point $\tau$. The two remaining tests have simple zeros there and derivatives of opposite sign. This follows from the adjacent intervals, with $f_0$ providing the missing side at an endpoint. Write the tests in a suitable order as
+\[
+ (t-\tau)A(t),\qquad -(t-\tau)B(t),\qquad A(\tau),B(\tau)>0 .
+\]
+Divide the two remaining data deviations $u-1$ by the local analytic square roots of $\delta A$ and $\delta B$, respectively, obtaining $v,w$. Then $v^2=t-\tau$ and $w^2=-(t-\tau)$. Eliminate $t$. Each block is exactly $v^2+w^2=0$ in these coordinates. Over $\R$ this gives one point locally. Over $\C$ the product of $k$ nodes has dimension $k$, with $2^k$ smooth branches and tangent dimension $2k$.
+
+\subh{Every off-level point is simple}
+When $D\ne0$ the paired differences eliminate all imbalances. The derivative $4r+D$ and the differences of the two data roots are nonzero. Implicitly solve the pairs and all data in terms of $D$. The last equation has derivative $F'(D)>0$ by p.~3, so the complexified system is nonsingular there.
+
+\highlight{\textbf{At 20 types} the $1{,}048{,}576$ zero-level points each lie on two local complex branches. The other $65{,}535$ are simple complex-isolated points. These figures classify the real simplex points, without counting nonreal solutions.}
+
+\subh{The complex bound}
+Let $B$ be the numerator and $w=\sum_i B_i(z,z)\ne0$. Then $v=z/w$ satisfies $B(v,v)=v$, with analytic inverse $z=v/(\sum_i v_i)$, $w=1/(\sum_i v_i)$ locally. The isolated-root form of affine B\'ezout gives at most $2^d$ isolated complex roots for these $d$ quadratics even with other components. The origin is simple with Jacobian $-I$. At most $2^d-1$ remain. With constant fitness, eliminating the last coordinate directly leaves $d-1$ quadratics and the bound $2^{d-1}$.
+
+\textbf{Genericity.} At $B_i(v,v)=v_i^2$ the affine equations have simple roots and no roots at infinity. For constant fitness use $Q_i=z_i^2$ for $i<d$ and the residual output for $d$. The reduced equations have the same properties. Nonvanishing of the leading resultant and avoidance of singular roots are Zariski-open conditions, witnessed by these specializations. Small perturbations into the strictly positive region are possible in both cases.
+\newpage
+\ttl{05 \quad / \quad A GENERAL REDUCTION}{One extra type removes selection}
+\highlight{\textbf{Theorem.} Every strictly positive model on $d\ge1$ types has its full simplex fixed set in bijection with that of a strictly positive symmetric quadratic stochastic operator on $d+1$ types. Finiteness is unnecessary.}
+
+Set $A_{ijl}=\varepsilon T_{ijl} W_{jl}$ with $\varepsilon=1/(8\max W)$, $b=\min A/2$ and $\rho=db$. Every column sum of $A$ is at most $1/8$, so $0<\rho\le1/16$. On the enlarged simplex, with additional coordinate $y_0$, write $x_i=y_i+b$ for each old type, $s=\sum_i x_i$ and $L(s)=3/2-3s/4$. Define
+\[
+ Q_i(y)=A_i(x,x)+L(s)x_i-b,\qquad Q_0(y)=1-\sum_i Q_i(y).
+\]
+
+\subh{Entrywise positivity}
+Homogenize using $\sum y_j$. For parent $j$ let $\ell_{ij}=\one_{\{j=i\}}+b$, $r_j=\sum_i\ell_{ij}=\rho+\one_{\{j\ne0\}}$. The old output coefficient at ordered pair $j,l$ is
+\[
+ A_i(\ell_j,\ell_l)+\tfrac12[L(r_j)\ell_{il}+L(r_l)\ell_{ij}]-b.
+\]
+It is symmetric. Since $L(r_j)>0$, this coefficient is at least
+$b[2r_jr_l+1/2-3(r_j+r_l)/8]$. Subtracting the sum of old coefficients from one gives a lower bound $1+\rho-3(r_j+r_l)/4+5r_jr_l/8$ for output zero.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Old parents & Lower bound for old coefficient divided by $b$ & Output zero \\
+\midrule
+0 & $1/2-3\rho/4+2\rho^2$ & $1-\rho/2+5\rho^2/8$\\
+1 & $1/8+5\rho/4+2\rho^2$ & $1/4+\rho/8+5\rho^2/8$\\
+2 & $7/4+13\rho/4+2\rho^2$ & $(1+\rho)(1+5\rho)/8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries are positive, and every column sums to one. Use these entries as transmission with $W\equiv1$.
+
+\subh{Both directions}
+At any fixed point $s>0$. Put $u=x/s$ and $a(u)=\sum_i A_i(u,u)$. We have $0<a(u)\le1/8$ and $g_i(u)=A_i(u,u)/a(u)$. The active equations and their sum give
+\[
+ s A_i(u,u)=(3s/4-1/2)u_i,\qquad s=s_*(u)=\frac{1/2}{3/4-a(u)}.
+\]
+Thus $u=g(u)$. Conversely, at an original fixed point $u_i\ge 2b/a(u)\ge16b$ and $2/3\le s_*\le4/5$. Set $y_i=s_*u_i-b$ and $y_0=1-s_*+\rho$. These coordinates are positive and sum to one. Substitution gives all active equations, and the remaining one follows by normalization. The two maps are inverse and continuous.
+\newpage
+\ttl{06 \quad / \quad CONSEQUENCES}{Exponential excess in all large dimensions}
+
+\subh{Single blocks and repeated blocks}
+For $k=1$ we get $(d-3)2^{d-4}-1$ with selection in every dimension $d\ge20$, strictly above $2^d-1$. Without selection the count is $(d-4)2^{d-5}-1$ for $d\ge21$. This is greater than $2^{d-1}$, and even greater than $2^d$ once $d\ge37$. These are sufficient thresholds. We make no minimality assertion.
+
+At $m=24$ the main term is $2(24\cdot2^{23})^k=2(3\cdot2^{26})^k$. For selection in dimension $26k+2$ the main-term ratio to $2^{26k+2}$ is $3^k/2$. In dimension $26k+3$ the constant-fitness example has that same main-term ratio to $2^{d-1}$.
+
+\subh{Filling the gaps without creating equilibria}
+Choose a surjection $p$ from the larger type set to the old one. Give copied parents the original fitness and give each child copy $c$ probability
+\[
+ \widehat T_{cjl}=T_{p(c),p(j),p(l)}\big/|p^{-1}(p(c))|.
+\]
+Summing frequencies over each fiber gives a map $\pi$ onto the old simplex. Uniform splitting gives a right inverse $\iota$. The new recursion is $\iota g\pi$ by grouping the ordered sums, so its fixed points are exactly $\iota$ of the original ones. Strict positivity, symmetry and constant fitness are preserved.
+
+For any $d\ge29$ put $k=\lfloor(d-3)/26\rfloor$, $m=\lfloor(d-3)/k\rfloor-2\ge24$, and write $d=k(m+2)+3+r$ with $0\le r<k$. Add $r$ copies. The resulting count $C_d=C(k,m)$ satisfies
+\[
+ C_d\ge2(24\cdot2^{23})^k,\qquad
+ \frac{C_d}{2^{d-1}}\ge\frac{3^k}{2^{r+1}}\ge(3/2)^k,
+\]
+since $m2^{m-1}\ge3\cdot2^{m+2}$. The first inequality gives
+$\liminf_{d\to\infty} C_d^{1/d}\ge(24\cdot2^{23})^{1/26}=2\cdot3^{1/26}$.
+
+\subh{Why the local phenomenon persists}
+In the chart $(u,s)$ from p.~5 the new map is
+\[
+ (u,s)\longmapsto\big((1-\beta)u+\beta g(u),h\big),\quad
+ h=s[3/2-(3/4-a(u))s],\qquad \beta=a(u)s^2/h.
+\]
+At a fixed point both $\beta$ and $s(3/4-a(u))$ are positive. The residuals generate the same local equations as $u-g(u)$ and $s-s_*(u)$ up to analytic units, also over $\C$. Thus adjoining the extra type preserves the local singularities. The derivative in the $s$ direction of the first component is zero there and $h_s=1/2$, giving
+$\det(I-DQ)=\beta^{d-1}\det(I-Dg)/2$ on tangent spaces for an input of $d$ types. This is a statement about fixed points and their neighborhoods, without any assertion of global dynamical conjugacy.
+\newpage
+\ttl{07 \quad / \quad ADDITIONAL APPLICATION}{Prescribing the PageRank damping}
+The stochastic solutions of order-three multilinear PageRank satisfy
+\[
+ y=\alpha R(y,y)+(1-\alpha)v,\qquad y\in\Delta .
+\]
+\textbf{Fix any $\alpha\in(1/2,1)$ before choosing $k,m$ or the dimension.} Then $C(k,m)$ is attainable as the exact finite count on $D_0+2$ states, all solutions positive and isolated in the real simplex. $R$ is strictly positive, symmetric in its inputs and column-stochastic. The positive probability vector $v$ and $R$ may depend on $\alpha,k,m$. No uniform lower bound on entries is assumed. Only stochastic solutions count.
+
+\subh{The formalized transfer on $D_0+2$ states}
+Let $M$ be any strictly positive constant-fitness operator on $n$ states. Add a slack state $z$, writing $t=\sum_{i=1}^n y_i=1-z$. Choose $1/2<\sigma<\alpha$, $r=(2\sigma-1)/\sigma\in(0,1)$ and $c>0$ so small that $c<\sigma\min M_{ijl}$ and $ncr^2<1-\sigma/\alpha$. Put $v_i=cr^2$ on old states and $v_0=1-ncr^2$. The desired active update is
+\[
+ Q_i=\sigma[M_i(y,y)+2zy_i]+c(r^2-t^2),
+\]
+where $M$ uses only the active coordinates. For each active output, the form $\sigma[M_i(y,y)+2zy_i]-ct^2$ has nonnegative coefficients with sum over active outputs at most $\sigma$ in each column. Divide these coefficients by $\alpha$ and add $cr^2$ to obtain $R_{ijl}$. Assign the remaining probability to the slack output. All entries are strictly positive, and the damped map gives $Q_i$ above.
+
+The active mass change is $(r-t)[\sigma t+nc(r+t)]$, forcing $t=r$. At this mass $Q_i-y_i=\sigma r^2[M_i(y/r,y/r)-y_i/r]$. For $(k,m)=(1,16)$ this gives 1,114,111 solutions on 22 states, below $2^{21}$. With $k=1$ this gives $(d-5)2^{d-6}-1>2^{d-1}$ from $d=38$. Applying the transfer to p.~6 gives finite counts with exponential excess in all sufficiently large dimensions.
+
+\subh{A written refinement on $D_0+1$ states}
+Start directly from the selected numerator $B$ on $n$ types and write $M_*=\max W$. Use the same $\sigma,r$. Choose $\varepsilon>0$ with $\varepsilon M_*<\alpha-\sigma$, then sufficiently small $0<\lambda<\kappa$ with $\lambda(1-\sigma)<\kappa(2\sigma-1)$, $\kappa<r\min B_{ijl}/M_*$ and $\varepsilon M_*(1+n\kappa)<1-\sigma$. Put $h=\kappa t+\lambda z$, $x_i=y_i+h$, $s=t+nh$ and
+\[
+ Q_i=\varepsilon B_i(x,x)+\sigma(t+2z)x_i-h(t+z),\qquad Q_0=1-\sum_i Q_i .
+\]
+At zero shifts all old--old columns have positive old entries, and slack entries of every column exceed $1-\alpha$. These persist. Mixed old outputs gain at least $[\kappa(2\sigma-1)-\lambda(1-\sigma)]/2$ from the shift, and slack--slack gains $\lambda(2\sigma-1)$. Hence subtracting $(1-\alpha)v$ for interior $v$ close to the slack vertex and dividing by $\alpha$ gives a strict $R$.
+
+The active equations give $u=x/s=g(u)$ and $\sigma(t-r)=\varepsilon\bar W(u)s$, where $\bar W$ is mean fitness. For each fixed $u$ this linear equation has opposite residual signs at $r,1$ for small shifts, hence one root in $(r,1)$. The inverse $y_i=su_i-h$ is positive since $u_i\ge\min B_{ijl}/M_*$ and $h\le\kappa$. This gives 1,114,111 solutions on 21 states.
+
+\textbf{Endpoints.} For $0\le\alpha\le1/2$, existence follows by Brouwer. Two stochastic solutions at total variation distance $p>0$ would give $p\le\alpha[1-(1-p)^2]<p$ by contraction under a stochastic kernel and the product of coordinatewise minima as common mass. At $\alpha=1$ the equation is just a quadratic stochastic operator. The p.~5 result applies directly, with arbitrary unused $v$.
+\newpage
+\ttl{08 \quad / \quad ANCILLARY RESULT}{A singular PageRank solution in three states}
+\bp, \S3, (7), Theorem 5 and Remark 1, consider the residual $H(x,\alpha)=\alpha R(x,x)+(1-\alpha)v-x$. Their continuation result beyond the uniqueness range assumes that the augmented derivative is onto the sum-zero space $\Delta_0$ from $\Delta_0\times\R$ at each solution. Their remark conjectures that this condition always holds. The preprint numbers the theorem 6.
+
+\subh{An explicit obstruction with uniform teleportation}
+Write $x=(x_1,x_2,z)$, $S=x_1+x_2+z$. Use $v=(1/3,1/3,1/3)$ and
+\[
+ R_i(x,x)=\frac{S^2+32(x_i^2+2x_i z)}{45}\quad(i=1,2),\qquad
+ R_3=S^2-R_1-R_2.
+\]
+Each of the first two outputs has symmetric ordered coefficients $1/45$ or $33/45$, never both high in the same column. The third coefficient is at least $11/45$. All entries are positive and columns sum to one. At $\alpha_*=15/16$, $x_*=(1/4,1/4,1/2)$ solves the equation. In the ambient variables
+\[
+ H_1-H_2=(x_1-x_2)\left[\frac{32\alpha}{45}(x_1+x_2+2z)-1\right].
+\]
+Both factors vanish at $(x_*,\alpha_*)$. Thus the derivative misses $(1,-1,0)$ even on the full input space. On tangent inputs it equals
+\[
+ DH[\dot x,\dot\alpha]=(1,1,-2)\left(\dot z/3-4\dot\alpha/45\right).
+\]
+The parameter column is nonzero. The rank is one and the target dimension is two.
+
+\highlight{This contradicts the conjectured universal surjectivity in Remark 1. Theorem 5 remains conditional, and this example fails its hypothesis.}
+
+\subh{Uniqueness and a crossing}
+Let $t=x_1+x_2$, $w=x_1-x_2$. At $\alpha_*$ the difference forces $w=0$ or $t=1/2$. The sum gives $-(t-1/2)(t+1/6)+w^2/3=0$. Either case forces $t=1/2,w=0$ on the simplex. The solution is unique.
+
+With variable $\alpha$ the sum residual is
+\[
+ \frac{32\alpha}{45}(2t-3t^2/2+w^2/2)+2[\alpha/45+(1-\alpha)/3]-t .
+\]
+Its $t$ and $\alpha$ derivatives there are $-2/3$ and $-8/45$. One branch has $w=0$. On the other, $t=2-45/(32\alpha)$, so $t'=8/5$ at $\alpha_*$ and implicit differentiation gives $(w^2)'=56/15$. The branch parametrized by $w$ meets the first with a distinct tangent. This last analysis is a written argument.
+
+\textbf{Antecedent.} \src{https://arxiv.org/pdf/1404.4356}{Crokidakis (2014), (1), (9)} already yields the critical polynomial. For independent mean-field draws the two active updates are $(1-q)(x_i^2+2x_i z)+q(1-g)/2$. Set $g=3/4$, $q=q_c=1/3$. At $\alpha_*$ our active weight is $2/3$ and each active offset is $1/24$. This is also the sign rule on eight symbols with uniform noise of mass $1/3$, pooling its six neutral symbols (Emrem, \S1.4 and \S5.1, p.~10 below). The match is at this parameter. The family as damping varies is different.
+\newpage
+\ttl{09 \quad / \quad INDEPENDENT VERIFICATION}{What the Lean package proves}
+\highlight{\textbf{Frozen v2.} All 17 modules rebuilt from source with warnings fatal. The independent driver checked 18 named endpoints and replayed 454 distinct declarations from 455 entries, including 349 theorem entries. A repeated generated equation was identical. The only transitive axioms were \code{propext}, \code{Classical.choice} and \code{Quot.sound}.}
+
+\subh{A map from the claims to the formal endpoints}
+Names below have prefix \code{Transmission.} except for the last entry. See \code{Endpoints.txt} and \code{audit/independent-v2.log} for the types and checks.
+
+\textbf{Pages 1--3.} \code{Model.maps_simplex}, \code{Model.fixed_iff} and \code{realize} implement the ordered quadratic model, interiority and exact positive-ray correspondence. The equivalence is applied directly to the included tensor. \code{exact_counts}, \code{counterexample20}, \code{every_dimension} and \code{amplified} give the exact counts, positivity, real isolation, single-block thresholds and repeated-block bound. The Lean proof chooses admissible constants by existence and uses finite comparisons for uniqueness. The specific rational choices and the calculus proof here are written alternatives.
+
+\textbf{Pages 5--6.} \code{Lift.fixed_iff} and \code{Lift.remove_selection} prove the equivalence and the general one-extra-type theorem. \code{neutral_family}, \code{neutral21} and \code{neutral_all} give the constant-fitness counts and thresholds. \code{split_types} proves preservation under enlargement. \code{neutral_amplified} discharges the parameterized padding lemma and proves the two finite lower bounds for every $d\ge29$.
+
+\textbf{Page 7.} \code{damp} and \code{damped_count} give the bijection and its finite-set consequences for any strict constant-fitness input. \code{pageRank_family} proves the exact $D_0+2$ count, including finiteness, positivity and isolation, with $\alpha$ fixed first. The all-large-dimension consequence applies \code{damped_count} to \code{neutral_amplified} with one extra state. It is not a separate named endpoint.
+
+\textbf{Page 8.} \code{BPExample.example_spec} proves all input conditions, uniqueness at the specified parameter, differentiability and a sum-zero vector missed by the actual augmented Fréchet derivative. The exact tangent rank and local branches are written calculations.
+
+\textbf{Written scope.} Local complex geometry, genericity, degree bounds, continuity of the bijections, limiting rates, the direct $D_0+1$ damping refinement and the two damping endpoints are outside the formal claims. No formal result uses these conclusions or any probabilistic inversion theorem as a premise.
+
+\subh{Reproduction and provenance}
+From the \src{https://github.com/adamtaheri/real-simplex-equilibria/releases/tag/v2.0.1}{v2 release}, extract the source archive. Run \code{sha256sum -c SHA256SUMS}, \code{lake exe cache get}, then \code{bash verify-all.sh}. The independent run used public cache files and exact local package paths. It trusts Lean 4.24.0 and external Mathlib \code{f897ebcf72cd}. The fresh driver reuses the same Lean kernel. It found no project axioms, unsafe or partial declarations. No second kernel implementation was used.
+\newpage
+\ttl{10 \quad / \quad SOURCES AND LIMITS}{Which claims survive comparison?}
+\subh{The model and the meaning of isolation}
+\arx\ and the \src{https://dynamics.org/Altenberg/FILES/Altenberg_Feldman-Karlin_conjecture_TPB.2010.pdf}{author manuscript} agree on the inspected theorem and proof. Section 2 specifies a real frequency simplex and allows arbitrary transmission. Section 4, Theorem 3 states the bound for isolated fixed points. No explicit complex-isolation requirement appears there. Section 6 discusses generic and nondegenerate cases. The algebraic argument permits a plausible intended complex reading, which p.~4 preserves.
+
+The \src{https://www.sciencedirect.com/science/article/abs/pii/S0040580910000183}{journal preview} of \emph{Theoretical Population Biology} 77 (2010), 263--269, \src{https://doi.org/10.1016/j.tpb.2010.02.007}{article DOI}, supports the claimed generality, but truncates Theorem 3. We found no erratum in the targeted author, title, DOI and correction searches. The full version of record remains unchecked.
+
+\src{https://doi.org/10.1007/978-3-642-76211-6_8}{Lyubich (1992), ch.~8}, pp.~294--296, is cited by Altenberg \S3.1 for $2^{d-1}$ without selection and $2^{d-1}-1$ under inwardness (Theorem 8.1.4 and Corollary 8.1.7 for the refinement). Our operator satisfies even strict positivity. These numerical bounds fail for real isolation. Attribution to the original text is conditional on its exact hypotheses, which were inaccessible. \src{https://math.ubbcluj.ro/~nodeacj/download.php?f=181-sab-yus-1622-final.pdf}{Saburov and Yusof (2018), \S4} dispute an example on p.~296. \src{https://doi.org/10.1006/aama.2001.0724}{Lyubich, Kirzhner and Ryndin (2001)}, pp.~345--347, (33), count complex solutions in a generic argument. Their result is unaffected.
+
+\subh{Construction and priority}
+The earlier branching-process construction in \code{RealBound} supplies the positive tensor and its exact ray count. Claude suggested the transmission application. The \src{https://github.com/DannyExperiments/ottaviani-shapiro-sos-counterexample/blob/b778a50ee4d9ec0ad217dcf7ab23a9ce1b020eba/paper/manuscript.tex\#L176}{DannyExperiments manuscript} supplies the grid and independent-block amplification of unrestricted real zeros. See also \src{https://github.com/We-Solve/research/issues/21}{We-Solve, \S7}. The issue here is realization by strictly positive normalized systems. For the isolated-root B\'ezout inequality used on p.~4 see \src{https://people.csail.mit.edu/madhu/ST12/scribe/lect20.pdf}{MIT lecture 20, \S3}. The finite-locus version alone would be insufficient here.
+
+\src{https://arxiv.org/pdf/1409.1465}{Gleich, Lim and Yu, \S4}, \src{https://arxiv.org/pdf/1704.08072}{Meini and Poloni, Fig.~4}, and \bp\ already discuss multiple PageRank solutions. For a given positive stochastic tensor of minimum entry $\mu$, subtracting $(1-\alpha)/d$ and dividing by $\alpha$ gives the same simplex map with uniform teleportation when $\alpha>1-d\mu$. This range may depend on that tensor.
+
+\src{https://github.com/yspennstate/qso-regularity-threshold/blob/f2d90ad367fe76ca620b33fe11b3bbe06444d9f4/paper/main.tex\#L378-L431}{Shmalo, \S5} and \src{https://hexagonmath.org/pdf/2612.08967v1\#page=10}{Emrem, Cor.~4.2 and \S5.1} already imply ordinary multiplicity at any fixed $1/2<\alpha<1$ in sufficiently high dimension. Choose $(1+1/\sqrt{d+1})/2<\tau<\alpha$ and mix the swapped deterministic rule with uniform noise in proportions $\tau/\alpha$ and $1-\tau/\alpha$. Use uniform teleportation. At $d=3,\tau=3/4$ choose $\alpha>3/4$ and hold the tensor fixed when differentiating. The residual difference $[\tau(1+z)-1](x_1-x_2)$ has zero augmented differential at the uniform point. This gives a related rank obstruction by direct inference. The example on p.~8 has a nonzero parameter column.
+
+\textbf{Search boundary.} We checked preprints, journal previews, author pages, citation trails, public repositories and recent deposits with separate AI-assisted literature checks. The checks cover searches under positive tensors, quadratic stochastic operators, isolated fixed points, correction and counterexample, and continuation rank. Related titles and secondary citations were insufficient to establish exact equivalence. The primary-source gaps above remain open.
+
+\textbf{Assessment.} The general positive reduction and exact finite exponential excess at a prescribed damping are the results to assess for priority. The rank calculation is ancillary. We make no claim of priority or journal correction.
+\textbf{AI contributions.} Under human direction, OpenAI Codex agents developed and wrote the proofs, formalized them in Lean and checked the correspondence between the two. A separate agent wrote the replay driver. These checks do not constitute external peer review.
+\end{document}

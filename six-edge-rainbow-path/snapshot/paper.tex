@@ -1,0 +1,625 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{17364D}
+\definecolor{blue}{HTML}{125E77}
+\hypersetup{colorlinks=true,citecolor=blue,urlcolor=blue,linkcolor=blue,
+pdfauthor={adamtaheri},pdftitle={The rainbow Turán number of the six-edge path}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Rainbow paths of length six}}
+\fancyhead[R]{\small\color{ink}28 December 2026}
+\fancyfoot[L]{\small\color{ink}Version 3.1 \(\cdot\) computer-assisted proof}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ex}{\operatorname{ex}^{*}}
+\newcommand{\col}{\chi}
+\newcommand{\R}{\mathcal R}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\parthead}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\raggedbottom
+\begin{document}
+
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{blue}\textbf{EXTREMAL GRAPH THEORY}\hfill PUBLIC EDITION 3.1 \ \ 28 DECEMBER 2026}
+\par\noindent{\color{ink}\rule{\linewidth}{0.9pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} The rainbow Turán number\\[4pt] of the six-edge path}\par
+\medskip
+{\large\bfseries\href{https://github.com/adamtaheri}{@adamtaheri}}\par
+\smallskip
+\begin{minipage}{0.91\linewidth}\centering\small
+Research direction and coordination by @adamtaheri. AI agents developed
+the mathematical argument, wrote the Lean formalization and drafted the paper.
+\end{minipage}
+\end{center}
+\begin{abstract}
+We give a computer-assisted proof that every properly edge-colored simple graph
+of average degree greater than six contains a rainbow path of length six.
+A finite search gives four local restrictions on the neighborhoods of vertices
+of degree at least seven. The rest of the proof is by hand. We compare the colors available
+at common neighbors of two such vertices, then divide each low-degree vertex's
+deficit among its high-degree neighbors. The folded-cube construction of
+Johnston and Rombach gives equality whenever the order is a multiple of 32.
+A Lean 4 proof verifies the upper bound and the folded-cube example.
+\end{abstract}
+
+\sect{Statement and context}
+Write \(P_\ell\) for the path with \(\ell\) edges. A path always has distinct vertices.
+A proper edge coloring assigns different colors to incident edges. A rainbow
+path has pairwise distinct edge colors. Write \(\ex(n,F)\) for the largest number
+of edges in a properly edge-colored simple graph of order \(n\) with no rainbow
+copy of \(F\). There is no bound on the palette.
+
+\begin{theorem}\label{main}
+Every finite simple graph on \(n\) vertices with more than \(3n\) edges contains,
+in every proper edge coloring, a rainbow path on seven vertices. Together with the
+Johnston--Rombach construction \cite[Theorem 3.1]{JR}, this gives
+\[
+               96\lfloor n/32\rfloor\ \le\ \ex(n,P_6)\ \le\ 3n .
+\]
+\end{theorem}
+
+\noindent
+This proves the length-six case of Halfpap's Conjecture 1.4 \cite{H}, following
+the length-five bound in her Theorem 1.5. The use of degree deficits here
+builds on the pairing strategy of that paper. For this question the asymptotic
+upper bound \(3n+O(1)\) implies \(3n\) for every \(n\), since disjoint copies
+multiply any positive excess. The general path problem appears in
+Keevash, Mubayi, Sudakov and Verstraëte \cite[Problem 2.5]{K}.
+Earlier work includes Johnston, Palmer and Sarkar \cite{JPS} and the
+path rotations of Ergemlidze, Győri and Methuku \cite{EGM}. Bucić et al. \cite[§8]{B}
+describe the average-degree formulation and the range \(2<d\le6\).
+
+\parthead{Sharpness}
+On \(\mathbb F_2^5\), join each vector to its translates by the five unit vectors
+and by the all-ones vector, coloring each edge by the translation used
+\cite[Theorem 3.1]{JR}. A rainbow six-step walk uses all six translations.
+Their sum is zero, so the walk returns to its start. This 6-regular graph
+has 96 edges. Take \(\lfloor n/32\rfloor\) copies and add isolated vertices.
+
+In particular, for \(6<d\le7\) the longest rainbow path guaranteed by
+average degree at least \(d\) has exactly six edges. For the upper limit,
+the same construction on \(\mathbb F_2^6\) gives a 7-regular graph with
+no rainbow seven-edge path, again by summing the translations.
+
+\newpage
+\section*{\color{ink}Scope and prior results}
+
+\parthead{The boundary at average degree six}
+The strict inequality in Theorem \ref{main} matters. The 6 December 2026
+paper by thriller1982 \cite{Cube} addresses the \(d=6\) case of
+Crawford, Sankar, Schildkraut and Spiro's Conjecture 4.3 \cite{CSSS}.
+It states that every nonempty hypercube subgraph with a proper coloring
+and no rainbow six-edge path has at most \(3n-1\) edges. The subgraph
+need not be induced and the colors need not be coordinate directions.
+Its proof uses bipartiteness and the bound of two on the number of common
+neighbors of distinct vertices. Theorem \ref{main} allows arbitrary
+simple graphs, including graphs with triangles. It does not imply the
+strict improvement by one for cube subgraphs.
+
+\parthead{Regular graphs}
+Johnston and Rombach \cite[§3 and Question 6.2]{JR} discuss the result
+of Schrijver \cite[Corollary 2a]{Regular} for properly \(k\)-edge-colored
+\(k\)-regular graphs with \(k\le10\). In a nonempty \(D\)-regular graph
+properly colored with \(D\ge7\) colors, every vertex sees every color.
+Restrict to any seven colors. The resulting spanning graph is 7-regular,
+so Schrijver's result gives a rainbow path with six edges. This reasoning
+uses both regularity and the palette condition. Our upper bound requires
+only an average degree greater than six and a proper coloring.
+
+\parthead{A smaller example from the zero-sum construction}
+For the general construction see Schrijver \cite[footnote 1]{Regular}
+and Bucić et al. \cite[§8]{B}. Identify the integers from 0 through 15
+with their four-bit vectors in \(\mathbb F_2^4\). A choice of translations is
+\[
+                    S=\{1,2,3,4,8,12\}.
+\]
+Join \(x\) to \(x+s\) in color \(s\) for \(s\in S\), using vector addition.
+The six distinct nonzero translations are involutions, so this is a
+simple properly colored graph with \(16\cdot6/2=48\) edges.
+The two triples \(\{1,2,3\}\) and \(\{4,8,12\}\) each sum to zero.
+A walk using all six colors therefore returns to its starting vertex.
+The triangle \(0,1,3\) rules out a hypercube embedding. Disjoint copies
+and isolated vertices give
+\[
+   48\lfloor n/16\rfloor \le \ex(n,P_6) \le 3n ,
+   \qquad 0\le 3n-\ex(n,P_6)\le45.
+\]
+Thus \(16\mid n\) suffices for equality. This written observation
+uses a known construction. The supplied Lean proof verifies the
+32-vertex lower example and a uniform gap of 93.
+
+\parthead{Provenance}
+AI agents also wrote the search programs and performed verification and review. This public edition
+clarifies the exposition and references while preserving the verified
+version 3 Lean sources. Priority remains provisional. No human peer
+review or endorsement is claimed.
+
+\newpage
+\sect{The minimal counterexample and the four local facts}
+Suppose the upper bound fails. Choose a counterexample \(G\) of minimum
+order, retaining its coloring \(\col\). Let \(d(x)\) and \(N(x)\) denote degree and
+neighborhood, and let \(e(S)\) count edges internal to a vertex set \(S\).
+For every nonempty \(S\subseteq V(G)\), minimality gives
+\begin{equation}\label{del}
+              \sum_{x\in S}(d(x)-3)> e(S).
+\end{equation}
+Indeed, deleting \(S\) removes \(\sum_{x\in S}d(x)-e(S)\) edges, and at most
+\(3(|V(G)|-|S|)\) edges remain. Hence \(\delta(G)\ge4\) and the degree-four
+vertices induce a forest, by applying \eqref{del} to the vertices of any cycle
+among them.
+
+Call a vertex \emph{high} if its degree is at least seven and \emph{low} if its
+degree is at most five. Vertices of degree six belong to neither class.
+An \(i\)-arm at \(v\) means a rainbow \(i\)-edge path starting at \(v\).
+
+\begin{lemma}[Local restrictions]\label{local}
+For every high vertex \(v\) the following hold.
+\begin{itemize}
+\setlength\itemsep{1pt}
+\item[\textup{A.}] There is no \(5\)-arm at \(v\).
+\item[\textup{B.}] The endpoint opposite \(v\) of every \(4\)-arm at \(v\) is low.
+\item[\textup{C.}] If \(xvabcd\) is a rainbow path then \(x\) is low.
+\item[\textup{D.}] If no \(4\)-arm starts at \(v\), then every neighbor of \(v\) is low.
+\end{itemize}
+\end{lemma}
+
+The finite proof of Lemma \ref{local} is given in Section \ref{search}.
+Only that lemma uses computation. In particular the search does not
+assume any global bound on degrees or on the order of \(G\).
+
+\begin{lemma}\label{blocking}
+Fix a high \(v\). At most six neighbors of \(v\) have degree at least six.
+For every other high \(u\), the vertices \(u,v\) have at most eight common
+neighbors. For any color \(\beta\), there are at most five paths \(vxu\) with
+\(x\) low, \(u\) high and \(\col(xu)=\beta\).
+\end{lemma}
+
+\begin{proof}
+If \(v\) has a \(4\)-arm \(vabcd\), its terminal \(d\) is low by B. By C every
+neighbor of degree at least six is among \(a,b,c\) or is joined to \(v\)
+by one of the last three arm colors. Otherwise it could be prepended.
+With no such arm use D.
+
+Delete either \(u\) or all edges of color \(\beta\), and call the graph left \(J\).
+It has minimum degree at least three. There is a \(3\)-arm at \(v\) in \(J\).
+Indeed, if every \(vab\) stops, the edges at \(b\) can only go to \(a,v\)
+or have color \(\col(va)\). Hence \(b\) is adjacent to \(v\) in \(J\) and has
+degree three there, so degree four in \(G\). Each \(a\in N_J(v)\) has
+at least two such neighbors \(b\), and reversing to \(vba\) shows that \(a\)
+also has degree four in \(G\). This gives a subgraph of minimum degree
+at least two inside the degree-four forest, a contradiction.
+
+For a \(3\)-arm \(vabc\) avoiding \(u\), each common neighbor \(x\) must block
+the path \(uxvabc\) by A. At most three choices are among \(a,b,c\), three
+more have \(\col(ux)\) in the arm palette and two more have \(\col(vx)\) there,
+since the first color at \(v\) already gives \(x=a\).
+For an arm avoiding \(\beta\), the edges \(xu\) of color \(\beta\) form a matching,
+each oriented uniquely from low to high. At most three meet \(a,b,c\)
+and at most two further choices have \(\col(vx)\) in the arm palette.
+\end{proof}
+
+\newpage
+\sect{Two high vertices with a common low neighbor}
+The following restriction will control how often we need to split a deficit.
+Fix high vertices \(v\ne u\) and write
+\[
+ A=\{y\in N(v)\setminus\{u\}:d(y)\ge6\},\quad
+ F=\{\col(vy):y\in A\},\qquad a=|A|=|F|.
+\]
+Put \(D=N(u)\setminus\{v\}\), so \(|D|\ge6\). Partition \(D\) into the common
+low neighbors \(L\), the common neighbors \(T\) of degree at least six, and
+the remaining vertices \(E=D\setminus N(v)\). Set
+\(f_y=\col(vy)\) for \(y\in N(v)\) and \(g_p=\col(up)\) for \(p\in D\).
+Each list is injective. In particular \(f_x\notin F\) for \(x\in L\).
+
+\begin{lemma}\label{pair}
+If \(L\ne\varnothing\) then \(a\le2\). When \(a=2\), at most four vertices
+belong to \(L\) and at most one of them has degree five.
+\end{lemma}
+
+\begin{proof}
+Fix \(x\in L\). Call \(p\in D\setminus\{x\}\) eligible for \(x\) when \(g_p\ne f_x\).
+Fix such an eligible \(p\). Then \(vxup\) is rainbow. Put \(C_x=\{f_x,g_x\}\) and
+\[
+  R=R(x,p)=F\setminus\bigl(C_x\cup\{g_p\}\cup J_p\bigr),\qquad
+  J_p=\begin{cases}\{f_p\}&p\in N(v),\\ \varnothing&p\notin N(v).\end{cases}
+\]
+Call a color at \(p\) extra if it occurs on an edge from \(p\) to a vertex other
+than \(u,v\). For every such edge \(pq\) we claim that
+\begin{equation}\label{restriction}
+             \col(pq)\notin C_x\quad\Longrightarrow\quad
+                         R\subseteq\{\col(pq)\}.
+\end{equation}
+
+If \(q\ne x\), then \(vxupq\) is a \(4\)-arm and \(q\) is low by B.
+Every \(y\in A\) with \(f_y\in R\) is outside this arm. If \(f_y\ne\col(pq)\)
+then \(yvxupq\) contradicts C. If \(q=x\), use \(vxpu\) instead. This is
+rainbow by eligibility and properness. At \(u\) its three colors and at most
+two additional neighbors forbid at most five edges. Thus there are two
+extensions with distinct last colors. Both endpoints are low by B.
+For each extension C requires every color in \(R\) to be \(\col(px)\) or
+the last color. Intersecting the two choices proves \eqref{restriction}.
+
+Consequently if \(R\ne\varnothing\), there are at most three extra colors.
+If \(|R|\ge2\) they must all lie in \(C_x\). Thus for an eligible \(p\)
+\[
+\begin{array}{ll}
+p\in T &\Longrightarrow R=\varnothing\quad\text{(at least four extra colors)},\\
+p\in E &\Longrightarrow |R|\le1\quad\text{(at least three extra colors)},\\
+p\in L,\ |R|\ge2 &\Longrightarrow d(p)=4\text{ and its extra colors are }C_x.
+\end{array}
+\]
+For a fixed \(p\in L\) the last conclusion can be imposed by at most two
+different \(x\), since the colors \(f_x\) are distinct.
+
+\newpage
+Let \(B_0=\{x\in L:g_x\notin F\}\), \(B_1=L\setminus B_0\), and
+\(k=|B_0|\). We have \(|B_1|\le a\).
+For a fixed \(x\in L\) at most one \(p\in D\setminus\{x\}\) is ineligible.
+Likewise for any \(p\) at most one \(x\in L\setminus\{p\}\) makes it
+ineligible.
+
+\parthead{Excluding \(a\ge4\)}
+Fix \(x\in L\). An eligible \(p\in T\) would have \(|R|\ge a-3\ge1\),
+and an eligible \(p\in E\) would have \(|R|\ge a-2\ge2\). Both are
+impossible, so \(|L|\ge5\). For any \(p\in L\) at least \(|L|-2\ge3\)
+choices of \(x\) make \(p\) eligible and give \(|R|\ge2\), a contradiction.
+
+\parthead{Excluding \(a=3\)}
+If \(k=0\), fix \(x\in L\). For \(p\in T\cup E\) with \(g_p\notin F\),
+eligibility would give \(|R|\ge1\) in \(T\) and \(|R|\ge2\) in \(E\).
+Thus \(g_p=f_x\). All the colors at \(u\) towards \(D\) are now in
+\(F\cup\{f_x\}\), too few.
+
+If \(k>0\), each \(x\in B_0\) similarly forces \(g_p=f_x\) for
+\emph{every} \(p\in T\cup E\), since now \(g_x\notin F\). For \(k=1\)
+this gives \(|D|\le1+3+1=5\). For \(k\ge2\) it gives \(D=L\), whence
+\(k\ge3\). Any \(p\in B_1\) would be eligible for every \(x\in B_0\)
+and have \(|R|\ge2\) each time. This is impossible. So \(D=B_0\), and
+each \(p\in D\) has at least four such restrictions, again impossible.
+
+\parthead{The case \(a=2\)}
+If \(|L|=1\), both conclusions about \(L\) are immediate.
+If \(k=0\) and \(|L|\ge2\), there are exactly two vertices in \(L\)
+and their \(g\)-colors exhaust \(F\). For \(p\in E\), each eligible choice
+of \(x\in L\) confines all extra colors to \(F\cup\{f_x\}\). Both choices
+together leave at most two colors. For \(p\in T\) the choice \(g_x=f_p\)
+would give \(|R|=1\) if eligible. Thus every \(p\in T\cup E\) has
+\(g_p\in\{f_x:x\in L\}\), giving \(|D|\le4\).
+
+For \(k=1\), let \(B_0=\{x\}\). Every \(p\in T\cup E\) with \(g_p\notin F\)
+again forces \(g_p=f_x\), giving \(|D|\le1+2+1=4\).
+
+For \(k\ge2\), every \(p\in T\cup E\) must have \(g_p\in F\), since
+otherwise \(g_p=f_x\) for every \(x\in B_0\). Thus \(|D|\le k+2\), so
+\(k\ge4\). For \(p\in B_0\), at least \(k-2\) eligible choices \(x\in B_0\)
+give \(|R|=2\). It follows that \(k=4\) and all four have degree four.
+Finally if \(p\in B_1\), each \(x\in B_0\) confines its extra colors to
+\(C_x\cup(F\setminus\{g_p\})\). Their intersection has size one, since
+a color occurs in at most two of the four \(C_x\). This is impossible.
+Hence \(L=B_0\) in this case, completing the proof.
+\end{proof}
+
+\newpage
+\sect{Dividing the deficit}
+Each low vertex \(x\) with \(k_x>0\) high neighbors gives
+\((6-d(x))/k_x\) to each of them. This spends exactly its available
+deficit. Fix a high vertex \(v\) and let \(m\) count its neighbors of degree
+at least six. Each low neighbor \(x\) gives one unit less a loss
+\[
+                        \lambda_x=1-\frac{6-d(x)}{k_x}.
+\]
+When \(k_x=1\) this loss is nonpositive. We need only consider the set
+\(X\) of low neighbors with \(k_x\ge2\). To cover \(d(v)-6\) it suffices to prove
+\begin{equation}\label{weight}
+                        m+\sum_{x\in X}\lambda_x\le6 .
+\end{equation}
+
+For each \(x\in X\) consider all paths \(vxu\) with \(u\ne v\) high, and
+call \(u\) the other high endpoint. By Lemma \ref{pair} each such path
+requires \(m-\mathbf1_{\{uv\in E(G)\}}\le2\). Thus if \(m\ge4\), then
+\(X=\varnothing\) and \eqref{weight} follows from Lemma \ref{blocking}.
+
+\parthead{Three neighbors of degree at least six}
+For \(m=3\) every other high endpoint is adjacent to \(v\), so there
+are at most three. Split \(\lambda_x\) equally over the \(k_x-1\) paths
+through \(x\). For \(d(x)=4\) the share is
+\((k_x-2)/(k_x(k_x-1))\le1/6\) for \(2\le k_x\le4\).
+For \(d(x)=5\) it is \(1/k_x\le1/2\).
+By Lemma \ref{pair} each other high endpoint accounts for at most
+four paths, at most one through a degree-five vertex. The total per
+endpoint is at most \(1/2+3/6=1\). The at most three endpoints therefore
+cost at most three in total, giving \eqref{weight}.
+
+\parthead{At most two neighbors of degree at least six}
+Now \(m\le2\). Each loss is at most \(4/5\), and at most \(1/2\) when
+\(k_x=2\). Associate to every \(vxu\) the pair
+\(\{\col(vx),\col(xu)\}\), with these colors called first and second.
+Pairs belonging to different other high endpoints must intersect.
+Disjoint pairs would have distinct intermediate vertices and yield a
+rainbow four-edge path between high vertices, contradicting B.
+
+If all pairs intersect each other, they either use at most three colors
+or have a common color \(\beta\). Indeed, given two distinct intersecting
+pairs, any pair missing their common color has to consist of their two
+remaining colors. All pairs must then be contained in those three colors.
+In the first case \(|X|\le3\) by the distinct first colors. In the second
+case at most one \(x\) has first color \(\beta\). Each other \(x\) has
+second color \(\beta\) on every path through it, so \(k_x=2\) by properness.
+Lemma \ref{blocking} gives at most five such paths, whence
+\(\sum_{x\in X}\lambda_x\le4/5+5/2<4\).
+
+\newpage
+Otherwise choose disjoint pairs \(P,Q\). They have the same other high
+endpoint \(u\). If \(u\) is the only one then \(|X|\le8\) by
+Lemma \ref{blocking}, and \(k_x=2\) throughout, giving total loss at most four.
+
+Suppose another endpoint exists. Every pair there meets both \(P\) and
+\(Q\), so uses only colors in \(P\cup Q\). Fix any such pair \(W\).
+Every pair at \(u\) meets \(W\), and each color occurs at most twice
+among the paths to \(u\), once as first color and once as second.
+Hence at most four paths go to \(u\). In case of equality each color of
+\(W\) occurs twice at \(u\), in particular as a first color. If \(x\in X\) has
+no path to \(u\), use its pair \(W\) at a different endpoint. The color
+\(\col(vx)\in W\) occurs first on a path to \(u\), so properness at \(v\)
+forces \(x\) to be its middle vertex, a contradiction. Hence \(|X|\le4\).
+If at most three paths go to \(u\), at most one has first color
+outside \(P\cup Q\), since two paths already give \(P,Q\). Such an
+exception has no other endpoint besides \(u\), hence \(k_x=2\).
+The total loss in either case is at most \(4(4/5)+1/2<4\).
+This proves \eqref{weight}.
+
+Summing over all high vertices gives
+\[
+  \sum_{d(v)\ge7}(d(v)-6)\ \le\
+  \sum_{d(x)\le5}(6-d(x)).
+\]
+The degree sum is therefore at most \(6|V(G)|\), a contradiction. This
+proves Theorem \ref{main} subject only to the local verification below.
+
+\sect{Finite proof of the local restrictions}\label{search}
+We give a reproducible exhaustive search, supplied as \texttt{check.cpp}.
+It uses arbitrary partial subgraphs. No adjacency or nonadjacency is
+inferred merely from the absence of an edge in the partial graph.
+Every visible vertex has required degree at least four, vertex \(0\) has
+required degree at least seven, and every partial graph is tested against
+the absence of rainbow six-edge paths. We use the following seeds.
+
+\parthead{A}
+Start with the path \(0,1,2,3,4,5\), edge \(i(i+1)\) of color \(i\).
+At least two edges incident with \(0\) have colors outside the path.
+They cannot go outside it, and hence go to distinct \(a,b\in\{2,3,4,5\}\).
+Take \(a<b\), assigning colors \(5,6\) in that order. This gives six seeds.
+
+\parthead{B}
+We may now also forbid \(5\)-arms from \(0\). Start with \(0,1,2,3,4\)
+colored in order \(0,1,2,3\). Require degree at least six at \(4\).
+Two edges there have fresh colors and must go to distinct vertices in
+\(\{0,1,2\}\), else a \(5\)-arm starts at \(0\). This gives three seeds.
+
+\newpage
+\parthead{C}
+Start with \(5,0,1,2,3,4\) of successive colors \(4,0,1,2,3\).
+Require degree at least six at \(5\). One fresh edge there must go to
+\(a\in\{1,2,3,4\}\). Give it color \(5\). Again forbid \(5\)-arms at \(0\).
+The seeds \(a=1,4\) already contain such arms.
+
+\parthead{D}
+Forbid \(4\)-arms at \(0\). Seed a six-edge star centered at \(1\) with leaves
+\(0,2,3,4,5,6\) using distinct colors. Require degree at least six at \(1\).
+
+\subsection*{The search rule}
+A state is a finite properly colored graph \(J\) with consecutively
+numbered vertices and colors, starting at zero. A realization is an
+injection of each of the two label sets into the corresponding set of
+\(G\), preserving the stated edges and the degree demands. In a realization,
+each edge still to be exposed at \(x\) is represented by
+\[
+  xy\text{ of color }c,\qquad
+  y\in V(J)\cup\{\text{new vertex}\},\quad
+  c\in\col(E(J))\cup\{\text{new color}\}.
+\]
+The two new labels are independent. Discard loops, existing pairs,
+color conflicts and additions producing a forbidden path. To detect
+a new forbidden path, reserve the two endpoints and the proposed
+edge color and grow disjoint rainbow paths on the two sides, avoiding
+all reserved labels and all repetitions. Try every split of the required
+remaining length. For a rooted prohibition try both orientations and
+require one terminal to be \(0\). Every new forbidden path is detected
+because removing the added edge gives exactly such a split.
+
+Let \(b_x\) be the smaller of the counts of distinct possible targets and
+distinct possible colors. A count with a new label is interpreted as
+infinite. By simplicity and properness,
+\(U_x=d_J(x)+b_x\) bounds the degree in any realization. A branch closes
+if a required degree exceeds this bound or if some nonempty set \(S\)
+of exposed vertices satisfies
+\[
+                   \sum_{x\in S}(U_x-3)\le e_J(S).
+\]
+Indeed the internal edge count can only increase in \(G\), contradicting
+\eqref{del}. In code the value 1000 for an infinite count is used only to
+make these tests inactive. It exceeds all requirements and all possible
+internal counts in the allocated state. The set test may omit any subsets
+without compromising soundness.
+
+\subsection*{Coverage of the recursion}
+Choose a vertex short of its required degree and branch over its list.
+One new label of either type suffices at a single addition, since unused
+labels can be renamed. A later addition can reuse that label or introduce
+yet another one. Thus all possible identifications are included.
+
+When a batch of \(r\) missing edges at one vertex is requested, expose them
+in increasing order of their target labels. In a realization, select any
+\(r\) of the missing edges, order old targets first by their numbers, and
+number unseen targets successively in the order chosen. They are distinct
+by simplicity. No other vertex is processed mid-batch. This proves
+coverage even when a sorted branch has no legal continuation.
+Cases A, B and C begin by completing a batch at the vertex bearing
+the forced chords. Outside a batch, when expanding \(0\) and fewer than
+seven colors have appeared, we may insist on a new color. Otherwise
+when fewer than eight vertices have appeared we may insist on a new
+target. Both choices follow from \(d(0)\ge7\), and neither starts a sorted
+batch at \(0\). The remaining choices of which deficient vertex to process
+only affect speed.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Case & Seeds & States & Degree stops & Set stops & Max.\ vertices & Max.\ edges\\
+\midrule
+A &6&91,607&41,397&1,188&14&18\\
+B &3&1,088&566&0&11&14\\
+C &4&659&360&0&11&12\\
+D &1&2,167&792&138&14&15\\
+\bottomrule
+\end{tabular}
+\end{center}
+A state is one recursive call. The two stop columns exclude exhausted
+ordered lists and seeds rejected before recursion. The maximum number of
+colors was ten. The program fails explicitly on reaching any unresolved
+state or exhausting storage. None occurred. A realization of a seed would
+follow a branch through the finite tree, since each closed leaf excludes
+a realization or a permitted choice of ordered edges. This proves
+Lemma \ref{local} and completes the proof. \hfill\(\square\)
+
+\parthead{A second check}
+The independent implementation \texttt{replay.cpp} instead traverses paths
+from their first vertex, allowing a single hypothetical edge. It tracks
+all possible colors of that edge simultaneously. For the degree bound it counts distinct allowable
+targets and colors separately and takes the smaller bound. A side with
+a new label is treated as unbounded.
+When a vertex needs \(r\) further edges, up to \(r-1\) named colors may be
+skipped for this step only, since at least one of the \(r\) edges remains.
+This check, using no sorted batches, closes A through D in 28,531, 2,171,
+534 and 391 calls, respectively. Its labels for C follow path order, with
+the high vertex numbered \(1\).
+
+\parthead{Scope}
+Chen and Li \cite[Theorem 2.1]{CL} already give a path of length at least
+six under minimum color degree seven. Schrijver \cite[Lemma 2 and
+Proposition 4]{S} treats the six-regular, six-color case with a path-or-circuit
+conclusion. The exchange discussion \cite{G} concerns regular graphs.
+The proof here allows degrees four through six in the minimal graph and
+permits rainbow six-cycles. Section \ref{lean} gives a formal proof in Lean with a
+separate finite verification of Lemma \ref{local}.
+
+\newpage
+\sect{A formal proof using certificates}\label{lean}
+We give another verification of Lemma \ref{local}. The accompanying
+Lean project uses a different search tree. It starts with just the paths
+specified in A--C, before adding any chords, and the single edge \(01\)
+in D. Vertex \(0\) has required degree seven. In B, C and D, vertices
+\(4,5,1\), respectively, have required degree six. Other vertices have
+required degree four. In addition to the six-edge prohibition, cases B
+and C forbid a \(5\)-arm at \(0\) by A, and D forbids a \(4\)-arm there
+by hypothesis.
+
+\parthead{A branching certificate}
+Let \(J\) be a partial graph, and \(S\) a nonempty set of its vertices.
+For each \(x\in S\), specify a set of named targets \(Y_x\) containing
+all current neighbors of \(x\), and a set of named colors \(C_x\).
+Write \(t_x=|Y_x|+|C_x|\). Edges at \(x\) going to \(Y_x\) or colored
+from \(C_x\) number at most \(t_x\), by simplicity and properness.
+Consequently, if \(t_x\) is less than the required degree at some \(x\),
+or if
+\[
+                \sum_{x\in S}t_x\le 3|S|+e_J(S),
+\]
+every realization has an additional edge at some \(x\in S\) with both
+target and color outside the two specified sets. Indeed, in the second
+case use \eqref{del} and \(e_J(S)\le e_G(S)\), identifying \(S\) with
+its image. Lists with repeated entries only increase the estimated cost.
+
+The verifier generates every such single-edge extension consistent with
+the displayed edges, allowing one new vertex and one new color as
+independent choices. The certificate supplies a subtree for each
+extension, or a list of vertices witnessing a forbidden rainbow path.
+At a leaf Lean checks every adjacency and both distinctness conditions.
+At an internal node it checks the cost inequality, the named targets and
+colors, and all child proofs. Induction on the recursion budget proves
+that acceptance excludes every realization. Thus a failure of the
+generator to find or encode a valid proof cannot establish the result.
+
+\parthead{Verification in Lean 4}
+The four trees together have 4,678 internal nodes and 95,072 path
+witnesses. For efficient reduction, \texttt{SpeedCore.lean} packs a witness as
+alternating vertex and color labels of four bits each. A label above 15
+cannot enter a packed witness. This only restricts which witnesses are
+available. Branching still includes every named and new label, and the
+soundness proof in \texttt{Speed.lean} applies to arbitrary graphs and palettes.
+
+To keep memory bounded we split the computation into 407 parts. Each
+part proves an equality by \texttt{decide +kernel}. A reference to another
+part must match its entire input state, and \texttt{SpeedChecked.lean} supplies
+a proof excluding each referenced state before using the reference.
+The resulting four theorems exclude the seeds. Neither the C++ search
+nor the Python packing routine is a premise of the proof.
+
+\texttt{Main.lean} proves \texttt{Rainbow6.upper} and \texttt{Rainbow6.six\_edges}.
+For the formulation with colors defined only on unordered edges, see
+\texttt{six\_edges\_unordered} in \texttt{Extremal.lean}. That file combines
+the upper bound with the construction in \texttt{Lower.lean}, proves that
+the maximum is attained and derives both bounds of Theorem \ref{main}.
+All these results use only \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}.
+
+\newpage
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+\bibitem{B} M. Bucić, B. Frederickson, A. Müyesser, A. Pokrovskiy and
+L. Yepremyan. \emph{Towards Graham's rearrangement conjecture via
+rainbow paths}. \href{https://arxiv.org/pdf/2503.01825\#page=29}{arXiv:2503.01825, §8}.
+\bibitem{CL} H. Chen and X. Li. \emph{Long heterochromatic paths in edge-colored graphs}.
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v12i1r33/pdf/}{Electronic Journal of Combinatorics 12 (2005), R33}.
+\bibitem{EGM} B. Ergemlidze, E. Győri and A. Methuku.
+\emph{On the rainbow Turán number of paths}.
+\href{https://arxiv.org/pdf/1805.04180\#page=3}{arXiv:1805.04180}.
+\bibitem{H} A. Halfpap. \emph{The rainbow Turán number of \(P_5\)}.
+\href{https://arxiv.org/pdf/2210.03376\#page=2}{arXiv:2210.03376, Conjecture 1.4 and Theorem 1.5}.
+\bibitem{JPS} D. Johnston, C. Palmer and A. Sarkar.
+\emph{Rainbow Turán problems for paths and forests of stars}.
+\href{https://doi.org/10.37236/6430}{Electronic Journal of Combinatorics 24 (2017), P1.34}.
+\bibitem{JR} D. Johnston and P. Rombach.
+\emph{Lower bounds for rainbow Turán numbers of paths and other trees}.
+\href{https://arxiv.org/pdf/1901.03308\#page=3}{arXiv:1901.03308, Theorem 3.1}.
+\bibitem{K} P. Keevash, D. Mubayi, B. Sudakov and J. Verstraëte.
+\emph{Rainbow Turán problems}.
+\href{https://doi.org/10.1017/S0963548306007760}{Combinatorics, Probability and Computing 16 (2007), 109--126}.
+\bibitem{CSSS} N. Crawford, M. Sankar, C. Schildkraut and S. Spiro.
+\emph{Rainbow trees in hypercubes}.
+\href{https://arxiv.org/abs/2508.14186}{arXiv:2508.14186, Conjecture 4.3}.
+\bibitem{Cube} thriller1982. \emph{Average degree six forces a six-edge rainbow path}.
+\href{https://doi.org/10.5281/zenodo.24895766}{Version 1.0.0, 6 December 2026}.
+\href{https://github.com/thriller1982/rainbow-path-six/tree/v1.0.0}{Paper and source}.
+\bibitem{Regular} L. Schrijver. \emph{Rainbow paths in edge-coloured regular graphs}.
+\href{https://homepages.cwi.nl/~lex/files/rainbowpath.pdf}{Seminar notes}.
+\bibitem{S} L. Schrijver. \emph{Rainbow paths and circuits}.
+\href{https://homepages.cwi.nl/~lex/files/rainbow.pdf}{Seminar notes}.
+\bibitem{G} Svyable/formal-conjectures.
+\href{https://github.com/Svyable/formal-conjectures/pull/1\#issuecomment-7484072699}{Discussion of Schrijver's rainbow-path question, comment on chord exchange}.
+\end{thebibliography}
+
+\bigskip
+\noindent\textbf{\color{ink}Reproducing the verification.}
+Use a C++17 compiler and run the standalone program in the source
+archive. No graph library, network connection or solver is needed.
+\begin{verbatim}
+c++ -O3 -std=c++17 check.cpp -o check
+./check > actual.out
+diff -u check.out actual.out
+\end{verbatim}
+The output lists every seed and the maxima attained during its search.
+The vertex order in \texttt{check.cpp} is exactly that of Section \ref{search}.
+Repeat with \texttt{replay.cpp} and \texttt{replay.out} for the second check.
+For the formal proof use \texttt{build.sh} with Lean 4.37.0 and
+the Mathlib revision specified in the README. The file \texttt{lean.out}
+records all reported axioms.
+\end{document}

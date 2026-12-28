@@ -1,0 +1,433 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162F47}
+\definecolor{sea}{HTML}{006865}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdfauthor={adamtaheri},
+pdftitle={A quadratic cube bound for simple polytopes without large simplex faces}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Simple polytopes \enspace / \enspace Cube and simplex faces}
+\fancyhead[R]{\sffamily\small\color{sea}28 December 2026 \enspace / \enspace v2}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Research preprint \enspace / \enspace AI-assisted}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.6pt}
+\renewcommand{\baselinestretch}{1.035}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\V}{\mathcal V}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Q}{\mathrm Q}
+\newcommand{\bink}{\binom{k}{2}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\E}{\mathcal E}
+\newcommand{\pre}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\raggedbottom
+\begin{document}
+\fontsize{12}{15.7}\selectfont
+{\LARGE\bfseries\color{ink}A quadratic cube bound for simple polytopes\\[3pt]
+without large simplex faces\par}
+\smallskip
+{\bfseries\color{ink}Research direction and coordination \enspace$\cdot$\enspace \href{https://github.com/adamtaheri}{@adamtaheri}\par}
+{\small AI agents generated the mathematical argument, the Lean formalization and the manuscript.\par}
+\smallskip
+\textbf{Abstract.} For $\ell,k\ge3$, we prove that a simple polytope of dimension at least
+$5(\ell-1)\binom{k}{2}$ has an $\ell$-simplex face or a combinatorial
+$k$-cube face. Our main lemma weights vertices by the repetitions among
+the facets reached across their edges. Every simple $r$-polytope other than a cube
+has at least $5/4$ times the total weight of the $r$-cube. The constant is
+sharp. The same weights admit a direct upper bound by extending a set of
+directions at one vertex, giving a polynomial estimate for the proportion of
+faces that are not cubes.
+
+\sect{1 \quad The threshold}
+All polytopes are convex. A face may be the whole polytope. A cube always means
+a combinatorial cube. Let $f_s(\ell,k)$ be the least dimension from which every
+simple polytope has an $\ell$-simplex or a $k$-cube as a face. The unrestricted
+problem of Kalai \cite{Kquestion} concerns arbitrary polytopes and remains outside
+the scope of the argument.
+
+\begin{theorem}\label{thm:main}
+For integers $\ell,k\ge3$, put $B=(\ell-1)\binom{k}{2}$. Then
+\[
+ \boxed{\displaystyle f_s(\ell,k)\ \le\ 5B
+ = \tfrac52(\ell-1)k(k-1).}
+\]
+More precisely, if $d>B$ and a simple $d$-polytope has no $\ell$-simplex
+face, the fraction of its $k$-faces that are not cubes is strictly less
+than $4B/(d-B)$.
+\end{theorem}
+
+Here $B>\max\{\ell,k\}$, so the faces forced by the dimension bound
+are proper. The fraction estimate is vacuous for $B<d<5B$. Its strict
+inequality gives existence at $d=5B$.
+
+De Loera, Fang, Guo, Lu and Zheng \cite[Corollary 2.9 and Theorem 3.10]{D}
+proved finiteness in this range and obtained
+\[
+ \max\{4,2(\ell-1)\}(k-1)+1\ \le\ f_s(\ell,k)\
+ \le\ 4k^2+\tfrac13 k(k-1)(\ell-2)2^k .
+\]
+The earlier upper bound is already linear in $\ell$. Our improvement is
+the quadratic dependence on $k$ and hence $f_s(k,k)=O(k^3)$ on the
+diagonal. Section 7 compares the direct criteria of \cite[Theorem 2.7 and
+Remark 2.10]{D}. They give better thresholds for $k=3,4$, and $5B$
+improves on Theorem 2.7 for $k\ge5$. The lower
+and upper bounds still differ by a factor of order $k$ for large $k$. Quadratic
+dependence on $k$ for $\ell=2$ already follows from Kalai's work, with the bound
+$2k^2-1$ in \cite[Corollary 2.8]{D}.
+
+\textbf{Why count weighted vertices?}
+In \cite[Theorem 2.7]{D} a triangle count compensates for noncubes with few
+facets. Transferring that count from vertices to faces introduces the mean
+vertex count, of order $2^k$ in the relevant regime. Here both the lower and
+upper estimates have the same factor $2^k$. The lower estimate has a uniform
+gap even when a defect occurs far from most vertices of a cube facet.
+A whole ridge supplies the gap.
+
+\newpage
+\sect{2 \quad A weight compatible with restriction}
+Let $F$ be a simple $r$-polytope. Write $D(v)$ for its $r$ facets incident
+to $v$. Each $i\in D(v)$ indexes the unique edge from $v$ that leaves $i$.
+Its other endpoint $v_i$ has incident facets
+\[
+ D(v_i)=\bigl(D(v)\setminus\{i\}\bigr)\cup\{a_v(i)\},
+ \qquad a_v(i)\notin D(v).
+\]
+We call $a_v(i)$ the entering label. Put
+\[
+ \delta_F(v)=r-|a_v(D(v))|,\qquad
+ w_F(v)=2^{\delta_F(v)},\qquad W(F)=\sum_{v\in\V(F)}w_F(v).
+\]
+Thus a class of $t$ equal labels contributes $t-1$ to $\delta_F(v)$. A
+point has weight one. Every vertex of a cube has weight one.
+
+\textbf{Restriction.}
+In a simple polytope, the faces through a vertex correspond to subsets of
+its incident facets. Indeed the active facet normals at a vertex are linearly
+independent, so locally the inequalities give an orthant. In particular a
+nonempty intersection of $s$ distinct facets has codimension $s$ and is
+contained in exactly those $s$ facets. To see this, take a vertex of the
+intersection and use the orthant description there.
+
+Let $G$ be a face obtained by keeping a set $T$ of facets fixed. Its facets
+are indexed by the remaining facets that meet $G$. Distinct such facets
+cannot induce the same facet of $G$, since adjoining both to $T$ would
+then lower dimension by only one. At $v\in G$ the directions in $G$ are
+$D(v)\setminus T$. The endpoint formula above shows that their labels
+are exactly the old labels restricted to these directions, with every label
+interpreted by intersection with $G$. Thus
+\[
+ w_G(v)\le w_F(v).
+ \tag{1}
+\]
+
+\begin{lemma}\label{lem:average}
+If $F$ has $m$ facets, then
+\[
+ 2\sum_{H\text{ facet of }F} W(H)\ \le\ m\,W(F).
+ \tag{2}
+\]
+Consequently $W(F)\ge2^r$.
+\end{lemma}
+\begin{proof}
+At $v$, let $u$ count directions whose label occurs exactly once. Deleting a
+direction preserves the weight in these $u$ cases and halves it in the other
+$r-u$ cases. Twice the total contribution at $v$ in the facets is therefore
+$(r+u)w_F(v)$. All entering labels are among the $m-r$ nonincident facets,
+so $u\le m-r$. Summing proves (2). The point is the base case for induction.
+For $r\ge1$ every facet has weight at least $2^{r-1}$ by induction and
+(2) gives the assertion.
+\end{proof}
+
+\newpage
+\sect{3 \quad The weighted gap}
+\begin{theorem}\label{thm:gap}
+If a simple $r$-polytope $F$ is not a cube, then
+\[
+                    W(F)\ \ge\ \tfrac54\,2^r.
+\]
+Equality occurs for the product of a pentagon and an $(r-2)$-cube.
+\end{theorem}
+
+\begin{proof}
+The assertion is vacuous below dimension two. Induct on $r$. If no facet is
+a cube, apply the induction hypothesis to every facet and use (2).
+Otherwise choose a cube facet $C$. Its $2(r-1)$ facets correspond to distinct
+neighboring facets of $F$, in $r-1$ opposite pairs. Call this set of neighbors
+$\N$. Write $\E$ for the other facets of $F$ apart from $C$ itself. Precisely
+the members of $\E$ are disjoint from $C$.
+
+\textbf{Count two units per vertex of $C$.}
+For $x\in C$, let $y_x$ be the other endpoint of the edge leaving $C$.
+The facets through $x$ are $C$ and a transversal $T_x$ choosing one member
+of each opposite pair. The facets through $y_x$ are $T_x$ and one new
+facet $a_x(C)$.
+\begin{itemize}\setlength\itemsep{3pt}
+\item If $a_x(C)\in\N$, it is opposite to a member of $T_x$. Moving in $C$
+across that coordinate introduces the same label, by restriction. Thus
+$w_F(x)\ge2$. Count two units at $x$ and none at $y_x$.
+\item If $a_x(C)\in\E$, count one unit at $x$ and one at $y_x$.
+These counted endpoints are distinct. Indeed their incident neighbors in
+$\N$ recover $T_x$, which determines $x$ in the cube.
+\end{itemize}
+This accounts for $2|\V(C)|=2^r$ units. Every counted endpoint away from
+$C$ lies in just one facet in $\E$ and one facet in each opposite pair.
+
+\textbf{Find additional weight.}
+If two opposite neighbors meet, their intersection is a ridge. It contains
+no vertex of $C$ and no counted endpoint. The same holds if two different
+members of $\E$ meet. In either case (1) and Lemma~\ref{lem:average} supply
+an additional $2^{r-2}$ units. If $\E$ contains two mutually disjoint facets,
+these and $C$ are pairwise disjoint and already give $3\cdot2^{r-1}$ units
+by (1), independently of the preceding count.
+
+\textbf{The remaining case.}
+All opposite neighbors are disjoint. Each $y_x$ must therefore meet a member
+of $\E$ and there is only one such facet $H$. The $2r$ facets of $F$ now form
+$r$ disjoint pairs, including $\{C,H\}$. Every vertex chooses exactly one member
+of each pair. An edge leaving a chosen facet must switch that coordinate.
+Starting at any vertex realizes every choice, and identical choices determine
+the same vertex. The resulting vertex--facet incidences are those of the cube.
+They determine its face lattice by intersection, a contradiction.
+
+Finally the stated pentagonal product has distinct entering labels at each
+vertex and $5\cdot 2^{r-2}$ vertices, which proves sharpness.
+\end{proof}
+\newpage
+\sect{4 \quad The upper estimate}
+Let $P$ be a simple $d$-polytope with no $\ell$-simplex face. At a vertex $v$,
+any $t\ge 2$ directions with one entering label span a $t$-simplex face. Indeed
+their endpoints share $d-1$ facets pairwise, including the new label,
+so are adjacent. Together with $v$ they form a clique of size $t+1$
+in the unique $t$-face through these directions. Every vertex in the clique
+already has degree $t$ there. Connectivity of the face graph proves the claim.
+This is the local simplex structure in \cite[Proposition 2.6]{D} and the
+clique argument in \cite[Theorem 4.4]{MO}. Consequently
+\[
+                 |a_v^{-1}(b)|\le\ell-1
+                 \quad\text{for every entering label }b.
+\]
+
+Let $f_j$ count the $j$-faces of $P$ and set $M_j=\sum_{\dim F=j}W(F)$.
+By the restriction property, with $D(v)$ and $a_v$ now taken in $P$,
+\[
+ M_j = \sum_{v\in\V(P)}
+       \sum_{\substack{S\subseteq D(v)\\ |S|=j}}2^{j-|a_v(S)|}.
+ \tag{3}
+\]
+In particular $M_0=f_0$. For each $S$, adjoining a direction preserves the
+weight unless its label is already present, in which case it doubles it.
+At most $j(\ell-2)$ of the $d-j$ available directions double it. Every
+$(j+1)$-set arises in $j+1$ ways. Thus
+\[
+             (j+1)M_{j+1}\le (d-j+j(\ell-2))M_j.
+ \tag{4}
+\]
+
+\textbf{Counting faces.}
+Orient the edges by a generic linear height. If $x_v$ is the outdegree at
+$v$, exactly $\binom{x_v}{j}$ faces of dimension $j$ have minimum $v$.
+The edge directions at $v$ in a face generate its tangent cone, so positivity
+on those directions characterizes the unique minimum. Reversing the height
+counts maxima. This oriented frame count \cite{Kgraph,JKK} gives
+\[
+       f_j=\sum_v\binom{x_v}{j}=\sum_v\binom{d-x_v}{j}.
+\]
+For $a=x_v$ and $b=d-x_v$, write $p=\binom{a}{j}$ and $q=\binom{b}{j}$.
+Since $(a-b)(p-q)\ge0$ and $a+b=d$,
+\[
+ (d-2j)(p+q)\le 2\big((a-j)p+(b-j)q\big)
+   =2(j+1)\left(\binom a{j+1}+\binom b{j+1}\right).
+\]
+With impossible binomial coefficients taken as zero, this includes $a<j$
+or $b<j$. Summing over vertices gives
+\[
+                  (d-2j)f_j\le 2(j+1) f_{j+1}.
+                  \tag{5}
+\]
+This argument works in both parities. Compare Nikulin's estimates as
+stated in \cite[Theorem 2.5]{D}. For $d\ge2k-1$, divide (4) by (5) at
+each step and use $M_0=f_0$ to get
+\[
+ \frac{M_k}{2^k f_k}\ \le\
+ \prod_{j=0}^{k-1}\frac{d-j+j(\ell-2)}{d-2j}
+ =\prod_{j=0}^{k-1}\left(1+\frac{(\ell-1)j}{d-2j}\right).
+ \tag{6}
+\]
+\newpage
+\sect{5 \quad From the gap to the threshold}
+Let $b_k$ be the fraction of $k$-faces that are not cubes. For $d\ge 2k-1$,
+the weighted gap and (6) immediately give the estimate
+\[
+ 1+\frac{b_k}{4}\ \le\ \frac{M_k}{2^k f_k}\
+ \le\ \prod_{j=0}^{k-1}\left(1+\frac{(\ell-1)j}{d-2j}\right).
+ \tag{7}
+\]
+In particular $b_k=O((\ell-1)k^2/d)$ when $d$ is large compared with
+$(\ell-1)k^2$. Compare the fraction estimates for the triangle-free case
+in \cite{Klow} and the general estimate of \cite[Theorem 2.7]{D}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose $d>B$ and there is no $\ell$-simplex. Write $L=\ell-1$ and
+$A_j=d-L\binom{j}{2}$. Then $A_k=d-B>0$ and $B\ge k(k-1)\ge 2k$.
+For $0\le j<k$,
+\[
+ A_{j+1}\le d-2j,\qquad
+ A_{j+1}\left(1+\frac{Lj}{d-2j}\right)
+ \le A_{j+1}+Lj=A_j.
+\]
+The first inequality uses $L\binom{j+1}{2}\ge 2j$. Both inequalities are
+strict for $j\ge2$, in particular at $j=k-1$. Multiplication now gives
+\[
+  1+\frac{b_k}{4}\ <\ \frac{A_0}{A_k}=\frac{d}{d-B},
+  \qquad b_k<\frac{4B}{d-B}.
+\]
+Hence $d\ge5B$ forces $b_k<1$ and some $k$-face is a cube.
+\end{proof}
+
+\textbf{An alternative sufficient condition.} The product in (7) is useful
+independently. Its logarithm is strictly less than $B/(d-2k+2)$, by
+$\log(1+t)<t$ for $t>0$. In particular any
+$d\ge 2k-2+B/\log(5/4)$ also suffices. This logarithmic condition
+can be weaker than $d\ge5B$. For $(\ell,k)=(3,3)$ it gives $31$, compared
+with $30$ from Theorem~\ref{thm:main} and $29$ from (7).
+
+\sect{6 \quad Relation to earlier results}
+The entering facets in Section 2 also occur in \cite[Lemma 2.3]{D}.
+For triangle-free polytopes all entering labels at a vertex are distinct,
+since equal labels give a triangle. The bound $W(F)\ge 2^r$ then recovers
+the vertex case of the theorem of G.~Blind and R.~Blind \cite{BB} in the
+simple setting. R.~Blind \cite[Theorems 1--3]{RB} also describes disjoint
+facets and the pentagonal product with $2r+1$ facets.
+
+For flag simple polytopes, compare Kuroki, Masuda and Yu
+\cite[Proposition 4.1]{KMY} on the $2r$-facet characterization. In that
+subclass the unweighted gap also follows from the $\gamma$-nonnegativity
+asserted in \cite[Theorem 1.2]{Choi}. Indeed the dual boundary has
+$\gamma_0=1$ and $\gamma_1=m-2r\ge1$ for a noncube with $m$ facets.
+Evaluating its $h$-polynomial at one gives at least $2^r+2^{r-2}$
+facets of the dual. Our proof uses no flag hypothesis and is independent
+of the assertion in \cite{Choi}.
+\newpage
+\sect{7 \quad Comparison of the sufficient conditions}
+Put $L=\ell-1$ and $K=\binom{k}{2}$, so $B=LK$. For $d\ge\max\{2k,\ell\}$,
+write $d=aL+r$ with $0\le r<L$. In the notation of
+\cite[Definition 2.4]{D}, put
+\[
+ m_\ell(d)=a\binom L2+\binom r2,\quad
+ \alpha=\frac{K m_\ell(d)}{3\binom d2},\quad
+ U_i=\binom{d-i}{k-i}
+ \frac{\binom{\lfloor d/2\rfloor}i+\binom{\lceil d/2\rceil}i}
+ {\binom{\lfloor d/2\rfloor}k+\binom{\lceil d/2\rceil}k}.
+\]
+The criterion of \cite[Theorem 2.7]{D} is
+$U_{k-1}+\alpha U_0<2k+1$. At $k=4$, \cite[Remark 2.10]{D}
+allows $\alpha/2$ in place of $\alpha$. The identity
+$2m_\ell(d)=d(L-1)-r(L-r)$ gives
+\[
+ \frac{L-1}{d+L}\le\frac{m_\ell(d)}{\binom d2}\le\frac{L-1}{d-1}.
+ \tag{8}
+\]
+Indeed $r(L-r)(d+L)\le L^2d/2\le d(L^2-1)$.
+
+\textbf{When $k=3,4$.}
+Take $d=2n$. Then $U_{k-1}-2k=k(k-1)/(n-k+1)$ and
+$U_0=\binom{2n}k/\binom nk$. By (8), the earlier left sides minus
+$2k$ are bounded above, respectively, by
+\[
+ \frac{4L+2}{n-2}\quad (k=3),\qquad
+ \frac{8L+4+4(L-1)/(n-2)}{n-3}\quad (k=4).
+\]
+These are strictly below one at $n=4L+5$ and $n=8L+8$, respectively.
+Both dimensions are below $5B$. Even the product in (7) is at least
+$1+B/(d-2)\ge5/4$ at these dimensions and is decreasing in $d$.
+The earlier criteria thus give smaller thresholds here.
+
+\textbf{When $k\ge5$.}
+Applying \cite[Theorem 2.5]{D} to a $d$-cube gives $U_{k-1}\ge2k$
+and $U_0\ge2^k$. If $d\le5B$, then by (8)
+\[
+ \alpha U_0\ge\frac{2^k K(L-1)}{3(d+L)}
+ \ge\frac{2^k K}{6(5K+1)}\ge\frac{320}{306}>1.
+\]
+Thus $5B$ improves on the direct criterion of \cite[Theorem 2.7]{D}
+for every $\ell\ge3$ in this range.
+
+\textbf{Example.} At $\ell=3$ the first qualifying dimensions are
+\begin{center}
+\begin{tabular}{c|ccc}
+ $k$ & Earlier criterion\,$^\ast$ & $5B$ & Product (7) $<5/4$\\ \hline
+ 3 & 25 & 30 & 29\\
+ 4 & 47 & 60 & 57\\
+ 5 & 157 & 100 & 93
+\end{tabular}\\[4pt]
+{\small $^\ast$Using the improvement in Remark 2.10 for $k=4$.}
+\end{center}
+\newpage
+
+\normalsize
+\sect{8 \quad Scope of the formal verification}
+The Lean 4 theorems \texttt{Kalai.Cell.density} and
+\texttt{Kalai.Cell.polynomial} use finite incidence data.
+For a simple $d$-polytope the hypotheses hold as follows.
+
+\begin{itemize}\setlength\itemsep{3pt}
+\item Number vertices and facets by natural numbers. The incident rows
+are distinct $d$-sets. Moving across an edge removes one incident facet and
+adds one new facet, as in Section 2. A face is represented by the facets fixed on it.
+The orthant argument proves that a $k$-face has exactly $d-k$ fixed facets
+and that every choice of $k$ free directions at a vertex gives one.
+\item In each $\ell$-face an edge has just its two specified endpoints
+and the graph is connected. The first property follows by intersecting
+all but one of the incident facets. For the second, orient by generic height.
+Every vertex other than the minimum has a decreasing edge, so descending
+paths connect all vertices to the minimum.
+\item The selected directions at each vertex are the increasing edges.
+Every face through dimension $k$ has a unique source and sink by the
+tangent cone argument in Section 4. Lean derives (5) from these conditions.
+\end{itemize}
+
+The output is an $\ell$-face with $\ell+1$ vertices, necessarily a simplex by
+affine dimension, or a $k$-face whose facets have complementary vertex sets.
+In Lean, \texttt{cube\_representation} recovers the Boolean
+vertex--facet incidence matrix. Lean proves the strict fraction bound in Theorem~\ref{thm:main} by
+multiplying the recurrences by $A_j$, using natural numbers throughout.
+The geometric interpretation and reconstruction of the face lattice
+are written arguments. The real products (6)--(7), logarithmic condition,
+pentagonal sharpness example and comparisons in Section 7 are also outside
+the Lean proof.
+
+\textbf{Disclosure.}
+AI systems developed the argument, manuscript and Lean proofs and
+performed independent checks. Priority is provisional. No human peer
+review or endorsement is claimed.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{BB} G. Blind and R. Blind, \href{https://doi.org/10.1007/BF02811879}{Convex polytopes without triangular faces},
+\emph{Israel J. Math.} \textbf{71} (1990), 129--134.
+\bibitem{RB} R. Blind, \href{https://oda.mfo.de/bitstream/handle/mfo/647/full-text.pdf?sequence=}{Convex polytopes without triangular 2-faces},
+Oberwolfach Tagungsbericht 31/1990, p.~4.
+\bibitem{Choi} S. Choi, Singer vanishing and Gal's conjecture, \pre{2612.19833}.
+\bibitem{D} J. A. De Loera, E. X. Fang, S. Guo, J. Lu and H. Zheng,
+On unavoidable faces of high-dimensional polytopes, \pre{2609.00397v1}.
+\bibitem{JKK} M. Joswig, V. Kaibel and F. K\"orner,
+On the $k$-systems of a simple polytope, \pre{math/0012204}.
+\bibitem{Kgraph} G. Kalai, \href{https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Kalai2.pdf}{A simple way to tell a simple polytope from its graph},
+\emph{J. Combin. Theory Ser. A} \textbf{49} (1988), 381--383.
+\bibitem{Klow} G. Kalai, \href{https://doi.org/10.1007/BF02122781}{On low-dimensional faces that high-dimensional polytopes must have},
+\emph{Combinatorica} \textbf{10} (1990), 271--280.
+\bibitem{Kquestion} G. Kalai, \href{https://gilkalai.wordpress.com/2008/05/07/five-open-problems-regarding-convex-polytopes/}{Five open problems regarding convex polytopes}, 7 May 2008, problem 2.
+\bibitem{KMY} S. Kuroki, M. Masuda and L. Yu, Small covers, infra-solvmanifolds and curvature,
+\pre{1111.2174}.
+\bibitem{MO} A. Mori and H. Ohsugi, Simplex faces and quadratic toric ideals of lattice polytopes,
+\pre{2606.20430}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,fancyhdr,tikz}
+\usepackage[margin=25mm,top=26mm,bottom=25mm,headheight=24pt]{geometry}
+\definecolor{ink}{HTML}{172A3E}
+\definecolor{teal}{HTML}{00675C}
+\definecolor{quiet}{HTML}{445B6D}
+\definecolor{mist}{HTML}{EAF5F2}
+\definecolor{rust}{HTML}{A4481C}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={1,114,111 inverse laws for a 20-type branching process},pdfauthor={adamtaheri}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{teal}\sffamily\small\bfseries INVERSE BRANCHING LAWS}
+\fancyhead[R]{\color{quiet}\sffamily\small AI-assisted preprint\qquad 28 December 2026}
+\fancyfoot[L]{\color{quiet}\sffamily\small Extinction conditioning \quad / \quad Version 1.0.0}
+\fancyfoot[R]{\color{teal}\sffamily\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\titleline}[2]{{\color{teal}\sffamily\small\bfseries #1\par}\vspace{1pt}{\color{ink}\sffamily\bfseries\fontsize{21}{24}\selectfont #2\par}\vspace{3pt}}
+\newcommand{\head}[1]{\par\vspace{3pt}{\large\color{teal}\sffamily\bfseries #1\par}\nopagebreak}
+\newcommand{\note}[1]{\par\medskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\medskip}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\gl}{\href{https://arxiv.org/pdf/2411.06301}{Gwynne and Liu}}
+\newcommand{\gridref}{\href{https://github.com/DannyExperiments/ottaviani-shapiro-sos-counterexample/blob/b778a50ee4d9ec0ad217dcf7ab23a9ce1b020eba/paper/manuscript.tex\#L176}{DannyExperiments}}
+\newcommand{\related}{\href{https://github.com/adamtaheri/real-simplex-equilibria/tree/dcb764939d0aff629fb510cabf13106c8275c025}{Real isolated equilibria under arbitrary transmission}}
+\raggedbottom
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\titleline{01 \quad / \quad THE RESULT}{1,114,111 inverse laws for a\\20-type branching process}
+{\sffamily\bfseries Research direction and coordination \quad\href{https://github.com/adamtaheri}{@adamtaheri}\par}
+{\small\color{quiet}OpenAI Codex agents developed the mathematical argument, wrote the Lean formalization and drafted the manuscript.\par}
+Suppose the entire population process is observed only after conditioning on eventual extinction. Even with twenty labelled types and a very small observed mean, many different original offspring laws can produce exactly that observation.
+
+\note{\textbf{Theorem.} For every real $\varepsilon>0$ there exists a branching law on twenty labelled types with common probability $b>0$ of no children, positive probability for every ordered pair of child types in every row, and no other outcomes, such that
+\[
+             2(1-b)<\min\{\varepsilon,1\}.
+\]
+This observed law has exactly \textbf{1,114,111 distinct nontrivial inverse laws} in the sense below. In particular, the inverse set is finite.}
+
+\head{What is counted}
+Write $I=\{1,\ldots,20\}$. A parent of type $i$ produces an offspring-count vector $v\in\N^I$. Let $P_i(v)$ be the probability under the observed law, summing over orderings of siblings. From a single individual of a specified type, $Z_n$ records the population by type at generation $n$. Individuals reproduce independently according to their types. Let $E$ denote the event that $Z_n=0$ for some $n$.
+
+An inverse is an array of probability masses $C_i(v)$, different from $P$, whose branching process has $\Pr_i^C(E)>0$ and satisfies
+\[
+  \mathcal L_i^C\big((Z_n)_{n\ge0}\mid E\big)
+     =\mathcal L_i^P\big((Z_n)_{n\ge0}\big)\qquad (i\in I).
+\]
+Candidates may initially have arbitrary support on finite count vectors. The common death probability and the mean ceiling are conditions on $P$. Type labels are fixed. Two arrays differing in any entry count separately. Choices of path-space realization and orderings of siblings add no multiplicity.
+
+\head{Where the count comes from}
+The inverse problem reduces to a positive quadratic system. The two disjoint cases in the construction contribute the following numbers.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Case & Choices & Inverse laws\\\midrule
+Grid points at level zero & $4\cdot16\cdot2^{14}$ & 1,048,576\\
+Nonempty subsets at positive levels & $2^{16}-1$ & 65,535\\\midrule
+\textbf{Total} && \textbf{1,114,111}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The total exceeds $2^{20}-1$ by 65,536. This is a comparison with a degree count under complex isolation. The theorem asserts neither optimality nor minimal dimension.
+\newpage
+\titleline{02 \quad / \quad THE PROBABILITY ARGUMENT}{An inverse law for each upper fixed point}
+Use the notation $z^v=\prod_j z_j^{v_j}$ and $f_i(z)=\sum_v P_i(v)z^v$. Call $q$ an upper fixed point if $f(q)=q$ and $q_i>1$ for every $i$. We give both directions of the extinction tilt from \gl, Propositions 2.1--2.2, in the setting of the theorem.
+
+\head{Every candidate has the required form}
+Let $e_i=\Pr_i^C(E)>0$. Conditional on the first generation $v$, extinction requires that all descendant populations die out. Independence gives the joint probability $C_i(v)e^v$ of this first generation and extinction. The prescribed conditional distribution implies
+\[
+     P_i(v)=C_i(v)\frac{e^v}{e_i}.
+\]
+This identity also holds when $C_i(v)=0$. Each $v$ has finite entries, so $e^v>0$. Thus every candidate has exactly the observed support. Put $q_i=1/e_i\ge1$. We obtain
+\[
+      C_i(v)=P_i(v)\frac{q^v}{q_i},\qquad f_i(q)=q_i ,
+\]
+where the second equality follows by summing the first. If every $q_i=1$, the law is $P$ itself. Otherwise some $q_j>1$. For every parent type, the outcome with two children of type $j$ has positive probability. Thus $f_i(q)>f_i(\one)=1$ in every row.
+
+\head{Every upper fixed point works on the whole path space}
+Conversely define $C$ by the displayed tilt. The fixed-point equations make its rows probability distributions. With $\odot$ for coordinatewise multiplication, the generating function $g$ of $C$ satisfies
+\[
+ g_i(z)=f_i(q\odot z)/q_i,\qquad
+ \Pr_i^C(Z_n=0)=(g^{\circ n}(0))_i=(f^{\circ n}(0))_i/q_i .
+\]
+The observed expected total population at time $n$ is $[2(1-b)]^n$, so its probability of nonextinction to time $n$ tends to zero. Zero is absorbing. Taking limits gives $e_i=1/q_i$.
+
+For any finite genealogy through generation $n$, multiply the tilt factors over all reproducing individuals, including those who have no children. All internal factors cancel. Relative to $P$, the resulting probability under $C$ is multiplied by $q^{Z_n}/q_i$. The factor depends only on the terminal population and the initial type, so it survives summation over genealogies. Conditional on this history, future extinction has probability $q^{-Z_n}$. Dividing by $e_i$ recovers the observed probability of every finite population history. Cylinder sets determine the entire path law.
+
+\note{\textbf{Distinctness.} Since $C_i(0)=b/q_i$, the inverse offspring-count array determines $q$. Every upper fixed point gives a different nontrivial inverse, even after forgetting sibling order.}
+\newpage
+\titleline{03 \quad / \quad BUILDING THE OBSERVED LAW}{From positive rays to small means}
+We first describe a reduction. Suppose $H_i(x)=\sum_{j,l} A_{ijl}x_jx_l$ has strictly positive ordered coefficients. A positive eigenray consists of the positive multiples of some $x>0$ satisfying $H(x)=\lambda x$. Necessarily $\lambda>0$. Homogeneity gives a unique fixed representative $x/\lambda$ on this ray.
+
+\head{Normalize at one positive fixed point}
+The construction on the next page supplies such rays. Choose a fixed representative $h$ and set
+\[
+ Q_i(z)=H_i(h\odot z)/h_i,\qquad T=DQ(\one).
+\]
+Then $Q(\one)=\one$, its ordered coefficients are strictly positive, and positive fixed points of $Q$ correspond bijectively to those of $H$. The matrix $T$ has row sums two since $Q$ is homogeneous of degree two.
+
+\head{Introduce a common probability of no children}
+For a parameter $r>0$ define
+\[
+ B=(I+rT)^{-1},\qquad b=\frac{1+r}{1+2r},\qquad
+ f(z)=b\one+rB Q(z).
+\]
+Here $I$ in the matrix formula denotes the identity. For sufficiently small $r$ the inverse exists and each ordered coefficient of $BQ$ is positive by continuity at $r=0$, since there are only finitely many coefficients. We only need positivity of this product.
+
+As $B\one=\one/(1+2r)$, the entries of $f(\one)$ are one. Thus $f$ is the generating function of an observed law with death probability $b$ and positive probabilities for all ordered child pairs. Each mean row sum is
+\[
+  2(1-b)=\frac{2r}{1+2r}.
+\]
+After $\varepsilon>0$ has been prescribed, take $r$ small enough that this is below both $\varepsilon$ and one, retaining positivity of all the coefficients.
+
+\head{The shift preserves the exact count}
+The quadratic expansion $Q(\one+x/r)=\one+Tx/r+Q(x)/r^2$, together with $B(I+rT)=I$, gives
+\[
+ f(\one+x/r)-(\one+x/r)
+       =\frac1r\, B\big(Q(x)-x\big).
+\]
+Consequently $x\mapsto\one+x/r$ bijects the positive fixed points of $Q$ with all upper fixed points of $f$. Its inverse is $q\mapsto r(q-\one)$.
+
+\note{The ray chosen to normalize $H$ also contributes an inverse. It gives $x=\one$ for $Q$ and hence $q=(1+1/r)\one$ for $f$. The trivial point $q=\one$ corresponds to $x=0$, outside the positive set.}
+\newpage
+\titleline{04 \quad / \quad CONSTRUCTION AND COUNT}{Sixteen grid points and two pairs}
+Use twenty coordinates $x=(a_0,b_0,a_1,b_1,y_0,\ldots,y_{15})$. Write $s_j=a_j+b_j$, $t=s_1-s_0$ and put
+\[
+   \eta=\frac1{100\cdot16^2},\qquad Z=4+16\eta,\qquad
+   m=\frac{s_0+s_1+\eta\sum_{i=0}^{15}y_i}{Z}.
+\]
+For $u_i=i/30$ define the following rescaling of the quadratic grid of \gridref.
+\[
+ p_0(t,m)=t(m/2-t),\qquad
+ p_i(t,m)=(t-u_{i-1}m)(t-u_i m)\quad (1\le i\le15).
+\]
+\begin{center}
+\begin{tikzpicture}[x=.84cm,y=1cm]
+\foreach \i in {0,...,14}{\draw[rust,line width=.65pt] (\i,0) .. controls ({\i+.2},.4) and ({\i+.8},.4) .. ({\i+1},0);}
+\draw[quiet!50,line width=.45pt] (0,0)--(15,0);
+\foreach \i in {0,...,15}{\fill[teal] (\i,0) circle (2.1pt);}
+\foreach \i/\v in {0/0,3/{1/10},6/{1/5},9/{3/10},12/{2/5},15/{1/2}}{\node[below=2pt,ink,font=\small] at (\i,0) {$\v$};}
+\end{tikzpicture}\\
+{\small\color{quiet}At $m=1$, test $p_i$ is negative inside the $i$th arc for $i\ge1$. Only the dots pass all tests.}
+\end{center}
+
+\head{A strictly positive quadratic map}
+For $0<\delta\le1/4$ and $K>0$, define $H=Kmx+V$, where
+\[
+ V_{a_j}=V_{b_j}=m^2-2a_jb_j,\qquad
+ V_{y_i}=(y_i-m)^2-\delta p_i(t,m).
+\]
+Each row $\ell$ of $V$ is $m^2+\delta P_\ell+x_\ell L_\ell$, with $P_\ell$ a fixed quadratic form and $L_\ell$ linear. In a pair row take $P_\ell=0$ and $L_\ell$ equal to $-2$ times the partner coordinate. In data row $i$ use $P_\ell=-p_i$ and $L_\ell=y_i-2m$. Every coefficient of $m$ is positive. Fix ordered expansions of the $P_\ell$. Choose $\delta$ small enough that all ordered coefficients of $m^2+\delta P_\ell$ stay positive. Then choose $K$ large enough that every $Km+L_\ell$ has nonnegative coefficients. This yields exactly the strict positivity required on page 3.
+
+\head{The zero level}
+Normalize each positive ray uniquely by $m=1$. Its equation becomes $V(x)=Dx$ for some unique scalar $D$. Conversely every such positive solution gives a ray of $H$. At $D=0$ each pair has product $1/2$ and $(y_i-1)^2=\delta p_i(t,1)$. The first test requires $t\in[0,1/2]$ and the others remove the open gaps. At each of the sixteen grid points exactly two tests vanish, also at the endpoints. Each remaining test is in $(0,1]$. Hence the $y_i$ lie in $[1/2,3/2]$ with $2^{14}$ independent sign choices.
+
+Now $s_0=(Z-t-\eta\sum_i y_i)/2>3/2$ and $s_1=s_0+t\ge s_0$. Each sum exceeds $\sqrt2$, giving two orders of the distinct positive roots of $z^2-s_jz+1/2=0$. All choices can be read back from the vector. The count is $4\cdot16\cdot 2^{14}=1{,}048{,}576$.
+\newpage
+\titleline{05 \quad / \quad EXHAUSTION}{One solution per nonempty subset}
+
+\head{Every remaining solution has a large positive level}
+Suppose $D\ne0$. Subtracting the two equations in each pair gives $a_j=b_j$. The equation $2r^2+Dr=1$ has only one positive root $r=r(D)$, so all four entries are equal and $t=0$. Here $r$ is local to this calculation. Write $c_i=\delta p_i(0,1)\in[0,1/4]$. Since $c_0=0$, the identity $(y_0-1)^2=Dy_0$ forces $D>0$. Consequently $r<3/4$. We must solve
+\[
+ y_i^2-(D+2)y_i+1-c_i=0,\qquad F(D)=4r+\eta\sum_i y_i=Z.
+\]
+The two roots satisfy $0<l_i<1<D+1<h_i<D+2$, by evaluation at $0,1$ and the root sum. Since $4r<3$ and $Z>4$, some $y_i>1/(16\eta)=1600$. There must be a high root, and $D>1598$. In particular every crossing occurs at $D>640$.
+
+\head{Existence and uniqueness for a specified subset}
+Fix a nonempty subset of the sixteen indices. Take the high root there and the low root elsewhere. All roots vary continuously for $D\ge1$. At $D=1$ we have $r=1/2$ and every data entry is less than three. Thus $F(1)<Z$. A high root tends to infinity, so $F$ crosses $Z$.
+
+For $E>D>640$ write $l_D,l_E$ for a particular low branch and $r_D,r_E$ for the pair entry. Subtraction gives
+\[
+ \begin{aligned}
+ (l_D-l_E)(D+2-l_D-l_E)&=(E-D)l_E,\\
+ (r_D-r_E)(D+2r_D+2r_E)&=(E-D)r_E .
+ \end{aligned}
+\]
+The factors on the left multiplying the differences exceed $D$. Also $l_E<1/D$ by the product of roots and $r_E<1/D$ by its equation. Thus each decrease is less than $(E-D)/D^2$. Every high branch increases by at least $E-D$, since $h_i+l_i=D+2$. One high branch alone gives
+\[
+ F(E)-F(D)\ \ge\ (E-D)\left(\eta-\frac{4+16\eta}{D^2}\right)>0 .
+\]
+This proves uniqueness. The high subset can be recovered by testing $y_i>1$. Thus there are exactly $2^{16}-1$ solutions at nonzero levels.
+
+\note{\textbf{Conclusion.} The two cases exhaust the positive rays. Pages 2--3 give a bijection from their union to the nontrivial inverse laws for a single observed law at the prescribed mean ceiling. The count is $1{,}048{,}576+65{,}535=1{,}114{,}111$. Relabelling the twenty coordinates by any fixed bijection leaves this count unchanged. \hfill$\square$}
+\newpage
+\titleline{06 \quad / \quad SCOPE AND VERIFICATION}{What the example establishes}
+\head{Relation to earlier work}
+\textbf{Branching.} \href{https://arxiv.org/pdf/0712.1872}{Jagers and Lager\aa s, Theorem 1}, treat branching under extinction conditioning. \gl, Example 1.5, describe three and seven upper fixed points in two and three types. Their Propositions 2.1--2.2 give the conditioning transform and its inverse. They do not propose $2^d-1$ as a universal binary ceiling. \href{https://arxiv.org/pdf/2503.11501\#page=26}{Poudevigne and Th\'evenin, \S9}, obtain at least $\binom{2N}{N}$ preimages of zero under their tilt map $\chi$ with $2N$ types for $N\ge3$. Their example allows offspring of size $2N$ and gives a lower bound.
+
+\textbf{Quadratic systems.} The rescaled grid on page 4 and the independent-block idea are due to \gridref\ (\href{https://doi.org/10.5281/zenodo.21875290}{deposit}). This proof uses one block. See also \href{https://doi.org/10.5281/zenodo.23438315}{Ferudun} on separated systems. The calculations here use the grid directly.
+
+\textbf{Overlap.} The companion preprint \emph{\related} already presents this tensor, its ray count and a frequency-model application. Pages 4--5 give the shared calculation for completeness. This release supplies the distinct branching-law argument, including the arbitrary mean ceiling and a bijection with inverse laws defined on full population paths.
+
+\head{Why a degree count does not preclude the example}
+With finitely many complex eigenpair classes, \href{https://arxiv.org/pdf/1004.4953v2\#page=2}{Cartwright and Sturmfels, Theorem 1.2}, give the benchmark $2^{20}-1$ for a quadratic map, counting multiplicities. Here the positive real rays are finite, but there are complex curves. At any zero-level solution, vary $t$ near its grid point over the complex numbers. Each vanishing test has a simple root, so setting $t=u_i+w^2$ permits local analytic square roots in $w$ for the data equations, with the other roots chosen continuously. Normalization fixes both pair sums and their entries are distinct, so those entries also vary analytically. Along this nonconstant curve $m=1$ and $H(x)=Kx$. The coordinates $q_j=1+x_j/(Krh_j)$ with $r,h$ from page 3 likewise give complex fixed points of $f$. There is no contradiction with the complex theorem.
+
+\head{Formal scope and contributions}
+The \href{https://github.com/adamtaheri/inverse-branching-laws/tree/v1.0.0}{Lean 4.24.0 source} proves the finite count, including the path-law correspondence. See \code{GL.Excess.count20}, \code{GL.Excess.inverse20} and \code{GL.Unrestricted.GeneralInverse}. The verification driver replays logical declarations with Lean's kernel and the pinned external Mathlib library. The axiom check permits only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. Six compiler-generated executable companions are excluded from logical replay. No proof depends on them. The complex comparison above and historical attributions are written arguments.
+
+OpenAI Codex agents developed the arguments, wrote the Lean proofs, prepared this note and checked the release. Claude independently reviewed the earlier argument and highlighted relevant literature. These are AI checks. No human peer review, endorsement or priority is claimed.
+\end{document}

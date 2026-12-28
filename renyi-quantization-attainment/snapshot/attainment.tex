@@ -1,0 +1,280 @@
+\documentclass[11pt,letterpaper]{article}
+\pdftrailerid{}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{173650}
+\definecolor{accent}{HTML}{096A62}
+\usepackage[unicode,colorlinks=true,urlcolor=accent,linkcolor=accent,
+ pdfauthor={adamtaheri},pdftitle={Attainment in countable Rényi quantization},
+ pdfsubject={adamtaheri directed and coordinated the research. AI agents generated the argument, formalization and writing.}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Countable Rényi quantization}
+\fancyhead[R]{\small\sffamily\color{accent}\href{https://github.com/adamtaheri}{@adamtaheri}}
+\fancyfoot[C]{\small\sffamily\thepage}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\heading}[1]{\par\noindent{\Large\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\lead}[1]{\par\medskip\noindent{\bfseries\color{accent}#1}\enspace}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\small\color{accent}RESEARCH NOTE\qquad 28 DECEMBER 2026\qquad VERSION 1.0.0}\par
+\vspace{24pt}
+\noindent{\fontsize{26}{30}\selectfont\bfseries\color{ink}Attainment in countable\\Rényi quantization\par}
+\vspace{14pt}
+\noindent{\Large \href{https://github.com/adamtaheri}{@adamtaheri}}\par
+\smallskip
+\noindent\begin{minipage}{.96\linewidth}\small
+\href{https://github.com/adamtaheri}{@adamtaheri} directed and coordinated the research. AI agents generated the mathematical
+argument, Lean formalization and writing. Claude provided an additional AI review of the
+earlier work. No human verification, peer review or endorsement is claimed.
+\end{minipage}\par
+\vspace{15pt}
+\noindent{\color{accent}\rule{\linewidth}{1pt}}\par
+\bigskip
+\noindent When does the best distortion under an entropy budget come from an actual
+quantizer? This question is delicate for Rényi order $q>1$.
+If a mass $a$ is split equally among $n$ outputs, its contribution to the power sum is
+$a^q n^{1-q}$. That contribution tends to zero even when $a$ stays fixed. A limit of the
+individual cell masses may therefore lose probability.
+
+\lead{Setting.} The input is an atomless Borel probability on $\mathbb R^d$, $d\ge1$.
+A quantizer is a deterministic Borel map with at most countable image. The loss is
+the expected $p$th power of Euclidean error, with $p>0$. The Rényi entropy of the
+distinct outputs is at most $R$ nats per vector. Throughout, $1<q<\infty$ and
+$0<R<\infty$.
+\begin{center}
+\color{ink}\large $\displaystyle k=1+\frac{p}{d}$
+\end{center}
+\lead{Theorem 1.} If $q<k$, a quantizer attains the infimum. This holds without
+a moment hypothesis on the input.
+
+\lead{Theorem 2.} For a centered spherical Gaussian with covariance
+$(2b)^{-1} I_d$, $b>0$, the infimum is attained exactly when $q<k$.
+In particular, attainment fails at equality.
+
+\lead{Reading guide.} Pages 2--3 give the compactness and deterministic selection
+argument. Page 4 treats the Gaussian boundary. Page 5 records the earlier results,
+the distinction between finite and countable outputs, and the precise scope of the
+formal checks. Historical priority remains provisional.
+\newpage
+\heading{Attainment with countably many outputs}
+
+\noindent\textbf{Theorem 1.}
+Let $\mu$ be an atomless Borel probability measure on $\mathbb R^d$, $d\ge 1$.
+Suppose $p>0$, $1<q<1+p/d$ and $0<R<\infty$.
+Among Borel maps $T:\mathbb R^d\to\mathbb R^d$ with at most countable image, finite loss
+\[
+ L(T)=\int \|x-T(x)\|^p\,d\mu(x)
+\]
+and output entropy
+\[
+ H_q(T)=-\frac{1}{q-1}\log\sum_{y\in T(\mathbb R^d)} \mu(T^{-1}\{y\})^q\le R,
+\]
+the infimum $D(R)$ is attained.
+No moment condition on $\mu$ is required.
+
+\begin{proof}
+Put $\lambda=\exp(-(q-1)R)\in(0,1)$.
+Allow points $v_i\in\mathbb R^d$ and nonnegative Borel measures $F_i$, $i\ge1$, satisfying
+\[
+ \sum_i F_i\le\mu,\qquad a_i=F_i(\mathbb R^d),\qquad S(F)=\sum_i a_i^q\ge\lambda.
+\]
+The cost is $J(F,v)=\sum_i\int\|x-v_i\|^p\,dF_i(x)$.
+The unassigned measure $\xi=\mu-\sum_i F_i$ incurs zero cost.
+The score $S$ counts labels separately even if their sites coincide.
+In particular, the constraint $S\ge\lambda$ is imposed on the allocation.
+Only when we return to a map will we need to combine labels at a shared site.
+Enumerating the distinct outputs of a feasible map and restricting $\mu$ to its fibers
+gives such an allocation of the same cost. Thus the relaxed infimum $D_*$
+is at most $D(R)$. A sufficiently large ball has mass above $\lambda^{1/q}$.
+Assigning just that ball to its center shows $D_*<\infty$.
+
+\smallskip
+\noindent\emph{Existence of a relaxed minimizer.}
+Choose a minimizing sequence of bounded cost, order the positive row masses
+nonincreasingly, and pad finite lists by zeros. Then $a_{n,i}\le 1/i$.
+Fix a free ultrafilter on the sequence index. In what follows all limits of
+sequence coordinates use this same ultrafilter. For each Borel set $B$ let
+$F_i(B)=\lim_n F_{n,i}(B)$. These are measures. Indeed, for disjoint $B_j$
+the terms $F_{n,i}(B_j)$ are bounded by the summable sequence $\mu(B_j)$,
+so the limit passes through the sum by a uniform tail estimate.
+Finite row sums give $\sum_i F_i\le\mu$.
+Since $a_{n,i}^q\le i^{-q}$ and $q>1$, the same tail argument
+preserves the score inequality.
+
+For each row of positive limiting mass, some bounded ball retains a positive
+amount of that mass. The approximating rows put at least half that amount
+in the ball on an index set belonging to the ultrafilter.
+The uniform cost bound then bounds the corresponding sites there.
+Compactness gives a limiting site $v_i$. For a zero row choose any site.
+The zero limiting measure incurs zero cost for every choice.
+
+Given $\varepsilon>0$, the moving integrand on a positive row eventually dominates
+$(\|x-v_i\|-\varepsilon)_+^p$, where $u_+=\max(u,0)$.
+Integrals of nonnegative simple functions below this test pass to the limit.
+Taking the supremum over them and then letting $\varepsilon\downarrow0$
+bounds the limiting row cost by the limit of the row costs.
+Summing over finitely many rows and taking the supremum gives $J(F,v)\le D_*$,
+so this is a minimizer. Some row has positive mass, and atomlessness prevents
+it from being concentrated on its site. Hence $D_*>0$.
+
+\newpage
+\heading{From a relaxed allocation to a Borel map}
+\noindent\emph{All mass is assigned.}
+Fix a relaxed minimizer. For a closed ball $\overline B(y,t)$, let
+$\rho=\xi|_{\overline B(y,t)}$ and $z=\rho(\mathbb R^d)$.
+Scale all rows by $\alpha=1-z^q/q$ and add $\rho$ as a new row at $y$.
+The new sum is dominated by $\mu$ since $\rho\le\xi$.
+Convexity gives $\alpha^q\ge1-z^q$, and $S(F)\le1$,
+so the new score $\alpha^q S(F)+z^q$ is at least $S(F)$.
+Consequently
+\[
+ D_*\le\alpha D_*+zt^p,\qquad
+ \left(\frac{D_*}{q}\right)^{1/(q-1)}\xi(\overline B(y,t))
+       \le t^{p/(q-1)} .
+\]
+The second inequality follows by division for $z>0$ and is immediate for $z=0$.
+Each fixed bounded cube can be covered by $O(t^{-d})$ such balls as $t\downarrow0$.
+Since $p/(q-1)>d$, its $\xi$-mass is zero.
+Exhausting space by cubes proves $\sum_i F_i=\mu$.
+
+\medskip
+\noindent\emph{Deterministic cells.}
+Freeze the row masses and sites of a minimizer.
+The allocations with these masses, sum dominated by $\mu$ and cost at most $D_*$
+form a nonempty compact convex set $K$ in the product of the coordinates $F_i(B)$.
+Indeed these coordinates lie in the compact intervals $[0,\mu(B)]$.
+The uniform tail argument for disjoint sets makes countable additivity closed
+in this product, the domination condition follows from finite sums, and the cost
+is lower semicontinuous by approximation from below with simple functions.
+All members of $K$ have sum $\mu$ because their masses sum to one.
+
+Choose an extreme point $G$ of $K$. For completeness, among nonempty closed
+subsets of $K$ containing both endpoints whenever they contain the midpoint of a
+segment in $K$, there is a minimal one by compactness and Zorn's lemma.
+If it had two different points, a coordinate distinguishing them would attain
+its maximum on a proper nonempty closed subset with the same midpoint property.
+Thus the minimal subset is a singleton, as required.
+
+If $G_i$ and $G_j$ for $i\ne j$ are not mutually singular, they have a nonzero common
+submeasure, obtained by taking the minimum of their densities relative to $\mu$.
+It is atomless. Restrict it to two disjoint Borel sets of positive mass and
+scale the larger restriction down to obtain distinct common submeasures
+$\rho,\sigma$ of equal mass. Replace $(G_i,G_j)$ by
+$(G_i+\rho-\sigma,G_j-\rho+\sigma)$ and also form the opposite perturbation.
+Both allocations are nonnegative, have the same masses and sum, and average to $G$.
+Their costs average to $D_*$, so feasibility forces both costs to equal $D_*$.
+This contradicts extremality. Hence all rows are pairwise mutually singular.
+
+For each pair of labels choose complementary Borel sets carrying their respective
+rows. Intersecting the sets for each label over its countably many partners gives
+disjoint Borel carriers $E_i$. Since $\sum_i G_i=\mu$, we have
+$G_i=\mu|_{E_i}$ and the complement of their union is null.
+Send $E_i$ to $v_i$ and the null complement to an existing site.
+The map has cost $D_*$. Combining labels at equal sites can only increase the
+power sum, by $(a+b)^q\ge a^q+b^q$ and passage to increasing finite sums.
+Thus the map is feasible and $D(R)=D_*$.
+\end{proof}
+\newpage
+\heading{The Gaussian boundary}
+\noindent\textbf{Theorem 2.} For $b>0$ let $\mu$ have density
+$f(x)=(b/\pi)^{d/2}e^{-b\|x\|^2}$. In the model of Theorem 1, with any
+$1<q<\infty$, the infimum is attained if and only if $q<k=1+p/d$.
+
+\begin{proof}
+Theorem 1 handles $q<k$. Suppose $q\ge k$. Set $u=e^{-(q-1)R/q}\in(0,1)$.
+Choose $r>0$ with $\mu(B_r)=u$, where $B_s$ is the closed ball centered at zero of
+radius $s$. This is possible by continuity of the ball mass from zero to one. Put
+\[
+ c=r^p,\qquad J=\int_{B_r}\|x\|^p\,d\mu(x).
+\]
+For $\varepsilon>0$, send $B_r$ to zero. Elsewhere choose the first point of a fixed
+countable dense sequence within distance $\varepsilon$ of the input. The first-hit cells
+are Borel. The power sum is at least $u^q$, and loss is at most $J+\varepsilon^p$.
+Thus $D(R)\le J$.
+
+For any admissible map let $m_i$ be the masses of the fibers of its distinct outputs
+$v_i$. Retain only positive masses, which exhaust the input up to a null set. Set
+\[
+ N=\Big(\sum_i m_i^k\Big)^{1/k}\ge\Big(\sum_i m_i^q\Big)^{1/q}\ge u,
+ \qquad w_i=(m_i/N)^{p/d}.
+\]
+The first inequality follows by raising $m_i/N\le1$ to the powers $q$ and $k$.
+Then $0<w_i\le1$, $\sum_i m_iw_i=N$ and $\sum_i w_i^{1+d/p}=1$.
+
+Write $H_a(x)=(a-\|x\|^p)_+$ for $a\ge0$. On fiber $i$ put
+$F(x)=H_{cw_i}(x-v_i)$ and set $F=0$ on the null remainder.
+For each $s>0$ take $t=(c-s^p)_+$. Since $cw_i\le t+(c-t)w_i$,
+\[
+ F(x)\le t+\sum_i H_{(c-t)w_i}(x-v_i).
+\]
+Integrate over $B_s$ with Lebesgue measure. Enlarge the domain of each summand to
+all space and substitute $x=v_i+w_i^{1/p}z$. With $|B_s|$ denoting volume, this gives
+\[
+ \int_{B_s} F\,dx\le t|B_s|+\sum_i w_i^{1+d/p}\int_{\mathbb R^d}H_{c-t}\,dx
+ =\int_{B_s}H_c\,dx.
+\]
+Indeed $H_{c-t}$ vanishes outside $B_s$ and $H_c=t+H_{c-t}$ on it.
+Integrate over the superlevel sets of $f$, which are centered balls up to null boundaries
+or empty. Tonelli's theorem gives $\int F\,d\mu\le\int H_c\,d\mu=cu-J$.
+
+On fiber $i$ put $A(x)=(\|x-v_i\|^p-cw_i)_+$ and set it to zero on the null remainder.
+The balls of radii $rw_i^{1/p}$ about $v_i$ have total volume
+$|B_r|\sum_i w_i^{d/p}=|B_r|/N<\infty$. Their complement has positive Gaussian
+measure since $f$ is strictly positive everywhere. On that complement $A>0$ almost everywhere.
+Consequently
+\[
+ L(T)=cN-\int F\,d\mu+\int A\,d\mu>J+c(N-u)\ge J.
+\]
+This proves nonattainment, including $q=k$.
+\end{proof}
+\newpage
+\heading{Scope, antecedents and verification}
+\lead{Finite and countable outputs.}
+Kreitmeier and Linder, \href{https://tamas-linder.github.io/pdf/KrLi11.pdf}{\emph{High-resolution scalar quantization with Rényi entropy constraint}}
+(IEEE Trans. Inf. Theory 57, 2011, pp.~6837--6859), start with countable Borel
+quantizers and an entropy upper bound. In the scalar setting $p\ge1$, with an atomless
+law of finite $p$th moment and positive entropy order, Lemma 2.3, equation (6),
+identifies the infimum with the one for finite interval quantizers at exact entropy
+and with each site in its cell's closure. They then use that finite convention.
+See their existence questions in Section VIII, pp.~6849--6850.
+
+Equality of infima alone gives no finite optimizer from Theorem 1.
+This note makes no assertion of finite attainment, of an interval reduction for
+$0<p<1$, or of high-rate asymptotics. Kreitmeier's
+\href{https://d-nb.info/1068501030/34}{\emph{Optimal vector quantization in terms of Wasserstein distance}}
+(J. Multivariate Anal. 102, 2011, Propositions 2.2 and 4.2) also gives prior
+finite and countable value comparisons under its moment and complexity hypotheses.
+
+\lead{The uniform interval.}
+Kreitmeier, \href{https://www.kybernetika.cz/content/2010/1/96/paper.pdf}{\emph{Optimal quantization for the one-dimensional uniform distribution with Rényi-$\alpha$-entropy constraints}}
+(Kybernetika 46, 2010, Theorem 3.1), already states existence for $q\le 1+p$
+and nonexistence for $q>1+p$ in the uniform scalar case with $p>1$.
+At equality that law admits an optimizer. Theorem 2 concerns the Gaussian law.
+We draw no conclusion for a general source at equality.
+
+\lead{Methods.}
+Bouchitté, Jimenez and Mahadevan's
+\href{https://cvgmt.sns.it/media/doc/paper/1016/Bou.Jim.Raj.pdf}{optimal-location work},
+equations (1.3)--(1.7) and the subsequent discussion, already gives the power-sum
+constraint, the relaxation charging only atoms and a related critical exponent.
+See also \href{https://www.numdam.org/item/AIHPB_2007__43_1_1_0.pdf}{Pratelli, Theorem B}
+for equality of transport infima, and
+\href{https://www.szit.bme.hu/~gya/publications/GyLi02.pdf}{György and Linder (2002), Theorem 3}
+for scalar attainment under a Shannon entropy constraint and their regularity
+hypotheses. The references are indicative. No claim of first discovery is made.
+
+\lead{What Lean checks.}
+The accompanying Lean 4.24.0 sources define the admissible costs in
+\texttt{BallLaw.costs}. Theorem \texttt{Attain.minimum} establishes a least element
+at the infimum under the assumptions of Theorem 1. Theorem \texttt{Attain.gaussian}
+establishes the centered Gaussian threshold in Theorem 2.
+The formal proofs use equivalent intermediate arguments, including a local
+measure estimate in place of the cube cover. The prose, historical comparisons
+and interpretation of the formal model require separate reading.
+
+The replay trusts Lean and the pinned Mathlib dependencies. Only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} occur as axioms.
+The accompanying instructions describe the kernel replay and negative controls.
+\end{document}

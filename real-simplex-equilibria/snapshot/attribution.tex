@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs,array}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=23mm,headheight=23pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{152C43}
+\definecolor{deep}{HTML}{006965}
+\definecolor{lite}{HTML}{EAF5F2}
+\definecolor{muted}{HTML}{495F70}
+\usepackage[colorlinks,urlcolor=deep,linkcolor=deep,pdftitle={Start here - One extra type removes selection},pdfauthor={adamtaheri}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{deep}REAL EQUILIBRIA \quad / \quad v2.0.1}
+\fancyhead[R]{\sffamily\small\color{muted}AI-assisted preprint \quad 28 December 2026}
+\fancyfoot[L]{\sffamily\small\color{muted}Arbitrary transmission \quad / \quad Verification report v2.0.1}
+\fancyfoot[R]{\sffamily\bfseries\color{deep}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{deep}\leaders\hrule height 0.5pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\ttl}[2]{\noindent{\sffamily\bfseries\small\color{deep}#1\par}\vspace{3pt}{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#2\par}\vspace{5pt}}
+\newcommand{\subh}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{deep}#1\par}\nopagebreak}
+\newcommand{\highlight}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{lite}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\medskip}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\act}{\mathrm{act}}
+\newcommand{\src}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\arx}{\href{https://arxiv.org/pdf/0910.1892v4}{Altenberg, arXiv:0910.1892v4}}
+\newcommand{\bp}{\href{https://onlinelibrary.wiley.com/doi/full/10.1002/nla.2432}{Bucci and Poloni (2022)}}
+\raggedbottom
+\begin{document}\color{ink}
+\ttl{ATTRIBUTION \quad / \quad START HERE}{One extra type removes selection}
+{\sffamily\bfseries Research direction and coordination \quad\href{https://github.com/adamtaheri}{@adamtaheri}\par}
+{\small\color{muted}OpenAI Codex agents developed the mathematical argument, wrote the Lean formalization and drafted the manuscript.\par}
+\highlight{Consider any finite nonempty type set with strictly positive fitness and strictly positive column-stochastic transmission, both symmetric in the parents. Adding one type gives a strictly positive quadratic stochastic operator with the same real simplex fixed set up to bijection. For integers $k\ge1$, $m\ge2$, write $D=k(m+2)+2$ and $C=2(m\,2^{m-1})^k+2^{km}-1$.}
+There are exactly $C$ fixed points in our examples on $D$ types with selection or $D+1$ with all fitnesses one, all interior and isolated. At $(1,16)$ the count is 1,114,111 on 20 or 21 types respectively. With padding, the lower exponential rate in all large dimensions is $2\cdot3^{1/26}$. The example contradicts the real-simplex reading of \arx, Theorem 3. Complex isolation, generic bounds and the recombination-only problem are separate.
+
+\textbf{Order-three PageRank.} Fix any $1/2<\alpha<1$ first. Our $D+2$ state system has exactly $C$ isolated stochastic solutions. The strictly positive parent-symmetric stochastic tensor and interior teleportation vector may depend on $\alpha,k,m$. The $D+1$ refinement and endpoint arguments are written proofs. See p.~7.
+
+\subh{Reproducibility \quad / \quad 28 December 2026}
+\src{https://github.com/adamtaheri/real-simplex-equilibria/blob/v2.0.1/report.pdf}{Proof and audit PDF} \quad $\cdot$ \quad \src{https://github.com/adamtaheri/real-simplex-equilibria/tree/v2.0.1}{Lean sources} \quad $\cdot$ \quad \src{https://github.com/adamtaheri/real-simplex-equilibria/releases/tag/v2.0.1}{Versioned release and checksums}
+ 
+Under human direction, OpenAI Codex agents developed the arguments and Lean proofs. Claude suggested applying the earlier tensor to transmission. Two AI readers checked pp.~1--8. Page 9 maps claims to all 18 endpoints and distinguishes the written extensions. Under \code{Transmission}, start with \code{Lift.remove_selection}, \code{counterexample20}, \code{neutral21}, \code{neutral_amplified} and \code{pageRank_family}.
+
+Run \code{sha256sum -c SHA256SUMS}, \code{lake exe cache get}, then \code{bash verify-all.sh}. \\Lean 4.24.0 with Mathlib \code{f897ebcf72cd16f89ab4577d0c826cd14afaafc7}. The independent replay of 17 modules and 454 distinct declarations trusts the same kernel and external cache. Only \code{propext}, \code{Classical.choice} and \code{Quot.sound} occurred. See \code{audit/independent-v2.log}.
+
+The \code{SHA256SUMS} file covers the public report, this note and the verification package. The README distinguishes the original archive hashes from the public files.
+
+\subh{Scope audit \quad / \quad priority open}
+The \src{https://github.com/yspennstate/qso-regularity-threshold/blob/f2d90ad367fe76ca620b33fe11b3bbe06444d9f4/paper/main.tex\#L378-L431}{swapped Shmalo rule} and \src{https://hexagonmath.org/pdf/2612.08967v1\#page=4}{Emrem} already imply ordinary multiplicity at prescribed damping. At $\alpha=15/16$ the p.~8 stationary map is exactly their critical eight-symbol rule with six neutral symbols pooled, also \src{https://arxiv.org/pdf/1404.4356\#page=9}{Crokidakis} at $q=1/3,g=3/4$. The match is at this parameter only. The signed residual directly gives the rank obstruction. The ancillary contribution is the explicit application to Bucci--Poloni Remark 1 and the Lean check \code{BPExample.example_spec}. Their conditional theorem stands.
+
+The positive tensor count comes from earlier branching-process work included here. DannyExperiments supplied the grid and amplification ideas. Page 10 records checks of preprints, journal previews, author pages, citation trails and recent public deposits. The full journal printing and Lyubich (1992) \S8.1 remain unverified. No priority or external peer review is claimed.
+\end{document}
