@@ -1,0 +1,10 @@
+Mutation early
+PASS shape 62 split_words 3 jobs 1 visits 1 zeros 1 expanded 0
+/bin/bash: line 16: 122487 Aborted                 ( cd ..; formal/build/inspect 62 1 formal/build/bad-$x ) > build/bad-$x.log 2>&1
+inspect: formal/check/inspect.cpp:129: void chk::visit(int, int, int, Slots) [with bool split = false; Slots = std::array<unsigned char, 9>]: Assertion `a&&t<cost_limit' failed.
+Mutation arity
+PASS shape 62 split_words 3 jobs 1 visits 4 zeros 1 expanded 3
+/bin/bash: line 16: 122516 Aborted                 ( cd ..; formal/build/inspect 62 1 formal/build/bad-$x ) > build/bad-$x.log 2>&1
+inspect: formal/check/inspect.cpp:153: void chk::visit(int, int, int, Slots) [with bool split = false; Slots = std::array<unsigned char, 9>]: Assertion `a==expected' failed.
+Mutation unfinished
+uncaught exception: invalid tree or count

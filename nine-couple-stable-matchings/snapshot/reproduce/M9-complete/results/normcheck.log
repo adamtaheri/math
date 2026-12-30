@@ -1,0 +1,39 @@
+g++ (Debian 14.2.0-19) 14.2.0
+g++ -O2 -std=c++17 normcheck.cpp -o /tmp/m9normcheck
+ff0652eb2318350d8d14cbec3d0dceb9e940a2bed2663ffb6710f717390786ca  normcheck.cpp
+0f052ccc291d04576c3d107bca0f45354e2a01a1d7b2578d5237b8a166bddc6f  norm.hpp
+0c8c7ff66ed529b0a0ead142c4dd1a6268b5589bf0530c0fa22531eff6424542  rn.hpp
+42c98be876c2fd6d5835f21edf30f114ea32baa7f646fc92630367bf4512b231  fast.hpp
+nice -n 15 /tmp/m9normcheck
+controls: legal first swap, blocked repeat, six oriented 4-cycle states, missing/forged/spurious states rejected, both epoch rollovers passed
+24-gate mixed path: 4 oriented 80-cell terminal states
+grid of 24 triple gates: single 81-cell terminal state
+exhaustive subsets n=9 k=2..2 depth=3 words=46656 infeasible=4320
+exhaustive subsets n=5 k=2..3 depth=3 words=8000 infeasible=3260
+exhaustive subsets n=4 k=2..4 depth=3 words=1331 infeasible=822
+all disjoint swap layers after 0 gates: 2620 infeasible=0
+all disjoint swap layers after 2 gates: 2620 infeasible=696
+all disjoint swap layers after 3 gates: 2620 infeasible=990
+random networks 5000 blocked=4196 live at requested depth=690 stopped at explicit state cap=114 longest prefix=27
+fresh 5-cycle oriented states=24, after internal swap=12
+fresh 6-cycle oriented states=120, after internal swap=72
+fresh 7-cycle oriented states=720, after internal swap=480
+mixed fresh/used 6-cycle oriented states=720
+wiring 2x2 placements=362880 keys=3 multiplicity arrays=5 marked=2
+wiring 3x4 placements=362880 keys=132 multiplicity arrays=132 marked=4
+wiring 5x3 placements=362880 keys=104 multiplicity arrays=104 marked=2
+wiring 2x8 placements=362880 keys=63 multiplicity arrays=63 marked=1
+wiring 8x2 placements=362880 keys=63 multiplicity arrays=63 marked=1
+compared=95545 dead=11389 reference oriented states=4191787 kernel entries=2106404 (duplicates=890) largest oriented set=11936
+reference labelled output placements=9801216 rejected cycles=2033303
+gate size 2 reference calls=116263
+gate size 3 reference calls=7300
+gate size 4 reference calls=408
+gate size 5 reference calls=72
+gate size 6 reference calls=2
+gate size 7 reference calls=1
+fused layers of 2 swaps=3122
+fused layers of 3 swaps=4708
+fused layers of 4 swaps=4042
+PASS exact local agreement on stated tests only. No claim of global coverage.
+cpu_seconds=3.42731 peak_RSS_KiB=6712

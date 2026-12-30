@@ -2,7 +2,7 @@
 
 [All projects](README.md) · [SHA-256 manifest](SHA256SUMS)
 
-The nine original projects each preserve a public Git tree. The three [dynamics preprints](#dynamics-preprints) each preserve the files from a separate source package. Every project includes its own introduction and a `snapshot/` directory containing the original files, relative paths and executable flags.
+The nine original projects each preserve a public Git tree. The three [dynamics preprints](#dynamics-preprints) each preserve the files from a separate source package. The [stable matchings project](#stable-matchings) preserves the published PDF and expanded Zenodo supplement and paper source. Every project includes its own introduction and a `snapshot/` directory containing the original files, relative paths and executable flags.
 
 ## Check a download
 
@@ -114,10 +114,26 @@ The three snapshots below contain the complete contents of the 28 December 2026 
 - Input ZIP SHA-256 `61c7b9bb11cea51a0cffea094be76e95fab304c544091be8ef1c0e521c98ed88`
 - Tree `c2b25d361788b3363b0ce25c2f6fad673093a8ec`
 
+## Stable matchings
+
+### [The maximum number of stable matchings for nine couples](nine-couple-stable-matchings/)
+
+**v1.0.0** · 280 files · 45 Lean files · [Zenodo · 10.5281/zenodo.25774326](https://doi.org/10.5281/zenodo.25774326) · [Supplement manifest](nine-couple-stable-matchings/snapshot/reproduce/SHA256SUMS)
+
+The snapshot contains the published PDF and the files from the paper source and reproduction ZIPs. Expanding the combined ZIP gives the same source files. The exact archives are available on Zenodo.
+
+- Tree `379116dbc3502ec08f2ce758d573885aaf44ceb2`
+- M9-Taheri.pdf SHA-256 `394f71e7f492753d827b7c2432ddd1e55d5f015b3960b947e0eb8d7be1b65a11`
+- M9-source.zip SHA-256 `d08d2ac46abf65cac312d0779db8ae44ad13e6fe1e6b1f8de6f49c431153b898`
+- M9-reproduction.zip SHA-256 `c9a1c6852dbf1efa28eb2f16ed085b4627dd5276da790fa633b8386520f4caf9`
+- M9-Hexagon.zip SHA-256 `37e0be4501374b0a773c49f5a77e5c3fc419018a0fe817bfbe622690cb37e5a5`
+
 ## Verification scope
 
 The nine original snapshots contain 488 files, including 385 Lean sources. They match the original Git trees. All 418 entries in the nine original checksum lists matched. The nested Rényi ZIP contains the same 14 files as its enclosing project, excluding the ZIP itself. Letac’s one-light result is a special case of Green’s Problem 28. No independent replay of that exact public commit is claimed.
 
 The three dynamics snapshots contain 35 files. All 32 entries in their three checksum lists matched. On 28 December 2026, all ten finite checks reproduced the supplied outputs on Python 3.12.14 with mpmath 1.3.0 and python-flint 0.8.0 where required. The three papers present written proofs with AI review. The computations test finite cases and do not establish the limiting arguments. No Lean verification of these three preprints, human peer review or priority is claimed.
+
+For nine couples, the [reproduction guide](nine-couple-stable-matchings/snapshot/reproduce/README.md) distinguishes the recorded checks, Lean replay and full numerical search. Lean verifies the lower bound and several reductions. The upper bound depends on the computer-assisted exhaustion.
 
 Follow each project’s instructions separately. Start the commands on its introduction page in that project’s folder. In the original documentation, “repository root” means the corresponding `snapshot/` directory. Lean versions and dependencies vary by project. The original notes, citations and verification records retain their original scope and dates.

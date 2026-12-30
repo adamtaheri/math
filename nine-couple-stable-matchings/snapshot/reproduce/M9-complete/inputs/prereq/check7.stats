@@ -1,0 +1,16 @@
+0 states 14 arcs 14 perms 1 time 0.004087
+4 states 73 arcs 207 perms 73 time 0.00456
+8 states 384 arcs 6380 perms 401 time 0.018494
+12 states 924 arcs 44884 perms 430 time 0.103973
+16 states 1131 arcs 83539 perms 430 time 0.189123
+20 states 1135 arcs 93284 perms 430 time 0.213836
+24 states 1135 arcs 94486 perms 430 time 0.232266
+28 states 1135 arcs 94486 perms 430 time 0.232296
+32 states 1135 arcs 94486 perms 430 time 0.232321
+36 states 1135 arcs 94486 perms 430 time 0.232343
+40 states 1135 arcs 94486 perms 430 time 0.232364
+results 38 6 712 876 time 0.405542
+results 39 14 2166 1926 time 0.405719
+results 40 137894 1595289 24508282 time 1.23755
+results 41 342092 5384755 57211716 time 2.76288
+results 42 20845132 137646722 4786706244 time 113.153

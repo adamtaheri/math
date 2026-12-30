@@ -1,0 +1,91 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+--- ChainIdeals
+'MarriageChain.stable_pair_iff' depends on axioms: [propext, Quot.sound]
+'MarriageChain.image_order' depends on axioms: [propext, Quot.sound]
+'MarriageChain.embedding_injective' depends on axioms: [propext, Quot.sound]
+'MarriageChain.antisymmetric' does not depend on any axioms
+'MarriageChain.count_le' depends on axioms: [propext, Quot.sound]
+--- Lattice
+'MarriageChain.lattice' depends on axioms: [propext, Quot.sound]
+--- UpperCut
+'MarriageUpper.dot_mono' does not depend on any axioms
+'MarriageUpper.pull_exact' does not depend on any axioms
+'MarriageUpper.System.bellman_of_lists' does not depend on any axioms
+'MarriageUpper.System.survives' does not depend on any axioms
+'MarriageUpper.System.profile_bound' does not depend on any axioms
+'MarriageUpper.System.two_pass_exclude' does not depend on any axioms
+'MarriageUpper.System.at_most_460' does not depend on any axioms
+--- PairCost
+'MarriageChain.pair_cost' depends on axioms: [propext, Quot.sound]
+--- Size79
+Size79.lean:111:12: warning: This simp argument is unused:
+  hidx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'MarriageChain.cost79' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- FiniteChain
+'MarriageChain.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- CoverCycle
+'MarriageChain.loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarriageChain.pointer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarriageChain.cover_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarriageChain.chain_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- Frontier
+'MarriageUpper.System.necessary' depends on axioms: [propext]
+'MarriageUpper.System.case79' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- Case79
+'MarriageChain.represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarriageChain.upper79' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- FilterCount
+'MarriageChain.reduction79' depends on axioms: [propext, choice, Quot.sound]
+'MarriageChain.upper79_of_search' depends on axioms: [propext, choice, Quot.sound]
+--- Root
+'MarriageChain.Nine.normalize' depends on axioms: [propext, choice, Quot.sound]
+'MarriageChain.Nine.reduction' depends on axioms: [propext, choice, Quot.sound]
+'MarriageChain.Nine.bound_at_pairs' depends on axioms: [propext, choice, Quot.sound]
+'MarriageChain.Nine.remaining' depends on axioms: [propext, choice, Quot.sound]
+'MarriageChain.Nine.three_cases' depends on axioms: [propext, choice, Quot.sound]
+'MarriageChain.Nine.upper450' depends on axioms: [propext, choice, Quot.sound]
+'MarriageChain.Nine.upper420' depends on axioms: [propext, choice, Quot.sound]
+'MarriageChain.Nine.all_profiles' depends on axioms: [propext, choice, Quot.sound]
+'MarriageChain.Nine.bound_of_table' depends on axioms: [propext, choice, Quot.sound]
+--- Realize
+'MarriageChain.Nine.cut_stable' depends on axioms: [propext, choice, Quot.sound]
+'MarriageChain.Nine.index_onto' depends on axioms: [propext, choice, Quot.sound]
+'MarriageChain.Nine.realize' depends on axioms: [propext, choice, Quot.sound]
+'MarriageChain.Nine.iff_walk_bounds' depends on axioms: [propext, choice, Quot.sound]
+'MarriageChain.Nine.exact_realization' depends on axioms: [propext, choice, Quot.sound]
+'MarriageChain.Nine.iff_at_pairs' depends on axioms: [propext, choice, Quot.sound]
+'MarriageChain.Nine.exact_maximum' depends on axioms: [propext, choice, Quot.sound]
+--- Lower420
+'MarriageNine.lower420' depends on axioms: [propext, Quot.sound]
+MarriageNine.lower420 : AtLeast 420
+--- LowerUnified
+'MarriageChain.witness420' depends on axioms: [propext, Quot.sound]
+--- Maximum
+'MarriageChain.Nine.minimum_of_upper' depends on axioms: [propext, Quot.sound]
+'MarriageChain.Nine.exact_if_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- Projection
+'MarriageUpper.System.difference' depends on axioms: [propext, Quot.sound]
+'MarriageUpper.System.projected_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarriageUpper.System.projected_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- Port
+'Port.norm_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.no_repeat_iff' does not depend on any axioms
+'Port.physical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.from_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.update_flip' depends on axioms: [propext, Quot.sound]
+'Port.success_mirror_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.Allowed.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.precheck' depends on axioms: [propext, Quot.sound]
+'Port.defer_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.swap_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.swap_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.combined_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.skip_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.fresh_rename' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.increasing_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Port.success_increasing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

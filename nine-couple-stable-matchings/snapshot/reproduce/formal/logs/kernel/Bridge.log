@@ -1,0 +1,5 @@
+'MarriageChain.Nine.Bridge.Tables.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarriageChain.Nine.Bridge.honest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarriageChain.Nine.Bridge.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarriageChain.Nine.Bridge.walk_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarriageChain.Nine.Bridge.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]

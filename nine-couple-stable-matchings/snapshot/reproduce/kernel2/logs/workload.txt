@@ -1,0 +1,4 @@
+all 243140 jobs 1327278021 visits 970919517 blocked
+singleton 29399 jobs 1021721862 visits 769121447 blocked
+distinct vertex-score pairs 55702
+largest job 1380 visits 118378361 blocked 96201233

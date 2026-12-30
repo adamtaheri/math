@@ -1,0 +1,7 @@
+cache.bin d546d49f6fad063add3cca5e91f646cbace0cf328884b9abab8499a562636a88
+nodes 87455 edges 58694139 max_proper 85 max_full 508
+operators 66833 by_marked_count [(1, 10582), (2, 35145), (3, 18673), (4, 2433)]
+rows 1801254 terms 4157123 max_row_length 16
+cost.bin 63f381e506e29b8374c47c3c58e4555a7cef2b764e17fca4a7f2cbdcf59e3eed
+max_stored_gain 507
+PASS for the decoded transfer and range assumptions only

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and associated materials using the version DOI. See LICENSE.md for the separate software and data terms."
+type: software
+title: "The maximum number of stable matchings for nine couples — computational supplement"
+doi: "10.5281/zenodo.25774326"
+authors:
+  - family-names: "Taheri"
+    given-names: "Adam"
+    orcid: "https://orcid.org/0009-0004-2039-7655"
+preferred-citation:
+  type: generic
+  title: "The maximum number of stable matchings for nine couples"
+  authors:
+    - family-names: "Taheri"
+      given-names: "Adam"
+      orcid: "https://orcid.org/0009-0004-2039-7655"
+  year: 2026
+  month: 12
+  doi: "10.5281/zenodo.25774326"
+  notes: "Preprint and computational supplement, Zenodo"

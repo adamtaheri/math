@@ -1,0 +1,8 @@
+load 87455 66833 5.033
+active 538160 6.02644
+critical 18260562 16.13
+exactcut 18 35 16.4538
+numerical 62 states 13 trials 28 arcs 27 cpu 16.7164
+swept 11 24 ends 1 max 422 cpu 16.7165
+jobs 1 16.7531
+complete 421 62 1 4 3 4 0 0 16.7532

@@ -1,0 +1,2 @@
+'StreamCheck.feed_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StreamCheck.checked' depends on axioms: [propext, Classical.choice, Quot.sound]

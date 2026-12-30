@@ -1,0 +1,5 @@
+All 66833 operation matrices matched independent subset projections.
+Read 58694139 arcs with 4463127 live state/cost pairs. Verified 2618184829 scalar forward-full and reverse inequalities.
+Threshold 421, 463523 vertices and 14501327 arcs.
+All 66833 operation matrices matched independent subset projections.
+Checked 1025956015 proper rows, 68742111470 in-budget inequalities including 46731983769 live inputs.

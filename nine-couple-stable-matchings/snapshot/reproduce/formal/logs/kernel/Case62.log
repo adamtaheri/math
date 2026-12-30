@@ -1,0 +1,2 @@
+'Case62.record' depends on axioms: [propext]
+'Case62.unary' depends on axioms: [propext, Classical.choice, Quot.sound]

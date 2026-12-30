@@ -1,0 +1,4 @@
+'Exhaust.boundary' depends on axioms: [propext, Quot.sound]
+'Exhaust.roster' depends on axioms: [propext, Quot.sound]
+'Exhaust.sound' depends on axioms: [propext, Quot.sound]
+'Exhaust.bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'Alloc.complete' depends on axioms: [propext, Quot.sound]
+'Alloc.checked' depends on axioms: [propext, Quot.sound]

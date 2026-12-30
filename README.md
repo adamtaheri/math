@@ -1,6 +1,6 @@
 # Mathematics
 
-Twelve mathematics projects with papers, proofs and reproducible checks. **Open a project title to share its folder.** Each folder explains the result, its limits and how to check it.
+Thirteen mathematics projects with papers, proofs and reproducible checks. **Open a project title to share its folder.** Each folder explains the result, its limits and how to check it.
 
 [Graphs](#graphs) · [Geometry](#geometry) · [Probability and population models](#probability-and-population-models) · [Information theory](#information-theory) · [Dynamics](#dynamics)
 
@@ -23,6 +23,12 @@ For each fixed even length from six onward, which planar graphs contain the most
 In a sufficiently connected network, every edge can be made one-way while keeping all remaining vertices mutually reachable after a prescribed number of failures. The paper gives a linear bound and a second bound for packing connected spanning subgraphs.
 
 [Paper](linear-orientations/snapshot/linear-orientations-note.pdf) · [Lean statements](linear-orientations/snapshot/lean/Statements.lean)
+
+### [Stable matchings for nine couples](nine-couple-stable-matchings/)
+
+For nine men and nine women with complete strict preferences, the maximum number of stable perfect matchings is **420**. A computer-assisted proof shows that Tohid Atashbar’s example is optimal.
+
+[Paper](nine-couple-stable-matchings/snapshot/M9-Taheri.pdf) · [Checks](nine-couple-stable-matchings/snapshot/reproduce/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25774326)
 
 ## Geometry
 
@@ -90,8 +96,8 @@ Two separate criteria tell when rare-event probabilities have a consistent expon
 
 ## Sources and checks
 
-[Download all twelve projects (ZIP)](https://github.com/adamtaheri/math/archive/refs/heads/main.zip) · [Pinned sources and integrity checks](SOURCES.md)
+[Download all thirteen projects (ZIP)](https://github.com/adamtaheri/math/archive/refs/heads/main.zip) · [Pinned sources and integrity checks](SOURCES.md)
 
-Each project keeps its source files in `snapshot/`. The nine projects with Lean proofs have separate build environments. Follow the individual project instructions for dependencies and verification. The integrity checks compare files with the pinned sources. This collection makes no new claim of proof verification, priority, human peer review or endorsement.
+Each project keeps its source files in `snapshot/`. Projects that use Lean have separate build environments. Follow the individual project instructions for dependencies and verification. The integrity checks compare files with the pinned sources. This collection makes no new claim of proof verification, priority, human peer review or endorsement.
 
 Research direction and coordination by [@adamtaheri](https://github.com/adamtaheri). AI systems contributed mathematical arguments, Lean formalizations, manuscripts and checks. Each project describes those contributions and credits earlier work.

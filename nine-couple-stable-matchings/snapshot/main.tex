@@ -1,0 +1,309 @@
+% Copyright 2026 Adam Taheri. Original manuscript and TeX source: CC BY 4.0.
+% https://creativecommons.org/licenses/by/4.0/
+% Attaining profile: copyright 2026 Tohid Atashbar, CC BY 4.0. See Section 2.
+% ORCID https://orcid.org/0009-0004-2039-7655
+% Zenodo version DOI https://doi.org/10.5281/zenodo.25774326
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[margin=26mm,headheight=15pt,footskip=27pt]{geometry}
+\definecolor{ink}{HTML}{142F40}
+\definecolor{accent}{HTML}{125C63}
+\newcommand{\papername}{The maximum number of stable matchings for nine couples}
+\newcommand{\authorname}{Adam Taheri}
+\usepackage[colorlinks=true,allcolors=accent,bookmarksnumbered,%
+  pdfauthor={\authorname},pdftitle={\papername},%
+  pdfsubject={A computer-assisted proof for the stable marriage problem},%
+  pdfkeywords={stable marriage, stable matching, extremal enumeration, Lean 4}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Stable matchings for nine couples}}
+\fancyhead[R]{\small\color{ink}\authorname}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\all}{\mathcal M}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{.18em}
+\setlength{\emergencystretch}{1.6em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}The maximum number of stable matchings\\[3pt]for nine couples\par}
+\medskip
+{\large\authorname}\par
+{\small\href{https://orcid.org/0009-0004-2039-7655}{ORCID 0009-0004-2039-7655}
+\enspace$\cdot$\enspace 30 December 2026\par}
+{\small\href{https://doi.org/10.5281/zenodo.25774326}{DOI 10.5281/zenodo.25774326}
+\enspace$\cdot$\enspace \copyright~2026 Adam Taheri
+\enspace$\cdot$\enspace \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\end{center}
+\begin{abstract}
+We prove that the maximum number of stable perfect matchings for nine men and nine women with complete strict preferences is 420. Atashbar gave a profile attaining this value. For the upper bound we count filters of exchange histories. Working backwards from a target score of 421 identifies which filter counts can affect a continuation. Keeping only those counts makes it possible to test the remaining histories for repeated partners. A second implementation and a checker for the search trees corroborate the computation. Lean verifies the lower bound and several reductions used in the upper bound. The exhaustive search is a conventional computer-assisted proof.
+\end{abstract}
+
+\sect{The extremal problem}
+A profile specifies a strict ranking of all members of the other side for each of $n$ men and $n$ women. A perfect matching is a bijection between the two sides. It is \emph{stable} if no man and woman both prefer each other to their assigned partners. A pair is \emph{stable} if it occurs in at least one stable matching. Write $M(n)$ for the maximum number of stable matchings of one profile.
+\begin{theorem}\label{thm}
+For complete strict preferences, $M(9)=420$.
+\end{theorem}
+
+The problem goes back to Knuth \cite{oeis}. Thurber \cite{thurber} writes $f(n)$ for the same function. The values at orders six, seven and eight are respectively 48, 85 and 268. For six see Jo and Xiu \cite{jo6,xiu}, for seven Jo \cite{jo7,joLean}, and for eight Johnson and Abdul-Hadi \cite{johnson,hadi}. The best previous bounds we found at nine are $420\le M(9)\le817$, both due to Atashbar \cite{witness,cost}. The upper bound appears in Theorem~62 and Table~5 of \cite{cost}.
+
+Our proof uses the exchange histories of Ghorbani and Mnich \cite{gm}, the projection and update rules of Xiu \cite[Proposition~2.5 and Lemma~3.1]{xiu}, and the layer method of Atashbar \cite[Sections~5--8]{cost}. In particular, the proof of Theorem~22 in \cite{cost} bounds filter counts at each cost for order eight, searches backwards from promising endings, and tests actual partner assignments. We also refer to Abdul-Hadi's formal work on histories \cite{rank}.
+
+At nine, many numerical paths survive even when they have no legal partner assignment. We project to the counts needed for a high score and retain the exact score increments. We can then bound all continuations of a numerical state together while testing partner assignments separately along each path. The search covers every possible number of stable pairs.
+
+\paragraph{How the two tests interact.}
+The score counts the ideals of an order on exchanges. Two prefixes can have the same effect on all later score increments and yet differ in who has met whom. For computing an upper bound we can keep the higher score. For testing feasibility we must return to each prefix with its own score and its own record of past partners. This distinction is essential for the last two cases, with 80 and 81 stable pairs.
+
+\newpage
+\sect{Attainment and the chain reduction}
+Atashbar \cite[Table~2]{witness} gives the following profile, with labels starting at zero. Both columns run from best to worst. The rankings are reproduced from T.~Atashbar, \copyright~2026, under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\begin{center}
+\begin{tabular}{r@{\hskip1em}c@{\hskip3em}c}
+\toprule
+Index & Man's ranking & Woman's ranking\\\midrule
+0 & 0 3 1 8 4 5 2 7 6 & 5 7 6 4 8 1 3 0 2\\
+1 & 1 8 0 3 2 7 6 5 4 & 6 4 5 7 2 3 0 8 1\\
+2 & 2 7 5 1 6 4 8 0 3 & 3 0 8 1 6 4 5 2 7\\
+3 & 3 0 8 1 5 4 6 7 2 & 7 5 4 6 1 8 0 3 2\\
+4 & 4 6 2 7 0 3 1 8 5 & 1 2 3 0 5 7 6 4 8\\
+5 & 5 7 2 6 4 8 1 3 0 & 4 1 8 0 3 2 6 7 5\\
+6 & 6 4 5 7 2 3 0 8 1 & 8 1 3 2 7 5 4 6 0\\
+7 & 7 5 4 6 1 8 0 3 2 & 0 3 1 8 4 6 2 5 7\\
+8 & 8 1 3 0 7 2 5 6 4 & 2 4 6 7 5 0 3 1 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+Enumerate all $9!=362{,}880$ bijections. For each man, scan the women above his assigned partner. Reject a bijection if any such woman prefers him to her assigned partner. Exactly 420 bijections survive, containing 76 distinct pairs. The reverse enumeration assigning husbands to women gives the same SHA-256 digest of the sorted list. A Lean proof gives an injection of 420 indices into the stable matchings of a fixed profile.
+
+Consider any profile with at least one stable assignment. Order its stable assignments from better to worse for the men. On an alternating component of two assignments, if a man prefers his first partner then that woman must prefer her partner in the second assignment, by stability of the second. Continue around the component. All men on it agree on which assignment they prefer, and the women have the opposite preference. Taking the better partner for each man and the worse partner for each woman therefore defines a matching. It is stable because a blocking man would prefer the blocking woman to both his old partners, contradicting stability in the assignment supplying her new partner. The dual construction is also stable. These are the two lattice operations, and taking a median is consequently the coordinatewise median.
+
+Choose a saturated chain from the first to the last stable assignment. Consider a cover $U<V$. For each changed man, find the first woman below his partner in $U$ who prefers him to her husband in $U$. Draw an arrow to her husband. His partner in $V$ qualifies. A chosen woman cannot keep her husband in $V$, since she would block $V$ if she were a strictly earlier choice, and otherwise she is his new partner. Thus these pointers stay among changed men and yield a directed cycle.
+
+Rotate along one such cycle. The men on it worsen and get partners at least as good as in $V$. The women improve. An unmoved man cannot newly block. For a moved man, women above his old partner were ruled out at $U$, his former partner prefers her new husband, and the intervening women were unwilling. Thus the new assignment is stable between $U$ and $V$. The cover forces equality with $V$, proving that every step is a single cycle.
+
+\sect{Histories and exact counts}
+Relabel women by their partners in the first assignment. Let $\all$ be the set of men. Number exchanges from zero. A \emph{history} starts at the identity and consists of exchanges on sets $H_j\subseteq\all$, each moving at least two men by a single cycle of their current women. No man may return to a former partner. This also prohibits returns by women. Put $K=\sum_j |H_j|$. A history on nine couples has $K\le72$ and at most 36 exchanges.
+
+For any stable assignment $V$, its median with the two ends of a cover is an end of that cover. On every changed man's list this classifies $V$ as lying on the earlier or later side, consistently across all men of the exchange. Along an individual timeline the later choices form a prefix. No stable partner can be skipped, since such a partner would give an intermediate coordinate at a cover. Thus the chain uses all stable pairs, and their number is exactly $9+K$.
+
+Put an order on events by transitive closure of earlier-to-later pairs sharing a man. Selecting the exchanges for which $V$ lies on the later side gives a down-set, or ideal. Two assignments with the same selection agree at each man's position on his timeline. The map is injective. Count complementary up-sets, called filters, instead.
+
+Write $h_j(D)$ for the number of filters of the first $j$ events whose participating men lie in $D$. Then $h_0(D)=1$ and
+\begin{equation}\label{eq:h}
+ h_{j+1}(D)=h_j(D\setminus H_j)+[H_j\subseteq D]\,h_j(D).
+\end{equation}
+Omitting the last event forbids every preceding event that meets it. Including it is possible precisely when its men lie in $D$, and then any old filter on $D$ suffices. The final full-domain value is the history's \emph{score}. Any profile with at least 421 stable matchings gives a history of score at least 421.
+
+Conversely, rank all encountered partners first, forward in time for men and backward for women. Put unused partners last in any strict order. Each ideal can execute first by interchanging disjoint neighboring events. Its resulting assignment is stable, since any earlier partner a man would prefer has already left him for a partner she prefers. Distinct ideals differ on some man's timeline, so give different assignments. For the reverse inequality, observe that every prefix is stable. The endpoints give everyone on the respective side their first choice, and adjacent prefixes are covers. Indeed each moved man has consecutive choices and a single cycle cannot be executed on a proper nonempty subset of its men. The chain argument now applies. This proves equality of the two maximization problems at each pair count.
+
+\sect{Layers, restrictions and the numerical graph}
+Assign an exchange height one plus the largest height of an earlier exchange sharing a man, with the empty maximum zero. Equal heights give disjoint exchanges. Sorting by height requires only adjacent interchanges of disjoint events, preserving each person's partner sequence and the order of dependent events. Every event after the first layer meets the preceding layer.
+
+Group men by their most recent event, keeping untouched men together. Mark the groups born in the last layer, starting with a single marked group of size nine. If a filter uses a man it includes his most recent event and therefore uses his whole current group. Untouched men occur in no filter. Counts on arbitrary queries can consequently round down to whole groups.
+
+For a prefix let $F(D)$ be the union of all filters supported within $D$. It is itself such a filter. Let $C(D)$ be its participation cost. The support $U(e)$ of the principal filter of $e$ is a union of groups. Since $e\in F(D)$ exactly when $U(e)\subseteq D$,
+\[
+ C(D)=\sum_{S\subseteq D}w(S),\qquad
+ w(S)=\sum_{e:\, U(e)=S}|H_e|.
+\]
+Recover $w(S)$ in increasing order of subset size. For the local checks we call these weights on a labelled domain its \emph{signature}.
+
+\begin{lemma}\label{lem:restriction}
+The prefix restricted to $F(D)$ is a feasible history on $D$ after renaming the current couples at its start. For every $E\subseteq D$ it has the original $h(E)$ and $C(E)$. Any chosen subcollection of the next layer can follow it immediately, using extra idle labels from outside $D$ as needed.
+\end{lemma}
+\begin{proof}
+Move the complementary ideal first. An event in the filter can pass a later omitted event since the two are disjoint. Now discard the complementary ideal. Begin again with the couples then present, forgetting earlier encounters, which can only relax the no-return condition. Every old filter supported in $E$ lies in $F(D)$, and every filter of the restriction is an old filter because $F(D)$ is upward closed. This proves both identities. The selected next exchanges may run first within their disjoint layer.
+\end{proof}
+
+We call an exchange a \emph{gate} and a position carrying a couple between layers a \emph{port}. A graph vertex records ordered group sizes, negative for marked groups, and $C$ for group unions of size at most five. Cost is a separate index. A prospective layer is a multiset of columns, one per gate, of counts from each old group. Generate all columns with total at least two, touching a mark, using at most the remaining supplies. Generate at most four in nondecreasing lexicographic order. Equivalently choose one amount from zero through the remaining supply in each source, test the resulting column and recurse, emitting every nonempty layer so obtained. The unused portions become one idle remainder per nonempty source. This enumerates every layer up to permutations within old groups.
+
+\sect{Exact transitions and local rejection tests}
+For a union $D$ of new groups let $\pi(D)$ contain precisely the old groups all of whose recipients lie in $D$. Write $\mathcal B(D)$ for the new gates in $D$. Then
+\begin{align}
+ C'(D)&=C(\pi(D))+\sum_{H\in\mathcal B(D)}|H|,\label{eq:c}\\
+ h'(D)&=\sum_{\mathcal Q\subseteq\mathcal B(D)}
+ h\left(\pi\left(D\setminus\bigcup_{H\in\mathcal Q}H\right)\right).\label{eq:row}
+\end{align}
+Here group unions denote their actual sets of men as appropriate. The first equation appends all available gates to the largest old filter. In the second, $\mathcal Q$ is exactly the set of omitted internal gates. Their men must be avoided, and all other internal gates are included. This is also repeated application of \eqref{eq:h}. Coincident arguments contribute with multiplicity. Each row has at most sixteen summands. For costs we need only $|\pi(D)|\le |D|\le 5$. For scores, store the full domain and the group unions of size at most seven. In the full row, omitting no gate contributes the old full coordinate once. Omitting any gate removes at least two men. In a stored proper row every argument has size at most $|D|$. Hence no eight-man score is needed.
+
+Reorder the new groups by signed size, singleton cost and sum of recorded costs of unions containing the group, breaking remaining ties stably. Carry all coordinates through the same permutation. A state key includes the full ordered data, so ties need not identify all isomorphic states. A state need only be expanded at its least reachable cost. Every edge affordable at a later visit was affordable then. Retain the incidences linking old and new groups, which suffice for \eqref{eq:row}. Retain all transitions compatible with the following necessary conditions.
+
+\paragraph{Capacity.}
+An old filter on $p$ men has cost at most $p(p-1)$ since each of them can change partners at most $p-1$ times. The same bound holds after appending any selection from the next layer, using the size of the enlarged support. This follows by the reordering in Lemma~\ref{lem:restriction}. On three men a triple adjacent to a swap in either order causes a return. After two legal swaps, renamed $01$ then $12$, every further swap causes a return. Thus cost five on three men and cost six ending with a swap are impossible.
+
+\paragraph{Simultaneous signatures.}
+On five labels enumerate the empty history and all extensions. Choose a support and fix its least label first, permuting the others to list each cycle once. Reject any repeated pair and stop after ten events at the latest. When a new event $H$ is appended, an earlier principal support grows by $H$ exactly if it intersects $H$. This gives all weights and the score by \eqref{eq:h}. The run enumerates 7,011,835 prefixes, 13,736 distinct labelled signatures and maximum score 16. Every restriction to at most five men, padded by idle labels, must occur. Use the maximum for its signature as a cap.
+
+\paragraph{Immediate extensions.}
+For each signature on five labels also record every possible next support and every possible disjoint pair of next supports. Two disjoint cycles feasible on the same boundary are feasible together. The resulting 51 tests comprise 26 single supports, 15 pairs of swaps and 10 disjoint swap--triple pairs. For every old group union and selected gates whose combined domain fits within five labels, require the corresponding extension bit when the old filter is nonempty. The allocation within a group can use consecutive labels because the signature is invariant under permutations within that group. Lemma~\ref{lem:restriction} justifies the test.
+
+\paragraph{Smaller-order numerical caps.}
+Build analogous tables for orders two through seven. At fixed state and exact cost store the coordinatewise maximum of transferred upper vectors, clipped by applicable local caps. Equation~\eqref{eq:row} is nonnegative, so this dominates every true history by induction. For a proper domain, apply Lemma~\ref{lem:restriction} and take a maximum over smaller-order states consistent with its $C$ data through five. The code groups by a coarser invariant called a fingerprint. For each person it adds deterministic hashes of the pairs $(|E|,C(E))$ for subsets $E$ of size at most five containing that person. It sorts and combines these sums. Relabeling preserves the result, and any hash collision enlarges the class over which a maximum is taken. For a proper domain of size at least two an absent fingerprint gives cap zero. Indeed, every genuine restriction occurs at its smaller order with the same fingerprint, even if its layers or groups change. Domains of size zero or one have cap one.
+
+\paragraph{The bound 85 at order seven.}
+We recompute Jo's bound \cite{jo7}. The forward generator records some attained filter costs through size four, extending a filter by a new gate or keeping a disjoint filter. It enforces capacity, including the three-person tests, and the same count recurrence. The active caps at sizes zero through five are bounded by $1,1,2,3,10,25$. The last two are justified by forward maxima 10 and 20 in that generator. The raw seven-person upper is 96. Starting with every endpoint whose score upper is at least 86, pull back the full row through each candidate incoming transition at the required cost. Discard a row only if its dot product with the preceding upper vector is below 86. The row sum is at most $2^{21}$, since the seven-person participation budget is 42. This keeps every true candidate by nonnegativity. After numerical backtracking, undo the group relabelings and route the reconstructed gate words forward in chronological order with all cyclic exchanges and output placements up to renaming untouched couples. In particular, swapping two untouched couples needs only one output order. Of 20,845,132 complete candidates, none routes. See \code{M9-complete/proof/Order7.md} for this calculation.
+
+\sect{Projecting the numerical search}\label{sec:projection}
+The graph for nine couples has 87,455 serialized vertices and 58,694,139 arcs. Intersect each vertex with exact accumulated cost to obtain cells. Write $U(x)$ for the upper vector of cell $x$ and $u(x)$ for its full component. The following tests use threshold $T=421$. The 420 control uses $T=420$.
+
+For a transition $A:x\to y$, let $d_A(v)$ be the sum of all proper arguments of the full row at $v$. If the prefix score is $m$, the new score is exactly $m+d_A(v)$. This increment is independent of $m$. First compute upper bounds $G(x)$ on possible further increments in descending cost, allowing an early stop. Take the maximum of zero and $d_A(U(x))+G(y)$ over outgoing arcs at $x$. Discard an edge if
+\begin{equation}\label{eq:prune}
+ u(x)+d_A(U(x))+G(y)<T .
+\end{equation}
+Recompute for a chosen final cost $K$ with terminal gain zero, keeping only terminals with $u\ge T$. Use a distinct live flag. A dead state has no viable continuation even when its score upper already exceeds the threshold. A live terminal can have gain zero. In the exact sweep, test incoming edges only to live successors. A live nonterminal must have a retained continuation, and its gain may be taken as the maximum of $d_A(U(x))+G(y)$ over retained outgoing arcs. Induction backwards along a qualifying path shows that every edge on it survives. A separate audit reloads the unfiltered graph and checks all edges required by the terminal and local gain inequalities.
+
+\begin{lemma}\label{lem:key}
+On the retained graph, one can merge numerical prefixes with the same cell and the same demanded proper coordinates, keeping only the greatest score for purposes of bounding continuations.
+\end{lemma}
+\begin{proof}
+Mark every full coordinate. Sweep cells backwards, marking all proper inputs of each marked output of each retained arc. Every demanded proper output is a function of demanded proper inputs, and so is the full increment. Induct on the continuation length. Two prefixes agreeing on the demanded proper data produce equal subsequent demanded proper data and equal subsequent increments, preserving their score difference.
+\end{proof}
+
+Start the projected graph with the all-ones vector. Its states are a cell and an exact tuple $X$ of demanded proper values. Evaluate the demanded rows. Reject if a demanded \emph{proper} output exceeds its target cap. A merged full score can reflect a different prefix. No upper-cap test on that score is needed. For each state keep the largest prefix score $m^*$, and admit an arc if $m^*+d_A(X)+G(y)\ge T$. Save its exact increment. All earlier costs have been processed before this state, so $m^*$ is final when it is used.
+
+A second descending sweep, again distinguishing a dead state from a live state with zero gain, computes the best further gain on this lifted graph, removing arcs whose increment and successor gain cannot meet threshold even from $m^*$. A real path uses its \emph{own} score $m$ for this last test during traversal. Lemma~\ref{lem:key} and $m\le m^*$ prove that no qualifying path is removed. The numerical state is never used as an equivalence test for routings.
+
+The traversal processes arcs in decreasing order of increment plus successor gain, so it can stop at the first failed score test. At cost 72 the lift has 704,502 states and 20,251,311 links before the second sweep, then 523,771 states and 14,412,806 links. Even the 40,381 remaining numerical endings need physical tests.
+
+\sect{Realizing the wires without repeated partners}
+An output of a gate is a couple. One may assign these couples to the outgoing wires in any order. Fix a layer with prescribed group sizes and incidences. Enumerate \emph{every} nonnegative integer matrix of source-to-destination counts having those margins and those positive cells. The incidence pattern alone need not specify the matrix. Of 66,833 operators, 66,503 admit one allocation, 319 admit two and 11 admit three. The total is 67,174. Some completions may be superfluous. What matters for exclusion is that every genuine one appears.
+
+For fixed counts, order the remaining outputs of each old source by the next recipient, breaking ties in the idle remainder by its later destinations. This produces the consecutive assignment used by the program. It loses no routing. Work backwards from the end, matching outputs with the same last source. At a gate, the idle wires must keep their order under this matching, whereas its new outputs may be reordered independently of the incoming bundles. At the initial boundary rename couples simultaneously. This constructs compatible permutations at every boundary.
+
+\paragraph{Exact physical state.}
+At a boundary identify the two members of each current couple by its port. Write $B(i,j)=1$ if the man at $i$ has met the woman at $j$, suppressing diagonal entries. The full record is $B\lor I$. Start from $B=0$. A gate chooses a directed cycle $p$ on its inputs, fixing all other indices. Require $B(i,p(i))=0$ on the gate. Choose any order $q$ of outgoing men there, also fixing all other indices. The new record is
+\begin{equation}\label{eq:port}
+ B'(i,j)=[i\ne j]\,\bigl([q(i)=p(q(j))]\ \lor\ B(q(i),p(q(j)))\bigr).
+\end{equation}
+Indeed the row at $i$ comes from man $q(i)$ and the column at $j$ comes from woman $p(q(j))$. The new couples are exactly the suppressed diagonal. Future feasibility therefore depends only on this record for the chosen wires.
+
+\paragraph{Safe symmetries.}
+The transpose interchanges the sides. A witness from $B$ with cycle $p$ and ordering $q$ corresponds to the inverse cycle with ordering $p\circ q$ from $B^\top$, producing $(B')^\top$. Store one orientation. A pair whose row and column are both empty is fresh. Simultaneously renaming fresh couples leaves the incoming record unchanged. Conjugate the cycle and transport the order to place fresh men in increasing relative order. All cycles are still tried. Any duplicate suppression compares the entire normalized matrix within the current generation. On a hash collision between different matrices the program may repeat work, but it cannot discard a new matrix.
+
+For a swap one may exchange just rows or just columns and add the two old couples off the diagonal. Disjoint swaps can first test all required cells, since actions on the other ports leave them fixed. Insertions on the disjoint pairs can wait until the end. At a symmetric input the two placements of a single swap are transposes. For a batch, initial symmetry pairs assignments that reverse \emph{all} placements together. The deferred insertions form a symmetric matrix, so the same pairing applies to the remaining choices whenever the intermediate matrix is symmetric.
+
+\sect{Why the prefix symmetry cut is safe}
+An ordered list of layers defines a directed multigraph. Retain idle remainders as vertices, with their unique incoming bundle. Write a column for every new vertex giving the incoming counts from the preceding groups. A permutation of live groups may be used only when it comes from a layer-preserving automorphism of the entire prefix. This is stronger than permuting groups of equal size.
+
+\begin{lemma}\label{lem:lift}
+Start with the identity on the initial source. Given a certified old permutation, permute the coordinates of each incoming column accordingly. Match transformed columns bijectively to equal original columns, respecting marked versus idle status. Each resulting new permutation is induced by a prefix automorphism.
+\end{lemma}
+\begin{proof}
+Use the old automorphism on old vertices and the chosen matching on new vertices. The equality of counts gives a bijection of every bundle to its image. Parallel wires may be matched arbitrarily. All edges, multiplicities and markers are preserved. This proves the induction, including idle remainders.
+\end{proof}
+
+For a proposed next layer, sort its marked columns and compare the resulting tuple with its images under stored old permutations. The primary calculation skips it when a strictly smaller image exists. The idle columns are determined by the residual supplies. A column uses one four-bit field per group, with at most eight groups since at least one group has size two or greater. No count exceeds nine.
+
+\begin{lemma}\label{lem:coverage}
+Every qualifying history has a representative that survives the prefix comparisons.
+\end{lemma}
+\begin{proof}
+Fix a complete qualifying history. Call a prefix relevant if it has a qualifying continuation. Every isomorphism of prefixes transports the whole continuation. Carry the next bundles across the boundary permutation and repeat, reordering destinations if necessary. Precedence is reachability along the wires. A filter uses a boundary man precisely when it contains his latest event, with untouched men never used. Thus isomorphism preserves filter counts, costs and layer marks after relabeling. The port construction transports a legal routing.
+
+Induct on prefix length, starting with the single source. Keep the represented prefix fixed but allow its embedding to vary. Among all generated next layers extending that prefix and isomorphic together with it to the desired longer prefix, minimize the sorted marked tuple. This set is nonempty by generation up to destination order. A stored permutation giving a strict improvement would, by Lemma~\ref{lem:lift}, give another such generated extension after reordering destinations. This contradicts minimality. The chosen extension therefore survives and remains relevant. Numerical survival applies to the complete transported path. No particular labelled placement need be invariant under the permutations.
+\end{proof}
+
+The second traversal maximizes the sorted tuple using the opposite significance order on sources. The same proof applies. The formal development in \code{Orbit.lean} verifies an inductive automorphism checker, including equality of the idle columns, and the existence of surviving representatives under its explicit generation hypotheses. The implementation still has to enumerate the relevant layers.
+
+\sect{A checkable certificate for the traversal}\label{sec:tree}
+Consider the numerical tree \emph{before} pruning unroutable prefixes. Each occurrence records its numerical state, own score, wire order, gate prefix and symmetry data. List all retained arcs passing the individual score test, with all surviving allocations in the checker's order. Every child appends its gates. A successful terminal reaches the required cost and admits a physical routing. Descendants of an unroutable prefix need never be constructed. Any longer routing would restrict to that prefix.
+
+For the exclusion runs, split the tree at the first boundary of cost at least 15, or the final cost if reached earlier. The positive control splits at 13. Every occurrence at the split starts its own job, even when two occurrences have identical numerical summaries. A job rebuilds the physical state from the empty matrix, then carries all feasible boundary matrices forward. At each layer it takes the union of the possible output matrices over all incoming matrices. Each step increases the participation cost, so the procedure terminates.
+
+\paragraph{Encoding.}
+Emit a preorder sequence of nonnegative integers. In the split tree a zero names the next job in traversal order. In a job tree a zero claims that the physical state is empty. A positive entry $a$ requires that the current node is nonterminal and has exactly $a-1$ children. Thus the tag $1$ is distinct from $0$. It records an expanded node with no qualifying numerical children.
+
+\begin{lemma}\label{lem:check}
+Assume that each qualifying history has at least one successful representative in this tree and each job-level zero proves its prefix unroutable. A successful certificate check excludes every qualifying history.
+\end{lemma}
+\begin{proof}
+Maintain a stack of pending occurrences. For a positive tag check the arity and nonterminal flag, pop the top and prepend the entire regenerated child list. For zero pop the top and record an obligation. Require exact consumption of stack and tape. Follow any successful representative. Its remaining path always starts at a pending occurrence or a recorded obligation, so it ends at an obligation when the stack empties. Apply this first to the split tape. Process exactly one job per obligation in order. Apply the same argument to that job. Its obligation is physically impossible.
+\end{proof}
+
+The checker in \code{formal/check/inspect.cpp} computes successors independently of the tags. It uses the primary graph order, another allocation algorithm, direct permutation matching on tuples, and the second traversal's router. It checks each job zero and expansion, exact frame endings and absence of trailing bytes. The ledgers alone cannot supply these checks.
+
+For a separate check of tree shape, a scalar counter stores one plus the number of pending nodes, starting at 2. For tag $a$ replace $s$ by $s-1+\max(0,a-1)$ if $s>1$, otherwise enter a permanent error state 0. Accept only final value 1. This checks only the tree shape.
+
+\sect{The finite calculation}
+The initial computation examines each budget from 0 to 72. Its full bound is at most 420 except in the ten rows below. The column $u_K$ is the largest full upper bound at cost $K$ before projection. The remaining columns report the search at threshold 421. A visit is an invocation of the job worker at a prefix, including a call that immediately fails. The last column counts visits whose physical matrix sets are empty.
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$K$ & Stable pairs & $u_K$ & Jobs & Visits & Empty sets\\
+\midrule
+62&71&422&1&4&1\\
+64&73&438&58&622&245\\
+65&74&432&30&223&92\\
+66&75&456&766&37,365&17,914\\
+67&76&446&1,317&30,712&12,808\\
+68&77&476&6,002&1,379,881&784,249\\
+69&78&466&12,519&1,774,115&876,888\\
+70&79&496&43,356&45,637,663&29,786,912\\
+71&80&486&81,234&72,909,118&41,980,403\\
+72&81&508&243,140&1,327,278,021&970,919,517\\
+\midrule
+\multicolumn{3}{l}{Total}&388,423&1,449,047,724&1,044,379,029\\
+\bottomrule
+\end{tabular}
+\end{center}
+There were zero successes in each row. The remaining 404,668,695 visits expanded a nonterminal node. At cost 67, changing the threshold to 420 gives two successful terminal paths with prefix symmetry and 224 without it. These counts refer to search paths. Several paths can represent the same profile.
+
+\newpage
+\paragraph{A small example of the certificate.}
+At cost 62 the split tape is $(2,2,0)$ and its sole job tape is $(2,2,2,0)$. The first fifteen swaps of the rejected word are
+\[
+ 01,\ 23,\ 45,\ 67,\ 48,\ 02,\ 13,\ 56,\ 47,\ 85,\ 01,\ 23,\ 46,\ 78,\ 45 .
+\]
+Here $ij$ denotes a swap. All output orders fail by the last displayed gate. Lean checks this rejection. It also expands the 24 supplied arcs at cost 62 without prefix symmetry, yielding twelve jobs and 24 physical rejections. That second check is relative to the supplied graph.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm}]
+A profile with at least 421 stable matchings yields a legal history of score at least 421. Order it by layers. Its actual cost must occur in the table. The local bounds preserve its numerical path, and Lemmas~\ref{lem:key}--\ref{lem:coverage} preserve a representative with an actual routing. The certificate check and Lemma~\ref{lem:check} rule out every such representative. This gives the upper bound. Atashbar's example gives the matching lower bound.
+\end{proof}
+
+\sect{Checks and reproduction}
+\paragraph{Arithmetic.}
+A separate row decoder checked 66,833 operation keys, 1,801,254 rows and 4,157,123 terms. The inequality audit checked 2,618,184,829 full-coordinate and reverse inequalities and 68,742,111,470 in-budget proper-coordinate inequalities. A second check of the exact cuts verified containment of all 26,846,815 required transition instances across the ten costs, including 15,064,645 at cost 72.
+
+Stored proper coordinates are at most 85, so a proper row sums to at most $16\cdot85$ before clipping. For layers of one through four gates the respective upper bounds on increments are $85$, $186$, $306$ and $449$. For instance the four-gate bound is $4\cdot85+6\cdot16+4\cdot3+1$, by omitted support sizes. Thus a layer with $r$ gates adds at most $449r/4$. At most 36 gates give prefix bound 4042 and gain bound 4041, even for lifted paths. This fits unsigned 16-bit lanes. Even adding a further 449 cannot revive the sentinel $-10{,}000$. The observed maximum full table value was 508.
+
+\paragraph{Cross-checks.}
+The two traversals differ in the numbering of states, the propagation of required coordinates, the choice of orbit representative and the routing algorithm. At each exceptional cost the two programs agree on the multiset of tuples giving initial score, visits, nonempty visits, terminal successes and best terminal score per job. They share the numerical graph and initial cut. Agreement checks implementation consistency. It cannot establish completeness of their common input. That requires the generation and survival arguments above. The certificate checker regenerates ordered children and checks rejection at each recorded leaf, preserving the multiplicity of equal job summaries.
+
+\paragraph{Formal scope.}
+Lean 4.33.1 verifies the attaining family and the reduction from preferences to histories. In the supplied files, \code{Realize.lean} proves the equivalence with bounds on all legal walks. The files \code{Layer.lean}, \code{Restrict.lean}, \code{Trace.lean} and \code{Orbit.lean} verify the transfer identities, restriction with idle padding, routing and representative arguments under their stated hypotheses. The theorem \code{Bridge.conditional} gives the conclusion from a certificate for each cost. The alternative \code{Semantic.maximum} uses a proved test for unroutable prefixes. These are conditional theorems. A kernel proof for the concrete computation would still need correct small-order caps, exhaustive generation, sound numerical tables and cuts, faithful decoding of the jobs, and rejection on the same data. Compiled checks of the tree shapes alone do not establish that rejection.
+
+\newpage
+\paragraph{Reproduction.}
+The companion archive \code{M9-reproduction.zip} contains source, inputs, reference ledgers and checksums. From the directory containing \code{run.sh}, run \code{bash run.sh records} for the two witness recounts and ledger checks, \code{bash run.sh lean} for the Lean proofs, and \code{bash run.sh full} to regenerate the numerical tables, traversals and search certificates and check them. The last command requires substantial computation. The README gives the reference environment, individual commands and a smaller example. No earlier numerical result at order nine is an input.
+
+\paragraph{Use of AI.}
+Under the author's direction, AI systems were used to develop the mathematical proof, perform the computations, verify the results and prepare the manuscript.
+
+\begingroup
+\small
+\begin{thebibliography}{12}
+\setlength{\itemsep}{.22em}
+\bibitem{hadi} N.~Abdul-Hadi. \href{https://hexagonmath.org/2612.08255v1}{The maximum number of stable matchings at order eight}. Hexagon 2612.08255v1 (2026).
+\bibitem{rank} N.~Abdul-Hadi. \href{https://github.com/nazeeh111/open-mathematics/tree/3b18ebb1dbafe04757445d65e2f95f030b4e5573/problems/irving-leather-power-of-two/lean}{Irving--Leather maxima at powers of two, Lean development}. Open Mathematics, revision \code{3b18ebb} (2026).
+\bibitem{witness} T.~Atashbar. \href{https://hexagonmath.org/2612.00383v1}{Instances of the stable marriage problem with 420 stable matchings at $n=9$ and 1854 at $n=11$}. Hexagon 2612.00383v1 (2026). \href{https://github.com/tatashbar/stable-marriage-many-stable-matchings/blob/044324faa4ba92fd4cbfc23aa20a4af978b46fec/instances/cert_n9_420.txt}{Instance data}.
+\bibitem{cost} T.~Atashbar. \href{https://hexagonmath.org/2612.03118v4}{The cost of a missing stable pair}. Hexagon 2612.03118v4 (2026).
+\bibitem{gm} E.~Ghorbani and M.~Mnich. \href{https://arxiv.org/abs/2611.06494}{A $2.81^n$ upper bound on the number of stable matchings}. arXiv:2611.06494 (2026).
+\bibitem{jo6} M.~Jo. \href{https://doi.org/10.5281/zenodo.24465529}{The maximum number of stable matchings for six men and six women is 48}. Zenodo 24465529 (2026).
+\bibitem{jo7} M.~Jo. \href{https://doi.org/10.5281/zenodo.24622860}{The maximum number of stable matchings at order seven is 85: A computer-assisted proof}. R3, Zenodo 24622860 (2026).
+\bibitem{joLean} M.~Jo. \href{https://doi.org/10.5281/zenodo.24891437}{Order-seven stable matchings: A Lean proof that $f(7)=85$}. Zenodo 24891437 (2026).
+\bibitem{johnson} J.~Johnson. \href{https://doi.org/10.5281/zenodo.24759637}{The maximum number of stable matchings in an eight-by-eight market}. Version 1.0.1, Zenodo 24759637 (2026).
+\bibitem{oeis} OEIS Foundation. \href{https://oeis.org/A357269}{A357269. Maximum number of stable matchings in the stable marriage problem of order $n$}. The On-Line Encyclopedia of Integer Sequences.
+\bibitem{thurber} E.~G. Thurber. \href{https://www.sciencedirect.com/science/article/pii/S0012365X01001947}{Concerning the maximum number of stable matchings in the stable marriage problem}. \emph{Discrete Mathematics} 248 (2002), 195--219.
+\bibitem{xiu} Y.~Xiu. \href{https://hexagonmath.org/2610.00262v2}{A formally verified certificate proof of the maximum number of stable matchings for six men and six women}. Hexagon 2610.00262v2 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

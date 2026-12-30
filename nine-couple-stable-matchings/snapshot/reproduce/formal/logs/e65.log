@@ -1,0 +1,8 @@
+load 87455 66833 0.572
+active 538160 0.736344
+critical 18260562 8.84904
+exactcut 606 1365 9.03375
+numerical 65 states 595 trials 1370 arcs 1288 cpu 9.08777
+swept 532 1170 ends 96 max 432 cpu 9.0879
+front 30 48 9.13052
+done 65 30 223 131 9.16284
