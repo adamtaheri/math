@@ -2,7 +2,7 @@
 
 [All projects](README.md) · [SHA-256 manifest](SHA256SUMS)
 
-The nine original projects each preserve a public Git tree. The three [dynamics preprints](#dynamics-preprints) each preserve the files from a separate source package. The [stable matchings project](#stable-matchings) preserves the published PDF and expanded Zenodo supplement and paper source. Every project includes its own introduction and a `snapshot/` directory containing the original files, relative paths and executable flags.
+The nine original projects each preserve a public Git tree. The three [dynamics preprints](#dynamics-preprints) each preserve the files from a separate source package. The [stable matchings project](#stable-matchings) preserves the published PDF and expanded Zenodo supplement and paper source. The original thirteen projects include their introductions and snapshot directories. The 5-connected planar counterexample adds its separately audited public package with its original relative paths and executable flags.
 
 ## Check a download
 
@@ -127,6 +127,41 @@ The snapshot contains the published PDF and the files from the paper source and 
 - M9-source.zip SHA-256 `d08d2ac46abf65cac312d0779db8ae44ad13e6fe1e6b1f8de6f49c431153b898`
 - M9-reproduction.zip SHA-256 `c9a1c6852dbf1efa28eb2f16ed085b4627dd5276da790fa633b8386520f4caf9`
 - M9-Hexagon.zip SHA-256 `37e0be4501374b0a773c49f5a77e5c3fc419018a0fe817bfbe622690cb37e5a5`
+
+## 5-connected planar induced forests
+
+### [A 5-connected planar counterexample to the Albertson–Berman conjecture](five-connected-induced-forests/)
+
+**Seven-page preprint** · 55 files · 22 Lean modules · [Paper](five-connected-induced-forests/preprint.pdf) · [Reproduction guide](five-connected-induced-forests/README.md) · [Manifest](five-connected-induced-forests/SHA256SUMS)
+
+- Audited public ZIP SHA-256: `005861fed378f75c76f837bd23e818bfd58b19e7a096c6231a70580c3427a410`
+- Preprint PDF SHA-256: `0fd5f859cd4851527557e7b88ce1c34061db23a9f61e71c641171c2ee1831caf`
+- [Original question, Problem 5.2](https://arxiv.org/pdf/2608.23260v1#page=9). The construction gives a simple 5-connected planar triangulation on 267 vertices, with maximum induced forest 133. The claim is not that 267 is minimal.
+- The finite statement and drawing/separation certificates are checked in Lean; the real-plane and surface implications remain written arguments. Research and text were primarily AI-generated, directed by Adam Taheri; not personally checked and understood by the named contributor, and no human peer review is claimed.
+
+### License for this project only
+
+The paper, documentation, figures and original data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original software and Lean files are licensed under the MIT license below. These terms do not alter any other project's licensing or the rights of third-party materials.
+
+Copyright (c) 2026 Adam Taheri
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ## Verification scope
 

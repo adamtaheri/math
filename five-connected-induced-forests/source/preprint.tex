@@ -1,0 +1,487 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=23mm,headheight=22pt,headsep=10pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,graphicx,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier}
+\usepackage{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\definecolor{ink}{HTML}{102F48}
+\definecolor{pine}{HTML}{006B64}
+\definecolor{slate}{HTML}{40596C}
+\newcommand{\AuthorName}{Adam Taheri}
+\newcommand{\AuthorORCID}{0009-0004-2039-7655}
+\newcommand{\PaperTitle}{A 5-connected planar counterexample to the Albertson--Berman conjecture}
+\hypersetup{pdfauthor={\AuthorName},pdftitle={\PaperTitle},
+  pdfsubject={Induced forests in 5-connected planar triangulations},pdfcreator={LaTeX},
+  pdfproducer={pdfTeX},colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{slate}\small\sffamily Induced forests in 5-connected planar graphs}
+\fancyhead[R]{\color{slate}\small\sffamily \AuthorName}
+\fancyfoot[C]{\color{slate}\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pine}\leaders\hrule height \headrulewidth\hfill}}
+\setlength\parindent{0pt}
+\setlength\parskip{.32em}
+\linespread{.96}
+\setlength\abovedisplayskip{.4em}
+\setlength\belowdisplayskip{.4em}
+\setlength\abovedisplayshortskip{.3em}
+\setlength\belowdisplayshortskip{.3em}
+\raggedbottom
+\newcommand{\sect}[2]{\par\noindent{\color{ink}\LARGE\bfseries #1\enspace #2}\par\vspace{.15em}}
+\newcommand{\sub}[1]{\par\addvspace{.65em}\noindent{\large\sffamily\bfseries\color{pine}#1}\par\nobreak}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{pine}#1}\enspace}
+\newcommand{\fig}[4]{\par\nobreak\begingroup\centering\includegraphics[width=#1\linewidth]{#2.pdf}\par\endgroup
+  \vspace{-.25em}\noindent{\small\sffamily\color{slate}\textbf{Figure #3.}\enspace #4\par}\nobreak}
+\newcommand{\ed}{\text{--}}
+\newcommand{\qed}{\unskip\nobreak\hfill\ensuremath{\square}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\bib}[2]{\par\hangindent=2.35em\noindent\makebox[2.35em][l]{[#1]}#2}
+\begin{document}
+\thispagestyle{plain}
+{\centering\color{ink}\fontsize{21}{25}\selectfont\bfseries
+ A 5-connected planar counterexample to the\\
+ Albertson--Berman conjecture\par}
+\vspace{.3em}
+{\centering\large\AuthorName\quad
+ \small\sffamily\href{https://orcid.org/\AuthorORCID}{ORCID \AuthorORCID}\par}
+\vspace{.45em}
+\tagline{Abstract}
+We construct a simple plane triangulation on 267 vertices that stays connected
+after deletion of any set of at most four vertices and has maximum induced forest order 133.
+This answers Problem~5.2 of Cames van Batenburg, Goedgebeur and Jooken.
+We use a disk with two nonadjacent terminals. An induced forest containing
+both terminals and attaining the local bound on the other vertices must
+join the terminals. Two copies between the same poles then force a loss
+of at least one vertex if both poles are selected.
+
+\tagline{The question}
+Write $a(G)$ for the largest size of a set inducing a forest in $G$.
+Albertson and Berman [1] conjectured that $2a(G)\ge |V(G)|$ for every
+simple planar graph. Jung [2] and Makarov [3] independently disproved
+this conjecture. Jung [2, Section~7, Question~2] asked whether it can fail for
+4-connected planar graphs. Cames van Batenburg, Goedgebeur and Jooken [4] gave a 41-vertex
+counterexample with vertex connectivity four and edge connectivity five.
+Their Problem~5.2 asks for a 5-vertex-connected counterexample, meaning one
+of order at least six that remains connected after deleting any set of at most
+four vertices.
+
+\tagline{Theorem}
+There exists a simple 5-vertex-connected plane triangulation $G$ with
+$267$ vertices and $a(G)=133$. In particular, $2a(G)=266<267$.
+
+\sub{How two copies force a cycle}
+Figure~4 of Cames van Batenburg, Goedgebeur and Jooken [4, p.~7] shows
+two induced copies of their gadget $Q$ with the edge $xy$ deleted. These
+copies share only $x,y$. We deduce the following from their profiles [4, p.~5].
+
+An induced forest in $Q$ avoiding $x,y$ has at most six vertices, and one
+containing both has at most seven. Thus a forest induced in $Q-xy$ can
+contain at most six vertices besides $x,y$. Suppose it contains six such
+vertices and both terminals. If the terminals were in different components,
+restoring $xy$ would give an induced forest of order eight in $Q$. So the
+forest contains an $x$--$y$ path. If both copies contributed six other vertices with $x,y$ present, their
+internally disjoint paths would form a cycle.
+
+There is a difficulty at vertex connectivity five. In $Q$ the two common
+neighbors of $x,y$ are nonadjacent [4, p.~4]. Together with $x,y$ they
+induce a four-cycle in $Q-xy$. In a plane triangulation an induced four-cycle
+has vertices on both sides, since triangulating an empty side would require
+a diagonal. Deleting its four vertices therefore disconnects the graph.
+
+\sub{The construction}
+Makarov [3, Lemma~1 and Figure~1] attaches one gadget along each edge
+of a triangle, retaining the triangle edges. Jung's revised paper [5, Theorem~3.1] gives a related
+transfer law for induced forest order when decorating retained edges
+of a base graph.
+
+We use three poles with no edges between them. Between each pair we
+place two copies of a connector with a pentagonal boundary. The connector
+allows at most 22 vertices besides the poles and forces a path at equality
+when both poles are present. Its boundary permits us to triangulate the
+whole graph while keeping every triangle facial and excluding induced
+four-cycles.
+
+Sections~1--3 build the connector from two 22-vertex disks and prove the
+path property. Section~4 assembles the graph and proves the exact forest
+bound. Section~5 excludes vertex cuts of size at most four. Section~6 gives
+the numbering and separate computational checks.
+
+\newpage
+\sect{1}{A disk built from two icosahedra}
+Let $I$ be the icosahedron with two pentagons $A,B$ and two further vertices
+$p,q$. Index each pentagon cyclically modulo five. Join $p$ to all of $A$,
+$q$ to all of $B$, and each $A_i$ to $B_i$ and $B_{i-1}$. Form two disks as follows.
+\begin{center}\small
+\begin{tabular}{@{}cllcl@{}}\toprule
+Disk & $A$ in cyclic order & $B$ in cyclic order & $q$ & Remove from $I$\\\midrule
+$L$ & $6,11,16,20,19$ & $5,13,17,18,15$ & $14$ & $p$ and edge $6\ed11$\\
+$D$ & $7,8,10,12,9$ & $25,24,23,22,21$ & $26$ & $p$\\\bottomrule
+\end{tabular}
+\end{center}
+Deleting $p$ exposes the rim $A$. In $L$, removing $6\ed11$ replaces that rim edge
+by $6\ed5\ed11$. Join the paths $(6,19,20,16,11)$ and $(7,9,12,10)$ by a
+triangulated strip whose cross edges in order are
+\[
+ 6\ed7,\quad 6\ed9,\quad 19\ed9,\quad 20\ed9,\quad
+ 20\ed12,\quad16\ed12,\quad11\ed12,\quad11\ed10 .
+\]
+\fig{.79}{disk}{1}{The disk $H$ has 22 vertices and $24+25+8=57$ edges. Heavy edges join $L$ on the left
+to $D$ on the right. The six filled vertices form its boundary $M=(5,6,7,8,10,11)$.}
+
+\medskip
+\sect{2}{A restriction on induced forests in $H$}
+Call the vertices of an induced forest selected. The forest \emph{separates} a set of marks if no component contains
+two distinct marks. Marks need not all be selected.
+
+\tagline{Disk lemma}
+Every induced forest in $H$ has at most 11 vertices.
+If an induced forest of order 11 separates $M$, it contains vertex $6$ or vertex $11$.
+
+\sub{Counting cut edges in the icosahedron}
+For $S\subseteq V(I)$ let $e(S)$ count the edges induced by $S$, and
+let $j$ count the triangular faces wholly in $S$ or wholly in its complement.
+Each remaining face contains two edges of the cut $\delta(S)$, and each cut
+edge is counted twice. Since $I$ is 5-regular and has 20 faces,
+\[
+             5|S|-2e(S)=|\delta(S)|=20-j.
+\]
+Thus any seven vertices induce at least eight edges. Six vertices inducing
+a forest have exactly five edges and $j=0$. They form a tree, and their
+complement contains no facial triangle.
+
+For $i\in\{16,19\}$, let $J_i$ be $L$ with $p$ restored and adjacent to
+$6,11,20,i$. This is $I$ minus the two edges $6\ed11$ and $p\ed r$, where
+$r$ is the other member of $\{16,19\}$. A seven-set loses at most one edge
+unless it contains both deleted pairs. In that case it contains two faces
+of $I$, namely $(p,6,11)$ and $(p,r,u)$, with $u=6$ for $r=19$ and $u=11$
+for $r=16$. Then $j\ge2$, so the seven-set originally has at least nine
+edges. In either case at least seven edges remain, excluding an induced forest
+of order seven in $J_i$.
+
+\newpage
+Consequently $a(L),a(D)\le6$. Moreover $a(L-\{6,11\})\le5$, since six
+vertices inducing a forest there would induce one in $I$ with the facial
+triangle $(p,6,11)$ in the complement.
+
+\sub{Why the two disks cannot both contribute six}
+Suppose six vertices of $D$ are selected. They form a tree $T$. The omitted rim
+vertices are independent, since $p$ is omitted and $j=0$ in the corresponding
+icosahedron. Thus each rim edge has a selected endpoint. The edges $7\ed9$,
+$10\ed12$ and $9\ed12$ ensure that $T$ has neighbors $6,11,20$ in $L$.
+Through $9$ or $12$ it also has a neighbor $i\in\{19,16\}$.
+
+Contract $T$ to $p$ in the selected forest. Parallel edges would require
+a selected vertex outside $T$ with two neighbors in $T$, forming a cycle
+with the path between them. All required edges from $p$ to selected
+neighbors in $J_i$ are present, and the edges among selected vertices of $L$
+agree. Removing surplus edges leaves the graph induced in $J_i$ by $p$
+and those vertices. It is a forest, so at most five vertices of $L$ are
+selected by the bound for $J_i$. Thus $a(H)\le11$.
+
+\sub{The boundary condition}
+Suppose eleven selected vertices separate $M$ and avoid $6,11$. Six must be
+in $D$. Their tree contains at most one of $7,8,10$. The omitted rim vertices
+form an independent set of size at most two, so they are precisely $7,10$.
+Hence $8,9,12$ are selected and the triangle $(9,12,20)$ excludes $20$.
+The five selected vertices in $L$ must separate $5,16,19$. A path from $16$
+to $19$ closes a cycle through $12,9$, and a path from $5$ to either reaches
+$8$ via the tree in $D$.
+
+The available graph in $L$ is a wheel with hub $14$, rim $(5,13,17,18,15)$
+and ears $16,19$ on edges $13\ed17,18\ed15$. With the hub selected, at most
+two rim vertices occur. Thus both ears and two independent rim vertices occur.
+The latter lie in different classes $\{5\},\{13,17\},\{18,15\}$, linking two
+marks through the hub. Without the hub, choosing neither ear gives the rim cycle.
+One ear forces omission of one endpoint of its base, leaving a rim path from
+its other endpoint to $5$. Two ears force one rim vertex per class.
+Two of the three are adjacent, again linking two marks.\qed
+
+\medskip
+\sect{3}{A connector with a pentagonal boundary}
+Take $H$ and a copy $H'$ obtained by adding 30 to each label.
+Join their boundary paths $(10,11)$ and $(36,35,41)$ by a second
+triangulated strip with cross edges, in order,
+\[
+              10\ed36,\quad 11\ed36,\quad 11\ed35,\quad 11\ed41.
+\]
+The resulting disk $B$ has boundary $(6,7,8,10,36,37,38,40,41,11,5)$.
+Add nonadjacent terminals $x,y$ by drawing fans to the indicated paths on that boundary.
+\[
+   x\colon\ (6,7,8,10,36,37) \qquad\qquad
+   y\colon\ (6,5,11,41,40,38).
+\]
+The paths meet only at $6$. The disk $R$ has rim $(x,37,38,y,6)$, triangular inner
+faces, 46 vertices and $2\cdot57+4+12=130$ edges. Call the 44 vertices of $B$ \emph{private}.
+
+\fig{.82}{connector}{2}{The two hexagons stand for copies of Figure~1.
+Add 30 to each label in the right copy. The four heavy edges join the disks.
+The terminal labels $x,y$ correspond to $0,1$ in the local data.}
+
+\newpage
+\sub{Why the terminals must be joined}
+\tagline{Connector lemma}
+An induced forest in $R$ contains at most 22 private vertices.
+If it contains 22 private vertices and both terminals, it contains
+a path from $x$ to $y$ inside $R$.
+
+The disk lemma gives the bound. Suppose eleven vertices of each disk and
+both terminals are selected, with $x,y$ in different components \emph{within this copy of $R$}.
+
+Each mark of $H$ sees a terminal. A selected path in $H$ between two marks
+would close a cycle through a terminal or join $x,y$. Thus the forest
+separates $M$. The disk lemma forces $6$ or $11$. Since $6$ would join $x,y$,
+we have $11$ with $y$.
+
+Outside $H'$, the connected sets $\{x\}$ and $\{y,11\}$ lie in distinct components.
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Boundary vertex of $H'$ & $35$ & $36$ & $37$ & $38$ & $40$ & $41$\\\midrule
+Neighbors in $\{x\}$ & --- & $x$ & $x$ & --- & --- & ---\\
+Neighbors in $\{y,11\}$ & $11$ & $11$ & --- & $y$ & $y$ & $y,11$\\\bottomrule
+\end{tabular}
+\end{center}
+Vertex $35$ lies inside $B$ and sees only $11$ among these sets.
+A selected path in $H'$ between distinct boundary vertices would join the sets or close
+a cycle through one of them, even if both contacts have the same outside
+endpoint. The disk lemma forces $36$ or $41$, giving the path $x,36,11,y$
+or the triangle $(y,11,41)$. Both are impossible.\qed
+
+\sub{An attaining example}
+The two induced paths below have just one joining edge, $11\ed36$.
+\[
+\begin{gathered}
+11\ed16\ed17\ed14\ed15\ed19\ed9\ed21\ed25\ed24\ed23,\\
+36\ed49\ed48\ed44\ed43\ed46\ed42\ed52\ed51\ed55\ed54.
+\end{gathered}
+\]
+They give an induced path on 22 private vertices, so $a(B)=22$.
+Adding both terminals preserves the tree, since among these vertices $x$
+sees only $36$ and $y$ sees only $11$.
+
+\medskip
+\sect{4}{Six copies and three poles}
+Index the poles $0,1,2$ modulo three. Draw a triangle with each side
+doubled and subdivide every edge once. Write $s(i,j)$ for the middle
+vertex between $i$ and $i+1$, with $j=0$ on the inside and $j=1$ on the
+outside. Join the twins $s(i,0)$ and $s(i,1)$ across their quadrilateral.
+
+In each of the two remaining hexagons on the sphere, draw paths
+$i,a_i,b_i,i+1$ beside the paths through $s(i,j)$, using fresh $a_i,b_i$
+on each side $j$. This leaves three pentagons and a nonagon on each side.
+In each nonagon add $b_{i-1}\ed a_i$ for all $i$ to cut off the pole corners.
+Join the three $a$ vertices in a triangle to triangulate the remaining hexagon.
+
+\fig{.76}{assembly}{3}{Left, the nonagon on a fixed side $j$. The suffix on $a,b$
+is the pole index $i$. Right, the two copies between fixed poles $i$ and
+$k=i+1$. The suffix on $a,b,s$ is now the side $j$. No edge joins two poles.}
+
+\newpage
+\sub{Filling the pentagons}
+Fill each pentagon with a fresh $R$, matching
+\[
+               (x,37,38,y,6)\quad\longleftrightarrow\quad
+               (i,a_i,b_i,i+1,s(i,j)).
+\]
+Reflect the disk as needed and identify each boundary edge once. Different
+copies share only poles. Every edge of a copy has a private endpoint, so
+no two copies share an edge.
+
+The three twin edges and twelve nonagon diagonals each join private
+vertices in different copies, so none belongs to a copy. The twin edges
+use distinct pairs of $s$ vertices. On each side the three edges
+$b_{i-1}\ed a_i$ have distinct $b$ endpoints, and the three edges
+$a_i\ed a_{i+1}$ form a triangle. The two sides have disjoint sets of
+private vertices. Thus all fifteen edges are distinct.
+
+Each copy fills its pentagon with triangles, so the result is a simple sphere
+triangulation $G$ with
+\[
+       |V(G)|=3+6\cdot44=267,\qquad |E(G)|=6\cdot130+15=795.
+\]
+Removing a point in a triangular face gives a plane embedding.
+
+\sub{The exact induced forest order}
+Let an induced forest select $t$ poles. Each selected pair of poles shares
+two copies of $R$. If both copies contributed 22 private vertices, the
+connector lemma applied inside each copy would give two internally disjoint
+paths between those poles. Both paths have length at least two, so together
+they form a cycle. Each selected pair therefore costs at least one private
+vertex, and different pairs charge disjoint copies. The forest has order at most
+\[
+            6\cdot22+t-\binom{t}{2}
+            =\begin{cases}
+            132 & t=0\text{ or }3,\\
+            133 & t=1\text{ or }2.
+            \end{cases}
+\]
+For equality take pole $0$ and the two lists of Section~3 in every copy.
+The six private paths avoid $6,37,38$, so no completion edge joins them.
+Each path meets pole $0$ by at most one edge. The resulting induced forest has
+$1+6\cdot22=133$ vertices. Hence $a(G)=133$.
+
+\medskip
+\sect{5}{Vertex connectivity}
+We show that every triangle bounds a face and that there is no induced
+four-cycle. In a disk we count only internal triangular faces.
+
+\sub{Short cycles in the disks}
+In the icosahedron the neighbors of each vertex induce a pentagon.
+Each of the five vertices at distance two sees exactly two consecutive
+vertices of that pentagon, and the opposite vertex sees none. These facts
+follow from the two rings in Section~1 and exclude both nonfacial triangles
+and induced four-cycles. Deleting $p$ preserves both properties. In $L$,
+after deleting $p$, the vertices $6$ and $11$ have just one common
+neighbor, $5$. Thus deleting $6\ed11$ cannot remove a chord of a four-cycle.
+
+Both strips join induced paths. Each successive cross edge advances exactly
+one endpoint by one step. Thus a triangle meeting both disks is a strip face. A four-cycle using two vertices in each disk cannot alternate,
+since that would require cross edges in opposite orders along the paths.
+Otherwise the two vertices on each path are consecutive. Between the two
+cross edges of the cycle, the intervening cross edge of the strip is a chord.
+
+\newpage
+\sub{The three-to-one split and the terminal fans}
+For a \emph{candidate induced four-cycle} with a three-to-one split, the lone
+vertex must see two nonconsecutive vertices of the opposite path.
+The only fans of three across the strips are $9$ seeing $(6,19,20)$,
+$12$ seeing $(20,16,11)$ and, in the second strip, $11$ seeing $(36,35,41)$.
+In $L$ the endpoints of the first two triples have just the middle
+vertex as a common neighbor, $19$ and $16$, respectively. For the third
+triple, the full neighborhoods inside $H'$ are
+\[
+ N_{H'}(36)=\{35,37,39,45,49\},\qquad
+ N_{H'}(41)=\{35,40,42,43,46\}.
+\]
+Their intersection is $\{35\}$. The second strip makes $11$ another
+common neighbor in $B$, but $11$ is already the lone vertex of the
+cycle outside $H'$. In each case the edge from the lone vertex to the
+middle vertex is a chord.
+
+Both fan paths are induced in $B$. In path-edge order, the off-path
+vertices seeing at least two path vertices are $(9,25,24,11,39)$ and
+$(15,13,35,42,54)$
+for $x$ and $y$, respectively. Each listed vertex sees precisely the two
+ends of its corresponding edge on the path. Thus every triangle through a
+terminal bounds a face.
+
+Consider a four-cycle $t,u,w,v,t$ through just one terminal $t$. Both
+$u$ and $v$ lie on its fan path. If $w$ lies on that path, $tw$ is a chord.
+Otherwise the list for $t$ shows that $u,v$ are consecutive on the path,
+so $uv$ is a chord. A four-cycle through both terminals would require
+two common neighbors, whereas $N_R(x)\cap N_R(y)=\{6\}$.
+
+For the rim $(x,37,38,y,6)$ the corresponding list of interior vertices
+is $(36,55,40,5,7)$. In particular none sees two nonconsecutive rim vertices.
+
+\sub{Short cycles after assembly}
+Before filling the pentagons, each $s(i,j)$ sees only its two poles and
+its twin. Its triangles are facial. The poles form its only nonadjacent
+neighbor pair and have only the twins as common neighbors. Thus a four-cycle
+through $s(i,j)$ has a chord. With all $s$ vertices removed the two sides
+meet only at the poles. A cycle using both sides has length at least six
+since a path between distinct poles in either side has length at least three.
+
+Within one side remove the poles, then the $b$ vertices. The neighbor pairs
+at removal are $(b_{i-1},a_i)$ and $(a_i,a_{i+1})$, respectively. Each
+pair is adjacent and forms a facial triangle with the removed vertex.
+The remaining $a$ triangle is facial too. Considering the earliest removed
+vertex of a cycle excludes induced four-cycles and accounts for all triangles.
+
+Each pentagon is induced. Filling it cannot create a triangle meeting both
+its interior and exterior. A four-cycle meeting both has its two other vertices on the rim. The interior vertex sees a consecutive pair by the rim
+check for $R$, giving a chord. This holds at every filling.
+
+\sub{Excluding small vertex cuts}
+Suppose $S$ is an inclusion-minimal vertex cut of size at most four.
+Since $G$ is connected by construction, $S$ is nonempty. Each $v\in S$
+sees every component of $G-S$, since restoring $v$ reconnects the graph.
+Choose neighbors $r,s$ of $v$ in different components of $G-S$.
+
+Consecutive neighbors in the link of $v$ are adjacent. Each open $r$--$s$
+arc of this cyclic link must meet $S$, or it gives a path from $r$ to $s$ in
+$G-S$. Choose $u,w\in S$, one on each arc. The two arcs between $u,w$
+now contain $r$ and $s$, respectively. Thus $u,w$ are nonconsecutive in
+the link and cannot be adjacent, since every triangle is facial.
+
+Every member of $S$ therefore has two nonadjacent neighbors in $S$.
+Both $u$ and $w$ need a neighbor besides $v$ in $S$. Since $|S|\le4$,
+the same fourth vertex $z$ must be adjacent to both.
+The only neighbors of $u$ in $S$ are now $v,z$, so $v,z$ are nonadjacent.
+This yields the forbidden induced cycle $v,u,z,w,v$, proving the theorem.\qed
+
+\newpage
+\sect{6}{Reproducing the graph and the checks}
+The proof in Sections~1--5 is self-contained. The accompanying files give
+the labeled graph, an explicit forest and independent ways to check the result.
+
+\sub{From local labels to the edge list}
+Keep poles $0,1,2$. In the copy indexed by $(i,j)$ put $c=2i+j$, with
+$i\in\{0,1,2\}$ and $j\in\{0,1\}$. Send $x$ to $i$ and $y$ to $i+1$ modulo
+three. Map the private labels
+\[
+       5,\ldots,26,\quad 35,\ldots,56
+       \qquad\text{in increasing order onto}\qquad
+       3+44c,\ldots,46+44c .
+\]
+Use the identifications in Section~4 for the remaining fifteen edges.
+The resulting edge list is \texttt{G267.edges}, with graph6 encoding
+\texttt{G267.g6}. The set in \texttt{forest133.json} is the witness of
+Section~4. Its three components have orders $22,22,89$.
+
+\sub{Independent finite checks}
+The verification directory contains Python and C++ programs and 22 Lean
+sources for Lean~4.24.0. Build commands and expected outputs accompany the
+files. The programs reconstruct the graph, check embeddings, test vertex
+deletions and verify the forest bounds. For example, the C++ enumeration
+finds no induced forest of order 12 in $H$. Among the $3648^2$ ordered pairs
+of 11-vertex forests, exactly $12\,172$ extend with both terminals to a forest
+in $R$. Every such extension joins the terminals.
+
+The theorem \texttt{Cert.answer} in \texttt{Answer.lean} concerns a literal
+list of 795 edges. It proves simplicity, connectivity after deletion of at most
+four vertices, existence of a cycle in every set of at least 134 vertices and
+existence of a 133-vertex induced forest. Its attaining set differs from the
+one in Section~4. It also gives a triangular rotation system and an integer
+drawing certificate. The comparison with the external graph files is separate.
+
+\sub{From the drawing certificate to planarity}
+The integer coordinates are distinct. Linear functionals strictly separate
+nonincident edges at their endpoints, and likewise separate a vertex from
+each edge not containing it. For two edges sharing an endpoint,
+\texttt{Independent.incident\_separator} in \texttt{Incident.lean} gives a line
+through that endpoint with the other endpoints in opposite open half-planes.
+To pass to real segments, observe that a linear functional on a segment takes
+the corresponding convex combinations of its endpoint values. Thus disjoint
+edges stay disjoint and incident edges meet only at their common endpoint.
+This last interpolation argument is written mathematics, outside the Lean proof.
+
+\sub{Contributions}
+Adam Taheri directed and coordinated the research. AI agents using OpenAI Codex
+discovered the construction, developed the proof, wrote the verification
+code and Lean proofs, performed the computational and independent checks,
+and drafted the manuscript.
+
+\sub{References}
+\begingroup\small\raggedright
+\bib{1}{M.~O. Albertson and D.~M. Berman. A conjecture on planar graphs.
+In J.~A. Bondy and U.~S.~R. Murty (eds.), \emph{Graph Theory and Related Topics},
+Academic Press, 1979, p.~357.}
+\bib{2}{H. Jung. A $15/31$ counterexample family to the Albertson--Berman
+conjecture. \arxiv{2608.17350v1}, Theorem~1.1, p.~2, and Section~7,
+Question~2, p.~11.}
+\bib{3}{M. Makarov. A counterexample to the Albertson--Berman conjecture
+about induced forests in planar graphs. \arxiv{2608.13964v1}, Lemma~1 and Figure~1,
+p.~3, and Theorem~1 and Figure~5, p.~13.}
+\bib{4}{W. Cames van Batenburg, J. Goedgebeur and J. Jooken.
+Counterexamples to the Albertson--Berman conjecture: minimum order, connectivity
+and an improved ratio bound. \arxiv{2608.23260v1}, pp.~4--5,
+Figure~4 and Theorems~3.1--3.2, p.~7, and Problem~5.2, p.~9.}
+\bib{5}{H. Jung. A $15/31$ counterexample family to the Albertson--Berman
+conjecture. \arxiv{2608.17350v2}, Theorem~3.1 and Section~3.1, pp.~5--6.}\par
+\endgroup
+\end{document}

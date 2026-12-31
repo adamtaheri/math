@@ -1,6 +1,6 @@
 # Mathematics
 
-Thirteen mathematics projects with papers, proofs and reproducible checks. **Open a project title to share its folder.** Each folder explains the result, its limits and how to check it.
+Fourteen mathematics projects with papers, proofs and reproducible checks. **Open a project title to share its folder.** Each folder explains the result, its limits and how to check it.
 
 [Graphs](#graphs) · [Geometry](#geometry) · [Probability and population models](#probability-and-population-models) · [Information theory](#information-theory) · [Dynamics](#dynamics)
 
@@ -29,6 +29,12 @@ In a sufficiently connected network, every edge can be made one-way while keepin
 For nine men and nine women with complete strict preferences, the maximum number of stable perfect matchings is **420**. A computer-assisted proof shows that Tohid Atashbar’s example is optimal.
 
 [Paper](nine-couple-stable-matchings/snapshot/M9-Taheri.pdf) · [Checks](nine-couple-stable-matchings/snapshot/reproduce/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25774326)
+
+### [A 5-connected planar counterexample to the Albertson–Berman conjecture](five-connected-induced-forests/)
+
+A 5-connected planar triangulation on 267 vertices has largest induced forest of order 133, answering Problem 5.2 of Cames van Batenburg, Goedgebeur and Jooken by refuting the half-forest guarantee in this class. The written proof is accompanied by Lean checks of the literal graph and finite certificates; the geometric and topological implications are written arguments.
+
+[Paper](five-connected-induced-forests/preprint.pdf) · [Reproducibility guide](five-connected-induced-forests/README.md) · [Lean theorem](five-connected-induced-forests/verification/Answer.lean)
 
 ## Geometry
 
@@ -96,8 +102,8 @@ Two separate criteria tell when rare-event probabilities have a consistent expon
 
 ## Sources and checks
 
-[Download all thirteen projects (ZIP)](https://github.com/adamtaheri/math/archive/refs/heads/main.zip) · [Pinned sources and integrity checks](SOURCES.md)
+[Download all fourteen projects (ZIP)](https://github.com/adamtaheri/math/archive/refs/heads/main.zip) · [Pinned sources and integrity checks](SOURCES.md)
 
-Each project keeps its source files in `snapshot/`. Projects that use Lean have separate build environments. Follow the individual project instructions for dependencies and verification. The integrity checks compare files with the pinned sources. This collection makes no new claim of proof verification, priority, human peer review or endorsement.
+Most projects keep their source files in `snapshot/`; the 5-connected planar graph project provides separate `source/` and `verification/` directories. Projects that use Lean have separate build environments. Follow the individual project instructions for dependencies and verification. The integrity checks compare files with the pinned sources. This collection makes no new claim of proof verification, priority, human peer review or endorsement.
 
 Research direction and coordination by [@adamtaheri](https://github.com/adamtaheri). AI systems contributed mathematical arguments, Lean formalizations, manuscripts and checks. Each project describes those contributions and credits earlier work.

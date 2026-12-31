@@ -1,0 +1,42 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Graph
+Checking Edges
+'Graph.adj_iff_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Routing
+Checking Cuts
+'Graph.five_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Graph.five_connected_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LiteralCuts
+'Graph.literal_five_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rotation
+Checking Check
+'Plane267.checked' depends on axioms: [propext]
+'Plane267.counted' does not depend on any axioms
+Checking Links
+Checking Cells
+Checking Sphere
+'Plane267.sphere_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane267.combinatorial_planarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Disk
+'Disk.literal' does not depend on any axioms
+'Disk.checked' depends on axioms: [propext]
+'Disk.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Support
+Checking Local
+Checking Blocks
+Checking Sum
+Checking Upper
+'Cert.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cert.no_134' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Lower
+'Cert.lower' depends on axioms: [propext, Quot.sound]
+Checking Cycle
+'Cert.cycle_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Exact
+'Cert.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Straight
+'Graph.Straight.integer_drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Answer
+'Cert.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Incident
+'Independent.incident_separator' depends on axioms: [propext, Classical.choice, Quot.sound]

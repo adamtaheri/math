@@ -1,0 +1,32 @@
+H22.edges 22 57 eb6b438958f1c2f80992da96d357ca6ea642a8e151aef3947bd1769e150f9739
+R46.json 46 130 1282535ceb94d77f700b75256e7172d8d53bd09915fee9ddf33e0f282c2fc785
+G267.edges 267 795 779a5fca738cffbbb7afc9cca8f9c4614ebcebaea350a626c35cff7f71425bb3
+Generated edge lists agree. Strip, fan, pentagon, triangle and induced-square checks passed.
+Twelve induced 11-paths with one pole give a 133-vertex forest.
+edge file SHA-256 779a5fca738cffbbb7afc9cca8f9c4614ebcebaea350a626c35cff7f71425bb3
+degrees {5: 162, 6: 42, 7: 36, 8: 12, 9: 12, 24: 3}
+sphere verified 267 vertices 795 edges 530 triangular faces, Euler characteristic 2
+every triangle facial, no induced quadrangle
+graph6 SHA-256 d676232227d93deaa585a83bd9f611fc1af730a8e7dc6bdccdd1b72cf563d98d
+Graph6, G267.edges, Edges.lean agree exactly
+Integer plane checks {'nonincident vertex-edge': 210675, 'incident noncollinear': 4602, 'disjoint edges': 311013}
+degree distribution {24: 3, 8: 12, 6: 42, 5: 162, 7: 36, 9: 12}
+267 layers, 272 fans, 1360 routes checked
+133 exact peeling rows checked against literal edges
+Forests by size, 22, 1, 6 at size at least 12 [((12, 1, 0, 1), 22), ((12, 1, 1, 0), 22), ((12, 1, 1, 1), 20)]
+Base optimum count 3648
+All 12 disk embeddings and six sets of protected incidences checked
+Uniform 133-forest verified. Six induced paths and four edges to pole 0.
+G267.edges 779a5fca738cffbbb7afc9cca8f9c4614ebcebaea350a626c35cff7f71425bb3
+graph6 agrees, 267 vertices, 795 simple edges
+exact integer drawing, no vertex on an unrelated edge, 315615 edge pairs without proper crossing
+6 nonadjacent anchor pairs and 262 other sources certified by 1340 paths
+133-set peeled to empty in 17 rounds
+All private vertices partitioned. All required H and contact edges present.
+vertices 22 cycle menu [(3, 36), (5, 15), (6, 49), (7, 23), (8, 37), (9, 78), (10, 152), (11, 112), (12, 10)] nodes 34360 branches [(3, 14117), (5, 248), (6, 614), (7, 43), (8, 30), (9, 40), (10, 44), (11, 32), (12, 10)] unresolved 0 []
+vertices 21 cycle menu [(3, 30), (5, 12), (6, 33), (7, 20), (8, 8), (9, 44), (10, 104), (11, 20), (12, 2)] nodes 17938 branches [(3, 6905), (5, 185), (6, 365), (7, 52), (8, 4), (9, 10), (10, 10), (11, 6), (12, 2)] unresolved 0 []
+H and K both exclude induced forests of order 12
+H, B, R and G descriptions agree exactly, including H hexagon and R pentagon
+12-set forests none, 11-set forests 3648, distinct boundary partitions 84
+separated boundary forests 64 [((6,), 2), ((6, 8), 12), ((6, 8, 11), 20), ((6, 10), 8), ((7, 11), 8), ((8, 11), 12), ((11,), 2)]
+terminal-state forest counts [7543216, 456380, 977898, 12172] disconnected in last state 0

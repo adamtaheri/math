@@ -1,0 +1,18 @@
+edge file SHA-256 779a5fca738cffbbb7afc9cca8f9c4614ebcebaea350a626c35cff7f71425bb3
+degrees {5: 162, 6: 42, 7: 36, 8: 12, 9: 12, 24: 3}
+sphere verified 267 vertices 795 edges 530 triangular faces, Euler characteristic 2
+every triangle facial, no induced quadrangle
+graph6 SHA-256 d676232227d93deaa585a83bd9f611fc1af730a8e7dc6bdccdd1b72cf563d98d
+Six common modules with 130 edges, two equal disks of 57 edges each
+12-subsets 646646, 0 forests. 11-subsets 705432, 3648 forests
+Terminal state 0 among 13307904 optimum pairs, compatible 7543216
+Terminal state 1 among 13307904 optimum pairs, compatible 456380
+Terminal state 2 among 13307904 optimum pairs, compatible 977898
+Terminal state 3 among 13307904 optimum pairs, compatible 12172, disconnected 0
+Upper bound 133
+Entire graph verified lower witness 0 3 7 8 9 14 15 16 17 21 23 24 29 30 31 34 35 36 37 39 43 45 46 47 51 52 53 58 59 60 61 65 67 68 73 74 75 78 79 80 81 83 87 89 90 93 96 97 99 101 103 105 106 109 111 112 117 118 119 122 123 124 125 127 131 133 134 137 140 141 143 145 147 149 150 153 155 156 161 162 163 166 167 168 169 171 175 177 178 181 183 184 187 189 190 192 194 197 199 200 201 202 206 208 212 213 214 215 218 221 222 225 227 228 231 233 234 236 238 241 243 244 245 246 250 252 256 257 258 259 262 265 266
+0 deleted, 1 connected
+1 deleted, 267 connected
+2 deleted, 35511 connected
+3 deleted, 3136805 connected
+4 deleted, 207029130 connected
